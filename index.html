@@ -2,124 +2,86 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#24231f">
-  <title>백야의 서약 | Calderion World Archive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17130f">
+  <title>The Oath of White Night — World Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="grain"></div>
-  <header class="topbar">
-    <a class="brand" href="#" data-page="home"><span class="brand-mark">✦</span> CALDERION <small>WORLD ARCHIVE</small></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">☰</button>
-    <nav id="mainNav">
-      <button data-page="map">세계 지도</button>
-      <button data-page="lands">국가와 영지</button>
-      <button data-page="people">인물 도감</button>
-      <button data-page="history">역사와 연표</button>
-      <button data-page="factions">세력과 기관</button>
-    </nav>
-  </header>
+  <main class="experience" id="experience">
+    <section class="cover-scene" id="coverScene" aria-label="책 표지">
+      <div class="book" id="book">
+        <div class="book-pages" aria-hidden="true"></div>
+        <div class="book-back" aria-hidden="true"></div>
+        <button class="book-cover" id="openBook" type="button" aria-label="책 펼치기">
+          <span class="cover-border">
+            <span class="cover-top">CALDERION</span>
+            <span class="cover-emblem" aria-hidden="true">✦</span>
+            <span class="cover-title">THE OATH<br>OF WHITE NIGHT</span>
+            <span class="cover-rule"></span>
+            <span class="cover-subtitle">WORLD ARCHIVE</span>
+            <span class="cover-bottom">A CHRONICLE OF THE CONTINENT</span>
+          </span>
+        </button>
+      </div>
+      <p class="gesture-hint" id="gestureHint">책을 옆으로 밀거나 터치해 펼치기</p>
+    </section>
 
-  <main>
-    <section class="page active" id="home">
-      <div class="cover-wrap">
-        <div class="cover">
-          <div class="cover-inner">
-            <p class="eyebrow">A CHRONICLE OF CALDERION</p>
-            <div class="ornament">✧ ───────── ✧</div>
-            <h1>백야의<br><em>서약</em></h1>
-            <p class="subtitle">THE OATH OF WHITE NIGHT</p>
-            <div class="cover-rule"></div>
-            <p class="cover-note">칼데리온 세계관 기록 보관소</p>
-            <button class="open-book" data-page="contents">책을 펼치다 <span>→</span></button>
-            <div class="cover-foot">EST. IN THE AGE OF ASTER</div>
-          </div>
+    <section class="toc-scene" id="tocScene" aria-label="목차" aria-hidden="true">
+      <div class="open-book">
+        <div class="book-spread">
+          <aside class="toc-left">
+            <p class="eyebrow">THE OATH OF WHITE NIGHT</p>
+            <div class="left-ornament" aria-hidden="true">❧</div>
+            <p class="left-quote">“기록되지 않은 역사는<br>두 번 사라진다.”</p>
+            <p class="left-caption">THE WORLD OF CALDERION</p>
+            <span class="page-number">Ⅰ</span>
+          </aside>
+          <div class="book-gutter" aria-hidden="true"></div>
+          <section class="toc-right">
+            <p class="toc-kicker">CONTENTS · 목차</p>
+            <h1>차례</h1>
+            <p class="toc-description">칼데리온 대륙의 기록과 그 안에 살아가는 이들의 이야기.</p>
+            <nav class="toc-list" aria-label="아카이브 목차">
+              <button class="toc-entry" type="button" data-section="map">
+                <span class="toc-number">01</span>
+                <span class="toc-label"><strong>세계 지도</strong><small>WORLD MAP</small></span>
+                <span class="toc-dots" aria-hidden="true"></span>
+                <span class="toc-arrow" aria-hidden="true">›</span>
+              </button>
+              <button class="toc-entry" type="button" data-section="characters">
+                <span class="toc-number">02</span>
+                <span class="toc-label"><strong>인물 도감</strong><small>CHARACTERS</small></span>
+                <span class="toc-dots" aria-hidden="true"></span>
+                <span class="toc-arrow" aria-hidden="true">›</span>
+              </button>
+              <button class="toc-entry" type="button" data-section="timeline">
+                <span class="toc-number">03</span>
+                <span class="toc-label"><strong>연표</strong><small>CHRONOLOGY</small></span>
+                <span class="toc-dots" aria-hidden="true"></span>
+                <span class="toc-arrow" aria-hidden="true">›</span>
+              </button>
+            </nav>
+            <p class="toc-footer">— FINIS INITIUM EST —</p>
+            <span class="page-number">Ⅱ</span>
+          </section>
         </div>
-        <div class="intro-note">
-          <span class="note-kicker">WORLD GUIDE · VOL. I</span>
-          <h2>한 권의 책에 담긴<br>하나의 세계</h2>
-          <p>국가와 영지, 인물과 역사. 칼데리온을 이루는 모든 기록을 이곳에서 열람할 수 있습니다.</p>
-          <button class="text-link" data-page="contents">기록 열람하기 <span>↗</span></button>
-        </div>
       </div>
-      <div class="home-bottom">
-        <span>CALDERION</span><span>WORLD · HISTORY · PEOPLE</span><span>WHITE NIGHT ARCHIVE</span>
+      <button class="back-to-cover" id="backToCover" type="button">← 표지로 돌아가기</button>
+    </section>
+
+    <div class="section-notice" id="sectionNotice" role="status" aria-live="polite">
+      <div class="notice-card">
+        <p class="notice-kicker">WORLD ARCHIVE</p>
+        <h2 id="noticeTitle">준비 중</h2>
+        <p id="noticeDescription">이 항목은 다음 제작 단계에서 연결합니다.</p>
+        <button id="noticeBack" type="button">목차로 돌아가기</button>
       </div>
-    </section>
-
-    <section class="page" id="contents">
-      <div class="page-heading"><span class="eyebrow">TABLE OF CONTENTS</span><h1>목차</h1><p>열람할 기록을 선택하십시오.</p></div>
-      <div class="contents-grid">
-        <button class="contents-card" data-page="map"><span>01</span><b>세계 지도</b><small>THE KNOWN WORLD</small><i>↗</i></button>
-        <button class="contents-card" data-page="lands"><span>02</span><b>국가와 영지</b><small>NATIONS & TERRITORIES</small><i>↗</i></button>
-        <button class="contents-card" data-page="people"><span>03</span><b>인물 도감</b><small>WHO'S WHO</small><i>↗</i></button>
-        <button class="contents-card" data-page="history"><span>04</span><b>역사와 연표</b><small>HISTORY & CHRONICLE</small><i>↗</i></button>
-        <button class="contents-card" data-page="factions"><span>05</span><b>세력과 기관</b><small>POWERS & INSTITUTIONS</small><i>↗</i></button>
-      </div>
-    </section>
-
-    <section class="page" id="map">
-      <div class="page-heading"><span class="eyebrow">01 · THE KNOWN WORLD</span><h1>세계 지도</h1><p>칼데리온의 국가와 주요 지리 정보를 기록합니다.</p></div>
-      <div class="map-layout">
-        <div class="map-paper">
-          <div class="map-compass">N<br><span>✧</span></div>
-          <div class="map-label sea">SEA OF HESPERIA</div>
-          <div class="map-label continent">CALDERION</div>
-          <div class="map-region north">FROST<br><small>북부 대공령</small></div>
-          <div class="map-region east">ARDEN<br><small>동부 변경백령</small></div>
-          <div class="map-region center">ASTER<br><small>아스테르 제국</small></div>
-          <div class="map-region west">ROSENHEIM<br><small>서부 평야</small></div>
-          <div class="map-region south">BLANCHE<br><small>남부 영지</small></div>
-          <div class="map-river">Solea River</div>
-          <div class="map-caption">SCHEMATIC INDEX · NOT TO SCALE</div>
-        </div>
-        <aside class="map-aside">
-          <span class="eyebrow">GEOGRAPHICAL INDEX</span>
-          <h2>지리 기록</h2>
-          <p>현재 지도는 국가별 위치 관계를 정리하기 위한 개략도입니다. 정확한 국경선과 지형은 추후 확정된 지도를 반영할 수 있습니다.</p>
-          <ul>
-            <li><b>헤스페리아 해</b><small>대륙 서남부의 주요 해역</small></li>
-            <li><b>솔레아 강</b><small>프로스트 → 루미나르 → 로젠하임 → 헤스페리아 해</small></li>
-            <li><b>에르노스 강</b><small>슈바르츠발트 → 발테른 → 마레노스 → 헤스페리아 해</small></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section class="page" id="lands">
-      <div class="page-heading"><span class="eyebrow">02 · NATIONS & TERRITORIES</span><h1>국가와 영지</h1><p>각 국가와 영지의 통치 체계, 역사, 상징을 열람합니다.</p></div>
-      <div class="toolbar"><input id="landSearch" type="search" placeholder="국가 또는 영지 검색…"><span id="landCount">9 RECORDS</span></div>
-      <div class="record-grid" id="landGrid"></div>
-    </section>
-
-    <section class="page" id="people">
-      <div class="page-heading"><span class="eyebrow">03 · WHO'S WHO</span><h1>인물 도감</h1><p>칼데리온의 주요 인물과 그들의 기록.</p></div>
-      <div class="toolbar"><input id="peopleSearch" type="search" placeholder="이름 또는 소속 검색…"><span id="peopleCount">8 RECORDS</span></div>
-      <div class="record-grid people-grid" id="peopleGrid"></div>
-    </section>
-
-    <section class="page" id="history">
-      <div class="page-heading"><span class="eyebrow">04 · HISTORY & CHRONICLE</span><h1>역사와 연표</h1><p>시대와 사건을 시간의 흐름에 따라 기록합니다.</p></div>
-      <div class="empty-ledger"><span>✧</span><h2>연표를 기록할 자리</h2><p>왕조의 역사, 조약, 전쟁, 주요 사건을 이곳에 추가할 수 있습니다.</p><small>아직 등록된 연표가 없습니다.</small></div>
-    </section>
-
-    <section class="page" id="factions">
-      <div class="page-heading"><span class="eyebrow">05 · POWERS & INSTITUTIONS</span><h1>세력과 기관</h1><p>제국과 독립 세력, 종교 및 마법 기관의 구조.</p></div>
-      <div class="faction-list">
-        <article><span>Ⅰ</span><div><h2>아스테르 황실</h2><p>대륙의 부와 권위를 상징하는 제국의 통치 기관.</p></div><b>금빛 쌍두독수리 · 쌍칼</b></article>
-        <article><span>Ⅱ</span><div><h2>프로스트 대공령</h2><p>조공과 봉신 서약을 맺지 않은 독립 대공령. 북부 마수 최전선을 담당하며 군사 교류를 유지한다.</p></div><b>은빛 늑대</b></article>
-        <article><span>Ⅲ</span><div><h2>신전</h2><p>황실 및 마탑과 동등한 독립 세력. 구휼과 신성재판 등을 관장한다.</p></div><b>독립 종교 기관</b></article>
-        <article><span>Ⅳ</span><div><h2>마탑</h2><p>독자적인 마법 연구와 마력 관련 사안을 담당하는 독립 기관.</p></div><b>북부 소재</b></article>
-      </div>
-    </section>
+    </div>
   </main>
-
-  <footer><span>THE OATH OF WHITE NIGHT</span><span>CALDERION WORLD ARCHIVE</span><span>✧</span></footer>
-  <div class="modal" id="detailModal" aria-hidden="true">
-    <div class="modal-backdrop" data-close></div>
-    <article class="modal-paper"><button class="modal-close" data-close aria-label="닫기">×</button><span class="eyebrow" id="modalEyebrow"></span><h2 id="modalTitle"></h2><div class="modal-rule"></div><div id="modalBody"></div></article>
-  </div>
   <script src="script.js"></script>
 </body>
 </html>
