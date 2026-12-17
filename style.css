@@ -137,3 +137,83 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
+
+/* Multi-sheet page-turn layers */
+.leaf-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  perspective: 1500px;
+  overflow: hidden;
+}
+.intro-leaf {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  transition: transform .72s cubic-bezier(.48,.02,.22,1);
+  backface-visibility: hidden;
+  background:
+    linear-gradient(90deg, rgba(91,68,42,.16), transparent 12%),
+    repeating-linear-gradient(0deg, rgba(126,99,61,.025) 0 1px, transparent 1px 4px),
+    #eee5d2;
+  border-left: 1px solid rgba(117,91,56,.2);
+  box-shadow: 3px 1px 7px rgba(58,42,24,.13);
+}
+.intro-leaf::after {
+  content: "";
+  position: absolute;
+  inset: 12px 10px 12px 16px;
+  border-top: 1px solid rgba(145,119,78,.12);
+  border-bottom: 1px solid rgba(145,119,78,.12);
+}
+.intro-leaf.leaf-one { z-index: 1; }
+.intro-leaf.leaf-two { z-index: 2; background-color: #e9dfca; }
+.intro-leaf.leaf-three { z-index: 3; background-color: #e4d9c2; }
+.intro-leaf.is-turned { transform: rotateY(-180deg); }
+.page-hint {
+  color: rgba(232,213,174,.76);
+  font-size: 11px;
+  letter-spacing: .04em;
+  margin: 14px 0 0;
+  text-align: center;
+}
+
+/* Desktop: place the book on the right and show a wide two-page spread. */
+@media (min-width: 900px) {
+  .cover-scene {
+    align-items: flex-end;
+    padding-right: clamp(48px, 11vw, 190px);
+  }
+  .cover-scene .book {
+    width: min(27vw, 360px);
+    max-height: 76svh;
+  }
+  .toc-scene {
+    align-items: flex-end;
+    padding-right: clamp(36px, 7vw, 130px);
+  }
+  .open-book {
+    width: min(72vw, 980px);
+    margin-right: 0;
+  }
+  .book-spread {
+    min-height: min(74svh, 700px);
+    aspect-ratio: 1.55 / 1;
+  }
+  .toc-left, .toc-right { padding: clamp(28px, 4vw, 54px); }
+  .toc-description { font-size: 14px; }
+  .toc-entry { padding: clamp(15px, 2.6vh, 24px) 0; }
+  .toc-label strong { font-size: 18px; }
+  .toc-label small { font-size: 10px; }
+  .page-hint, .back-to-cover { margin-right: min(36vw, 490px); }
+}
+@media (max-width: 520px) {
+  .leaf-stack { inset: 0; }
+  .intro-leaf { transition-duration: .58s; }
+  .page-hint { font-size: 10px; margin-top: 12px; }
+}

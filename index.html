@@ -30,8 +30,8 @@
       <p class="gesture-hint" id="gestureHint">책을 옆으로 밀거나 터치해 펼치기</p>
     </section>
 
-    <section class="toc-scene" id="tocScene" aria-label="목차" aria-hidden="true">
-      <div class="open-book">
+    <section class="toc-scene" id="tocScene" aria-label="펼쳐진 책과 목차" aria-hidden="true">
+      <div class="open-book" id="openBookSpread">
         <div class="book-spread">
           <aside class="toc-left">
             <p class="eyebrow">THE OATH OF WHITE NIGHT</p>
@@ -68,8 +68,15 @@
             <p class="toc-footer">— FINIS INITIUM EST —</p>
             <span class="page-number">Ⅱ</span>
           </section>
+
+          <div class="leaf-stack" id="leafStack" aria-hidden="true">
+            <div class="intro-leaf leaf-one"></div>
+            <div class="intro-leaf leaf-two"></div>
+            <div class="intro-leaf leaf-three"></div>
+          </div>
         </div>
       </div>
+      <p class="page-hint" id="pageHint">왼쪽으로 밀어 다음 장 · 오른쪽으로 밀어 이전 장</p>
       <button class="back-to-cover" id="backToCover" type="button">← 표지로 돌아가기</button>
     </section>
 
