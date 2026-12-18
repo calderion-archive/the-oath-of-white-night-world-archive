@@ -1,76 +1,77 @@
 const coverScene = document.getElementById("coverScene");
 const tocScene = document.getElementById("tocScene");
 const book = document.getElementById("book");
-const openBookButton = document.getElementById("openBook");
 const gestureHint = document.getElementById("gestureHint");
-const backToCoverButton = document.getElementById("backToCover");
-const sectionNotice = document.getElementById("sectionNotice");
-const noticeTitle = document.getElementById("noticeTitle");
-const noticeBack = document.getElementById("noticeBack");
 const leafStack = document.getElementById("leafStack");
-
-let isAnimating = false;
-let gestureStart = null;
+const pageHint = document.getElementById("pageHint");
+const mapScene = document.getElementById("mapScene");
+const charactersScene = document.getElementById("charactersScene");
+const chronicle = document.getElementById("chronicle");
+const mobile = window.matchMedia("(max-width: 899px)");
 let currentPage = "cover";
+let tocLeaf = "intro";
+let isAnimating = false;
 let leafTimers = [];
-
-const sectionNames = {
-  map: "세계 지도",
-  characters: "인물 도감",
-  timeline: "연표"
-};
+let gestureStart = null;
+let blockClickUntil = 0;
 
 function clearLeafTimers() {
   leafTimers.forEach(window.clearTimeout);
   leafTimers = [];
 }
-
-function resetLeaves() {
-  clearLeafTimers();
-  leafStack.querySelectorAll(".intro-leaf").forEach((leaf) => leaf.classList.remove("is-turned"));
+function later(fn, delay) { leafTimers.push(window.setTimeout(fn, delay)); }
+function setTocLeaf(leaf, animate = false) {
+  tocLeaf = leaf;
+  tocScene.dataset.leaf = leaf;
+  const intro = tocScene.querySelector(".toc-left");
+  const contents = tocScene.querySelector(".toc-right");
+  intro.inert = mobile.matches && leaf !== "intro";
+  contents.inert = mobile.matches && leaf !== "contents";
+  intro.setAttribute("aria-hidden", String(intro.inert));
+  contents.setAttribute("aria-hidden", String(contents.inert));
+  pageHint.textContent = mobile.matches && leaf === "intro"
+    ? "왼쪽으로 밀어 목차 · 오른쪽으로 밀어 표지"
+    : mobile.matches ? "왼쪽으로 밀어 세계 지도 · 오른쪽으로 밀어 이전 장"
+    : "왼쪽으로 밀어 세계 지도 · 오른쪽으로 밀어 표지";
+  if (animate && mobile.matches) {
+    const el = leaf === "intro" ? intro : contents;
+    el.getAnimations().forEach(a => a.cancel());
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      el.animate([{opacity:.35, transform:"translateX(" + (leaf === "intro" ? "-12px" : "12px") + ")"},{opacity:1,transform:"translateX(0)"}],{duration:240,easing:"ease-out"});
+  }
 }
-
-function showToc() {
+function showToc(leaf = "contents") {
   coverScene.classList.add("is-hidden");
+  coverScene.setAttribute("aria-hidden", "true");
   tocScene.classList.add("is-visible");
   tocScene.setAttribute("aria-hidden", "false");
-  coverScene.setAttribute("aria-hidden", "true");
+  mapScene.hidden = charactersScene.hidden = chronicle.hidden = true;
   currentPage = "toc";
-  isAnimating = false;
+  setTocLeaf(leaf);
 }
-
 function openBook() {
   if (isAnimating || currentPage !== "cover") return;
+  clearLeafTimers();
   isAnimating = true;
   currentPage = "opening";
+  const leaves = [...leafStack.querySelectorAll(".intro-leaf")].reverse();
+  leaves.forEach(leaf => leaf.classList.remove("is-turned"));
   book.classList.add("is-opening");
   gestureHint.textContent = "책장을 넘기는 중…";
-
-  // 표지가 열린 뒤 세 장의 속지가 차례로 넘어가며 목차를 드러냅니다.
-  leafTimers.push(window.setTimeout(() => {
-    showToc();
-    const leaves = [...leafStack.querySelectorAll(".intro-leaf")].reverse();
-    leaves.forEach((leaf, index) => {
-      leafTimers.push(window.setTimeout(() => leaf.classList.add("is-turned"), 180 + index * 360));
-    });
-    leafTimers.push(window.setTimeout(() => { isAnimating = false; }, 180 + leaves.length * 360 + 650));
-  }, 720));
+  later(() => {
+    showToc("intro");
+    leaves.forEach((leaf, i) => later(() => leaf.classList.add("is-turned"), 180 + i * 360));
+    later(() => { isAnimating = false; }, 180 + leaves.length * 360 + 650);
+  }, 720);
 }
-
 function closeBook() {
-  if (isAnimating) return;
+  if (isAnimating || currentPage !== "toc") return;
+  clearLeafTimers();
   isAnimating = true;
-  sectionNotice.classList.remove("is-visible");
   currentPage = "closing";
-
-  // 이전 방향으로 속지가 되감기듯 돌아간 뒤 표지가 닫힙니다.
   const leaves = [...leafStack.querySelectorAll(".intro-leaf")];
-  leaves.forEach((leaf, index) => {
-    leafTimers.push(window.setTimeout(() => leaf.classList.remove("is-turned"), 100 + index * 220));
-  });
-
-  const closeDelay = 100 + leaves.length * 220 + 250;
-  leafTimers.push(window.setTimeout(() => {
+  leaves.forEach((leaf, i) => later(() => leaf.classList.remove("is-turned"), 100 + i * 220));
+  later(() => {
     tocScene.classList.remove("is-visible");
     tocScene.setAttribute("aria-hidden", "true");
     coverScene.classList.remove("is-hidden");
@@ -79,80 +80,73 @@ function closeBook() {
     gestureHint.textContent = "책을 옆으로 밀거나 터치해 펼치기";
     currentPage = "cover";
     isAnimating = false;
-  }, closeDelay));
+  }, 100 + leaves.length * 220 + 250);
 }
-
-openBookButton.addEventListener("click", openBook);
-backToCoverButton.addEventListener("click", closeBook);
-
-function handleSwipeStart(x, y) {
-  gestureStart = { x, y };
-}
-
-function handleSwipeEnd(x, y) {
-  if (!gestureStart || isAnimating) return;
-  const dx = x - gestureStart.x;
-  const dy = y - gestureStart.y;
-  gestureStart = null;
-  if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
-
-  if (currentPage === "cover") {
-    openBook();
-  } else if (currentPage === "toc" && dx > 0) {
-    // 오른쪽으로 밀기 = 이전 장으로 이동(현재 목차에서 표지 방향)
-    closeBook();
+function goTo(section) {
+  if (isAnimating || currentPage === "cover") return;
+  if (section === "toc") {
+    showToc("contents");
+    return;
   }
-  // 목차 다음 페이지가 추가되면 dx < 0에 다음 페이지 이동을 연결합니다.
+  tocScene.classList.remove("is-visible");
+  tocScene.setAttribute("aria-hidden", "true");
+  mapScene.hidden = section !== "map";
+  charactersScene.hidden = section !== "characters";
+  chronicle.hidden = section !== "timeline";
+  currentPage = section;
+  if (section === "map") requestAnimationFrame(fitMap);
+  if (section === "timeline") document.getElementById("chronicle-scroll").focus({preventScroll:true});
 }
+function turnPage(direction) {
+  if (isAnimating) return;
+  if (currentPage === "cover") { if (direction > 0) openBook(); return; }
+  if (currentPage === "toc") {
+    if (mobile.matches && direction > 0 && tocLeaf === "intro") return setTocLeaf("contents", true);
+    if (mobile.matches && direction < 0 && tocLeaf === "contents") return setTocLeaf("intro", true);
+    return direction > 0 ? goTo("map") : closeBook();
+  }
+  const order = ["toc", "map", "characters", "timeline"];
+  const next = order[order.indexOf(currentPage) + direction];
+  if (next) goTo(next);
+}
+document.getElementById("openBook").addEventListener("click", openBook);
+document.getElementById("backToCover").addEventListener("click", closeBook);
+document.getElementById("prevPage").addEventListener("click", () => turnPage(-1));
+document.getElementById("nextPage").addEventListener("click", () => turnPage(1));
+document.querySelectorAll(".toc-entry").forEach(entry => entry.addEventListener("click", () => goTo(entry.dataset.section)));
+document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => goTo(button.dataset.go)));
+document.getElementById("chronicleBack").addEventListener("click", () => goTo("toc"));
+document.getElementById("chroniclePrev").addEventListener("click", () => goTo("characters"));
+mobile.addEventListener("change", () => { setTocLeaf(tocLeaf); if (currentPage === "map") fitMap(); });
+setTocLeaf("intro");
 
-coverScene.addEventListener("touchstart", (event) => {
-  const touch = event.changedTouches[0];
-  handleSwipeStart(touch.clientX, touch.clientY);
-}, { passive: true });
-coverScene.addEventListener("touchend", (event) => {
-  const touch = event.changedTouches[0];
-  handleSwipeEnd(touch.clientX, touch.clientY);
-}, { passive: true });
-tocScene.addEventListener("touchstart", (event) => {
-  const touch = event.changedTouches[0];
-  handleSwipeStart(touch.clientX, touch.clientY);
-}, { passive: true });
-tocScene.addEventListener("touchend", (event) => {
-  const touch = event.changedTouches[0];
-  handleSwipeEnd(touch.clientX, touch.clientY);
-}, { passive: true });
-
-// 마우스 드래그도 동일한 방향 규칙으로 작동합니다.
-[coverScene, tocScene].forEach((scene) => {
-  scene.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "touch") return;
-    handleSwipeStart(event.clientX, event.clientY);
-  });
-  scene.addEventListener("pointerup", (event) => {
-    if (event.pointerType === "touch") return;
-    handleSwipeEnd(event.clientX, event.clientY);
-  });
+// Pointer swipes: horizontal drags turn pages; vertical scrolling is untouched.
+const experience = document.getElementById("experience");
+experience.addEventListener("pointerdown", e => {
+  if (!e.isPrimary || e.button !== 0 || isAnimating ||
+      e.target.closest(".map-window, .map-tools")) return;
+  gestureStart = {id:e.pointerId,x:e.clientX,y:e.clientY};
 });
-
-document.querySelectorAll(".toc-entry").forEach((entry) => {
-  entry.addEventListener("click", () => {
-    const section = entry.dataset.section;
-    if (section === "timeline") { showChronicle(); return; }
-    noticeTitle.textContent = sectionNames[section] || "준비 중";
-    sectionNotice.classList.add("is-visible");
-  });
+experience.addEventListener("pointerup", e => {
+  if (!gestureStart || gestureStart.id !== e.pointerId) return;
+  const dx = e.clientX - gestureStart.x, dy = e.clientY - gestureStart.y;
+  gestureStart = null;
+  if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy)*1.25) return;
+  blockClickUntil = performance.now() + 400;
+  if(currentPage === "cover") openBook(); else turnPage(dx < 0 ? 1 : -1);
 });
-
-noticeBack.addEventListener("click", () => sectionNotice.classList.remove("is-visible"));
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    if (currentPage === "chronicle") { hideChronicle(); return; }
-    if (sectionNotice.classList.contains("is-visible")) {
-      sectionNotice.classList.remove("is-visible");
-    } else if (currentPage === "toc") {
-      closeBook();
-    }
+experience.addEventListener("pointercancel", () => { gestureStart = null; });
+experience.addEventListener("click", e => {
+  if (performance.now() < blockClickUntil) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (currentPage === "toc") closeBook();
+    else if (["map","characters","timeline"].includes(currentPage)) goTo("toc");
+  }
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    if (e.target.closest(".map-window")) return;
+    turnPage(e.key === "ArrowRight" ? 1 : -1);
   }
 });
 
@@ -592,18 +586,109 @@ if (document.readyState === "loading") {
     initChronicle();
 }
 
-function showChronicle() {
-  sectionNotice.classList.remove("is-visible");
-  tocScene.classList.remove("is-visible");
-  tocScene.setAttribute("aria-hidden", "true");
-  document.getElementById("chronicle").hidden = false;
-  currentPage = "chronicle";
-  gestureStart = null;
-  document.getElementById("chronicle-scroll").focus({preventScroll:true});
+
+// Map: contain-fit, bounded zoom/pan, pinch and wheel, independent of page swipes.
+const mapWindow = document.getElementById("mapWindow");
+const worldMap = document.getElementById("worldMap");
+const mapPlaceholder = document.getElementById("mapPlaceholder");
+const zoomOut = document.getElementById("zoomOut");
+const zoomIn = document.getElementById("zoomIn");
+const zoomReset = document.getElementById("zoomReset");
+let mapReady = false, scale = 1, tx = 0, ty = 0, fitW = 0, fitH = 0;
+let mapSwipe = null;
+const pointers = new Map();
+const clamp = (n,min,max) => Math.min(max,Math.max(min,n));
+function drawMap() {
+  if (!mapReady || mapScene.hidden) return;
+  const maxX = Math.max(0,(fitW*scale-mapWindow.clientWidth)/2);
+  const maxY = Math.max(0,(fitH*scale-mapWindow.clientHeight)/2);
+  tx = clamp(tx,-maxX,maxX); ty = clamp(ty,-maxY,maxY);
+  worldMap.style.transform = `translate(-50%, -50%) translate(${tx}px, ${ty}px) scale(${scale})`;
+  zoomReset.textContent = "맞춤 · " + Math.round(scale*100) + "%";
+  zoomOut.disabled = scale <= 1;
+  zoomIn.disabled = scale >= 5;
+  zoomReset.disabled = scale === 1;
+  mapWindow.classList.toggle("is-zoomed",scale>1);
 }
-function hideChronicle() {
-  document.getElementById("chronicle").hidden = true;
-  showToc();
-  document.querySelector('[data-section="timeline"]').focus({preventScroll:true});
+function fitMap() {
+  if (!mapReady || mapScene.hidden) return;
+  const f = Math.min(mapWindow.clientWidth/worldMap.naturalWidth,mapWindow.clientHeight/worldMap.naturalHeight);
+  fitW = worldMap.naturalWidth*f; fitH = worldMap.naturalHeight*f;
+  worldMap.style.width = fitW+"px"; worldMap.style.height = fitH+"px";
+  scale=1; tx=ty=0; pointers.clear(); drawMap();
 }
-document.getElementById("chronicleBack").addEventListener("click", hideChronicle);
+function setZoom(next, x=mapWindow.clientWidth/2, y=mapWindow.clientHeight/2) {
+  if (!mapReady) return;
+  next=clamp(next,1,5);
+  const ratio=next/scale;
+  const cx=x-mapWindow.clientWidth/2, cy=y-mapWindow.clientHeight/2;
+  tx=cx-(cx-tx)*ratio; ty=cy-(cy-ty)*ratio;
+  scale=next; drawMap();
+}
+function mapLoaded() {
+  mapReady=worldMap.naturalWidth>0;
+  worldMap.hidden=!mapReady; mapPlaceholder.hidden=mapReady;
+  zoomIn.disabled=!mapReady;
+  if (mapReady) fitMap();
+}
+worldMap.addEventListener("load",mapLoaded);
+worldMap.addEventListener("error",() => {mapReady=false;worldMap.hidden=true;mapPlaceholder.hidden=false; zoomIn.disabled=zoomOut.disabled=zoomReset.disabled=true;});
+if(worldMap.complete) mapLoaded();
+zoomOut.addEventListener("click",()=>setZoom(scale/1.25));
+zoomIn.addEventListener("click",()=>setZoom(scale*1.25));
+zoomReset.addEventListener("click",fitMap);
+new ResizeObserver(()=>{if(!mapScene.hidden && mapReady) fitMap();}).observe(mapWindow);
+mapWindow.addEventListener("wheel",e=>{
+  if(!mapReady) return;
+  e.preventDefault();
+  const r=mapWindow.getBoundingClientRect();
+  setZoom(scale*Math.exp(-e.deltaY*.002),e.clientX-r.left,e.clientY-r.top);
+},{passive:false});
+mapWindow.addEventListener("dblclick",e=>{
+  const r=mapWindow.getBoundingClientRect();
+  setZoom(scale>1?1:2,e.clientX-r.left,e.clientY-r.top);
+});
+mapWindow.addEventListener("pointerdown", e=>{
+  if(e.button!==0) return;
+  if (!pointers.size && scale === 1) mapSwipe = {id:e.pointerId,x:e.clientX,y:e.clientY};
+  else mapSwipe = null;
+  mapWindow.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+});
+mapWindow.addEventListener("pointermove",e=>{
+  if(!mapReady || !pointers.has(e.pointerId)) return;
+  const old=pointers.get(e.pointerId);
+  const other=[...pointers.entries()].find(([id])=>id!==e.pointerId)?.[1];
+  if(other){
+    const oldDistance=Math.hypot(old.x-other.x,old.y-other.y);
+    const newDistance=Math.hypot(e.clientX-other.x,e.clientY-other.y);
+    const r=mapWindow.getBoundingClientRect();
+    if(oldDistance>0) setZoom(scale*newDistance/oldDistance,(old.x+other.x)/2-r.left,(old.y+other.y)/2-r.top);
+    tx+=(e.clientX-old.x)/2;ty+=(e.clientY-old.y)/2;
+  } else if(scale>1) { tx+=e.clientX-old.x;ty+=e.clientY-old.y; }
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});drawMap();
+});
+mapWindow.addEventListener("pointerup",e=>{
+  if(mapSwipe && mapSwipe.id === e.pointerId && scale === 1 && pointers.size === 1){
+    const dx=e.clientX-mapSwipe.x,dy=e.clientY-mapSwipe.y;
+    if(Math.abs(dx)>=55 && Math.abs(dx)>Math.abs(dy)*1.25) {
+      blockClickUntil=performance.now()+400;
+      turnPage(dx<0?1:-1);
+    }
+  }
+  mapSwipe=null; pointers.delete(e.pointerId);
+});
+["pointercancel","lostpointercapture"].forEach(type=>mapWindow.addEventListener(type,e=>{mapSwipe=null; pointers.delete(e.pointerId);}));
+
+mapWindow.addEventListener("keydown",e=>{
+  if(!mapReady) return;
+  if(e.key==="+" || e.key==="=") setZoom(scale*1.25);
+  else if(e.key==="-") setZoom(scale/1.25);
+  else if(e.key==="0") fitMap();
+  else if(e.key==="ArrowLeft") tx+=40;
+  else if(e.key==="ArrowRight") tx-=40;
+  else if(e.key==="ArrowUp") ty+=40;
+  else if(e.key==="ArrowDown") ty-=40;
+  else return;
+  e.preventDefault(); drawMap();
+});
