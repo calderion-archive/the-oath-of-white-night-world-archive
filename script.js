@@ -7,6 +7,7 @@ const pageHint = document.getElementById("pageHint");
 const mapScene = document.getElementById("mapScene");
 const charactersScene = document.getElementById("charactersScene");
 const chronicle = document.getElementById("chronicle");
+const characterDetailScene = document.getElementById("characterDetailScene");
 const mobile = window.matchMedia("(max-width: 899px)");
 let currentPage = "cover";
 let tocLeaf = "intro";
@@ -45,7 +46,7 @@ function showToc(leaf = "contents") {
   coverScene.setAttribute("aria-hidden", "true");
   tocScene.classList.add("is-visible");
   tocScene.setAttribute("aria-hidden", "false");
-  mapScene.hidden = charactersScene.hidden = chronicle.hidden = true;
+  mapScene.hidden = charactersScene.hidden = chronicle.hidden = characterDetailScene.hidden = true;
   currentPage = "toc";
   setTocLeaf(leaf);
 }
@@ -92,6 +93,8 @@ function goTo(section) {
   tocScene.setAttribute("aria-hidden", "true");
   mapScene.hidden = section !== "map";
   charactersScene.hidden = section !== "characters";
+  characterDetailScene.hidden = true;
+  if (section === "characters") setRosterLeaf(0);
   chronicle.hidden = section !== "timeline";
   currentPage = section;
   if (section === "map") requestAnimationFrame(fitMap);
@@ -105,6 +108,17 @@ function turnPage(direction) {
     if (mobile.matches && direction < 0 && tocLeaf === "contents") return setTocLeaf("intro", true);
     return direction > 0 ? goTo("map") : closeBook();
   }
+  if (currentPage === "characterDetail") return turnProfile(direction);
+  if (currentPage === "characters") {
+    if (mobile.matches && direction > 0 && rosterLeaf === 0) return animateCharacterTurn(() => setRosterLeaf(1),1);
+    if (mobile.matches && direction < 0 && rosterLeaf === 1) return animateCharacterTurn(() => setRosterLeaf(0),-1);
+    return goTo(direction > 0 ? "timeline" : "map");
+  }
+  if (currentPage === "timeline" && direction < 0) {
+    goTo("characters");
+    if (mobile.matches) setRosterLeaf(1);
+    return;
+  }
   const order = ["toc", "map", "characters", "timeline"];
   const next = order[order.indexOf(currentPage) + direction];
   if (next) goTo(next);
@@ -116,8 +130,8 @@ document.getElementById("nextPage").addEventListener("click", () => turnPage(1))
 document.querySelectorAll(".toc-entry").forEach(entry => entry.addEventListener("click", () => goTo(entry.dataset.section)));
 document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => goTo(button.dataset.go)));
 document.getElementById("chronicleBack").addEventListener("click", () => goTo("toc"));
-document.getElementById("chroniclePrev").addEventListener("click", () => goTo("characters"));
-mobile.addEventListener("change", () => { setTocLeaf(tocLeaf); if (currentPage === "map") fitMap(); });
+document.getElementById("chroniclePrev").addEventListener("click", () => {goTo("characters"); if(mobile.matches)setRosterLeaf(1);});
+mobile.addEventListener("change", () => { setTocLeaf(tocLeaf); setRosterLeaf(rosterLeaf); if (currentPage === "map") fitMap(); });
 setTocLeaf("intro");
 
 // Pointer swipes: horizontal drags turn pages; vertical scrolling is untouched.
@@ -142,6 +156,7 @@ experience.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     if (currentPage === "toc") closeBook();
+    else if (currentPage === "characterDetail") returnToRoster();
     else if (["map","characters","timeline"].includes(currentPage)) goTo("toc");
   }
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -692,3 +707,124 @@ mapWindow.addEventListener("keydown",e=>{
   else return;
   e.preventDefault(); drawMap();
 });
+
+
+// Character roster and individual pages.
+const characterSpread = document.getElementById("characterSpread");
+const profilePaper = document.getElementById("profilePaper");
+const profileContent = document.getElementById("profileContent");
+const turnSheet = document.getElementById("characterTurnSheet");
+const rosterPrev = document.getElementById("rosterPrev");
+const rosterNext = document.getElementById("rosterNext");
+let rosterLeaf = 0, selectedCharacter = 0;
+const charImage = id => "assets/characters/" + id + ".webp";
+function setRosterLeaf(index) {
+  rosterLeaf = index;
+  characterSpread.dataset.leaf = String(index);
+  const left = characterSpread.querySelector(".roster-left");
+  const right = characterSpread.querySelector(".roster-right");
+  left.inert = mobile.matches && index !== 0;
+  right.inert = mobile.matches && index !== 1;
+  left.setAttribute("aria-hidden", String(left.inert));
+  right.setAttribute("aria-hidden", String(right.inert));
+  rosterPrev.textContent = mobile.matches && index === 1 ? "‹ 이전 장" : "‹ 세계 지도";
+  rosterNext.textContent = mobile.matches && index === 0 ? "다음 장 ›" : "연표 ›";
+}
+function renderRoster() {
+  characterData.forEach((character, index) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "portrait-card";
+    card.setAttribute("aria-label", character.name + " 상세 페이지");
+    const img = document.createElement("img");
+    img.src = charImage(character.id);
+    img.alt = character.name;
+    img.draggable = false;
+    const name = document.createElement("span");
+    name.textContent = character.short;
+    card.append(img, name);
+    card.addEventListener("click", () => openProfile(index));
+    document.getElementById(index < 4 ? "rosterFirst" : "rosterSecond").append(card);
+  });
+}
+function renderProfile() {
+  const c = characterData[selectedCharacter];
+  const portrait = document.createElement("div");
+  portrait.className = "profile-portrait";
+  const img = document.createElement("img");
+  img.src = charImage(c.id);
+  img.alt = c.name;
+  portrait.append(img);
+  const content = document.createElement("div");
+  content.className = "profile-text";
+  const title = document.createElement("h1");
+  title.textContent = c.name;
+  const roman = document.createElement("p");
+  roman.className = "profile-roman";
+  roman.textContent = c.roman;
+  content.append(title, roman);
+  const info = document.createElement("dl");
+  info.className = "profile-facts";
+  const rows = [["Role",c.role],["Affiliation",c.affiliation],["Age",c.age],["Birthday",c.birthday],["Symbol",c.symbol],["Personality",c.personality]];
+  rows.filter(([,value])=>value).forEach(([label,value])=>{
+    const dt=document.createElement("dt"), dd=document.createElement("dd");
+    dt.textContent=label;dd.textContent=value;info.append(dt,dd);
+  });
+  content.append(info);
+  [["Appearance",c.appearance],["Trait",c.trait],["Duty",c.duty]].filter(([,value])=>value).forEach(([label,value])=>{
+    const heading=document.createElement("h2"), p=document.createElement("p");
+    heading.textContent=label;p.textContent=value;content.append(heading,p);
+  });
+  profileContent.replaceChildren(portrait, content);
+  profileContent.scrollTop=0;
+  document.getElementById("profilePageNumber").textContent = "-" + (8+selectedCharacter) + "-";
+  document.getElementById("profilePrev").textContent = selectedCharacter === 0 ? "‹ 목록" : "‹ " + characterData[selectedCharacter-1].short;
+  document.getElementById("profileNext").textContent = selectedCharacter === characterData.length-1 ? "목록 ›" : characterData[selectedCharacter+1].short + " ›";
+}
+function animateCharacterTurn(change,direction) {
+  if(isAnimating) return;
+  const page=currentPage === "characterDetail" ? profilePaper : characterSpread;
+  const rect=page.getBoundingClientRect();
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches || !rect.width) {change();return;}
+  isAnimating=true;
+  Object.assign(turnSheet.style,{left:rect.left+"px",top:rect.top+"px",width:rect.width+"px",height:rect.height+"px",transformOrigin:direction>0?"left center":"right center"});
+  turnSheet.hidden=false;
+  const sign=direction>0?-1:1;
+  const first=turnSheet.animate([{transform:"perspective(1600px) rotateY(0deg)",opacity:0.18},{transform:"perspective(1600px) rotateY("+sign*88+"deg)",opacity:1}],{duration:240,easing:"ease-in",fill:"forwards"});
+  first.finished.catch(()=>{}).then(()=>{
+    change();
+    const second=turnSheet.animate([{transform:"perspective(1600px) rotateY("+sign*88+"deg)",opacity:1},{transform:"perspective(1600px) rotateY("+sign*176+"deg)",opacity:0}],{duration:250,easing:"ease-out",fill:"forwards"});
+    second.finished.catch(()=>{}).then(()=>{turnSheet.hidden=true;first.cancel();second.cancel();isAnimating=false;});
+  });
+}
+function openProfile(index) {
+  animateCharacterTurn(()=>{
+    selectedCharacter=index;
+    renderProfile();
+    charactersScene.hidden=true;
+    characterDetailScene.hidden=false;
+    currentPage="characterDetail";
+  },1);
+}
+function returnToRoster(direction=-1) {
+  animateCharacterTurn(()=>{
+    characterDetailScene.hidden=true;
+    charactersScene.hidden=false;
+    currentPage="characters";
+    setRosterLeaf(selectedCharacter<4?0:1);
+    const card=document.querySelector('.portrait-card[aria-label="'+characterData[selectedCharacter].name+' 상세 페이지"]');
+    card?.focus({preventScroll:true});
+  },direction);
+}
+function turnProfile(direction) {
+  const next=selectedCharacter+direction;
+  if(next<0 || next>=characterData.length) return returnToRoster(direction);
+  animateCharacterTurn(()=>{selectedCharacter=next;renderProfile();},direction);
+}
+rosterPrev.addEventListener("click",()=>turnPage(-1));
+rosterNext.addEventListener("click",()=>turnPage(1));
+document.getElementById("profilePrev").addEventListener("click",()=>turnProfile(-1));
+document.getElementById("profileNext").addEventListener("click",()=>turnProfile(1));
+document.getElementById("profileBack").addEventListener("click",()=>returnToRoster());
+renderRoster();
+setRosterLeaf(0);
