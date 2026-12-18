@@ -153,3 +153,439 @@ document.addEventListener("keydown", (event) => {
     }
   }
 });
+
+/* ==============================
+   CALDERION CHRONICLE DATA
+   ============================== */
+
+const chronicleData = [
+
+    // WORLD HISTORY
+
+    {
+        year: 705,
+        date: "",
+        type: "history",
+        title: "로렌츠 폰 바이스 탄생",
+        desc: "훗날 마도공학의 아버지라 불리는 마법학자 로렌츠 폰 바이스가 태어나다."
+    },
+    {
+        year: 762,
+        date: "",
+        type: "history",
+        title: "바이스 마력 순환식 정립",
+        desc: "마력의 공급·조절·출력·재순환을 체계화하여 마도공학의 이론적 토대를 마련하다."
+    },
+    {
+        year: 763,
+        date: "",
+        type: "history",
+        title: "로렌츠 마탑주 취임",
+        desc: "학술적 업적을 인정받아 마탑주에 취임하다."
+    },
+    {
+        year: 785,
+        date: "",
+        type: "history",
+        title: "로렌츠 마탑주 은퇴",
+        desc: "22년간의 재임을 마치고 마탑주 직위에서 물러나다."
+    },
+    {
+        year: 806,
+        date: "",
+        type: "history",
+        title: "오토 황태자 책봉",
+        desc: "오토 폰 아스테르가 제국의 공식 황위 계승자로 책봉되다."
+    },
+    {
+        year: 811,
+        date: "",
+        type: "history",
+        title: "동부 국경 광산 폐쇄",
+        desc: "광맥 고갈 및 붕괴 위험을 이유로 아르덴 북부 산맥의 일부 광산이 폐쇄되다."
+    },
+    {
+        year: 812,
+        date: "",
+        type: "history",
+        title: "오토 황제 즉위",
+        desc: "선황 프리드리히 폰 아스테르의 서거 이후 오토 폰 아스테르가 황위를 계승하다."
+    },
+    {
+        year: 818,
+        date: "09.10",
+        type: "history",
+        title: "루시엘 황태자 탄생",
+        desc: "오토 황제와 엘레오노라 황후 사이에서 황실의 장남이 태어나다."
+    },
+    {
+        year: 820,
+        date: "",
+        type: "history",
+        title: "콘라트 황자 탄생",
+        desc: "아스테르 황실의 차남 콘라트 폰 아스테르가 태어나다."
+    },
+    {
+        year: 823,
+        date: "",
+        type: "history",
+        title: "알브레히트 마탑주 취임",
+        desc: "마법이론 및 결계학의 권위자 알브레히트 폰 아이젠하르트가 마탑주에 취임하다."
+    },
+    {
+        year: 840,
+        date: "",
+        type: "history",
+        title: "알브레히트 마탑주 은퇴",
+        desc: "17년간의 재임을 마치고 고령을 이유로 은퇴하다."
+    },
+    {
+        year: 840,
+        date: "",
+        type: "history",
+        title: "에드윈 마탑주 취임",
+        desc: "에드윈 폰 크뇌펠이 26세의 나이로 마탑주에 취임하다."
+    },
+
+    // ORIGINAL STORY
+
+    {
+        year: 842,
+        date: "03.20",
+        type: "story",
+        label: "PROLOGUE",
+        highlight: true,
+        title: "황궁 봄 대연회",
+        desc: "몰락한 블랑셰 백작가의 영애 세레나가 황궁 대연회장에서 데뷔탕트를 치른다. 백야의 서약, 그 첫 번째 이야기."
+    },
+    {
+        year: 842,
+        date: "06~08월",
+        sortDate: "06.01",
+        type: "story",
+        title: "세레나의 치유마법",
+        desc: "세레나의 치유 능력이 점차 알려지고, 북부 대공 카일러스와의 관계가 깊어진다."
+    },
+    {
+        year: 842,
+        date: "09.25",
+        type: "story",
+        title: "대규모 마수 남하 사건",
+        desc: "북부에서 대규모 마수 무리가 남하하여 국경 일대에 막대한 피해를 입힌다. 아르덴 변경백가의 이름 없는 후계자 역시 희생자 중 한 명으로 기록된다."
+    },
+    {
+        year: 842,
+        date: "12.21",
+        type: "story",
+        title: "고대 마력 근원의 회복",
+        desc: "세레나와 카일러스가 고대 마력 근원에 도달한다. 세레나의 치유마법으로 불안정한 마력의 흐름을 안정시킨다."
+    },
+    {
+        year: 842,
+        date: "12.21",
+        type: "story",
+        label: "FINALE",
+        highlight: true,
+        title: "백야의 서약",
+        desc: "건국제를 맞이한 황궁 대연회장. 모든 위기를 함께 극복한 세레나와 카일러스의 사랑이 결실을 맺으며, 이야기는 처음 시작되었던 장소에서 막을 내린다."
+    },
+
+    // ANNUAL EVENTS
+
+    {
+        year: 842,
+        date: "01.06",
+        type: "event",
+        title: "신년 황실 알현",
+        desc: "제국의 신년 공식 알현. 대신관이 황제를 축성한다."
+    },
+    {
+        year: 842,
+        date: "03.20",
+        type: "event",
+        title: "황궁 봄 대연회",
+        desc: "새로운 사교 시즌의 시작을 알리는 황실 공식 대연회."
+    },
+    {
+        year: 842,
+        date: "04.20",
+        type: "event",
+        title: "로젠하임 봄꽃 축제",
+        desc: "서부의 봄과 개화기를 기념하는 지역 축제."
+    },
+    {
+        year: 842,
+        date: "05.03",
+        type: "event",
+        title: "황실 승마·사냥 대회",
+        desc: "제국 귀족들이 승마와 사냥 기량을 겨루는 황실 주관 대회."
+    },
+    {
+        year: 842,
+        date: "07.29",
+        type: "event",
+        title: "마레노스 푸른 항해제",
+        desc: "Blue Voyage Festival. 해상무역과 항해의 번영을 기념하는 여름 축제."
+    },
+    {
+        year: 842,
+        date: "08.13",
+        type: "event",
+        title: "황궁 여름 대연회",
+        desc: "외국 사절과 제국 귀족들이 참석하는 국제 외교 및 사교 행사."
+    },
+    {
+        year: 842,
+        date: "09.10",
+        type: "event",
+        title: "황태자 탄신 연회",
+        desc: "루시엘 폰 아스테르의 탄신을 기념하는 황실 공식 연회."
+    },
+    {
+        year: 842,
+        date: "10.02",
+        type: "event",
+        title: "발테른 수확제",
+        desc: "남부의 풍요와 한 해의 수확을 기념하는 지역 축제."
+    },
+    {
+        year: 842,
+        date: "10.23",
+        type: "event",
+        title: "황궁 가을 연회",
+        desc: "수확기를 맞이하여 제국 귀족들을 중심으로 개최되는 황실 연회."
+    },
+    {
+        year: 842,
+        date: "12.21~27",
+        sortDate: "12.21",
+        type: "event",
+        title: "아스테르 제국 건국제",
+        desc: "제국의 건국을 기념하여 7일간 이어지는 국가적 축제."
+    },
+
+    // CHARACTER BIRTHDAYS
+
+    {
+        year: 842,
+        date: "01.24",
+        type: "birthday",
+        title: "카일러스의 생일",
+        desc: "Cailus von Frost · Obsidian"
+    },
+    {
+        year: 842,
+        date: "02.16",
+        type: "birthday",
+        title: "에드윈의 생일",
+        desc: "Edwin von Knopfel · Amethyst"
+    },
+    {
+        year: 842,
+        date: "03.07",
+        type: "birthday",
+        title: "레오넬의 생일",
+        desc: "Leonel von Marenos · Aquamarine"
+    },
+    {
+        year: 842,
+        date: "05.24",
+        type: "birthday",
+        title: "에드리안의 생일",
+        desc: "Adrian von Valtern · Emerald"
+    },
+    {
+        year: 842,
+        date: "06.26",
+        type: "birthday",
+        title: "페를라의 생일",
+        desc: "Perla Contini · Pearl"
+    },
+    {
+        year: 842,
+        date: "07.15",
+        type: "birthday",
+        title: "로잘린드의 생일",
+        desc: "Rosalind von Rosenheim · Ruby"
+    },
+    {
+        year: 842,
+        date: "08.27",
+        type: "birthday",
+        title: "일로나의 생일",
+        desc: "Ilona Báthory · Peridot"
+    },
+    {
+        year: 842,
+        date: "09.10",
+        type: "birthday",
+        title: "루시엘의 생일",
+        desc: "Luciel von Aster · Sapphire"
+    },
+    {
+        year: 842,
+        date: "10.01",
+        type: "birthday",
+        title: "세레나의 생일",
+        desc: "Serena von Blanche · Opal"
+    },
+    {
+        year: 842,
+        date: "11.29",
+        type: "birthday",
+        title: "유리안의 생일",
+        desc: "Yurian · Imperial Topaz"
+    }
+];
+
+
+/* ==============================
+   TIMELINE RENDERING
+   ============================== */
+
+function initChronicle() {
+
+    const root = document.getElementById("chronicle");
+    const timeline = document.getElementById("chronicle-timeline");
+    const scrollArea = document.getElementById("chronicle-scroll");
+
+    if (!root || !timeline || !scrollArea) return;
+
+    const buttons = root.querySelectorAll(
+        ".chronicle-filters button"
+    );
+
+    const labels = {
+        history: "WORLD HISTORY",
+        story: "ORIGINAL STORY",
+        event: "ANNUAL EVENT",
+        birthday: "BIRTHDAY"
+    };
+
+    const typeOrder = {
+        history: 0,
+        birthday: 1,
+        event: 2,
+        story: 3
+    };
+
+    function getDateValue(item) {
+        const value = item.sortDate || item.date;
+
+        if (!value) return 0;
+
+        const match = value.match(/^(\d{2})\.(\d{2})/);
+
+        if (!match) return 0;
+
+        return Number(match[1]) * 100 + Number(match[2]);
+    }
+
+    function renderChronicle(filter = "all") {
+
+        const entries = chronicleData
+            .filter(item =>
+                filter === "all" || item.type === filter
+            )
+            .sort((a, b) =>
+                a.year - b.year ||
+                getDateValue(a) - getDateValue(b) ||
+                typeOrder[a.type] - typeOrder[b.type]
+            );
+
+        timeline.innerHTML = "";
+
+        let currentYear = null;
+
+        entries.forEach(item => {
+
+            if (currentYear !== item.year) {
+
+                currentYear = item.year;
+
+                const yearHeading = document.createElement("h2");
+                yearHeading.className = "chronicle-year";
+
+                yearHeading.textContent =
+                    filter === "event" || filter === "birthday"
+                        ? "ANNUAL CALENDAR"
+                        : `I.Y. ${item.year}`;
+
+                timeline.appendChild(yearHeading);
+            }
+
+            const entry = document.createElement("article");
+
+            entry.className =
+                "chronicle-entry" +
+                (item.highlight ? " highlight" : "");
+
+            entry.dataset.type = item.type;
+
+            const date = document.createElement("span");
+            date.className = "chronicle-date";
+            date.textContent = item.date || item.year;
+
+            const category = document.createElement("span");
+            category.className = "chronicle-category";
+            category.textContent = item.label || labels[item.type];
+
+            const title = document.createElement("h3");
+            title.textContent = item.title;
+
+            const description = document.createElement("p");
+            description.textContent = item.desc;
+
+            entry.append(date, category, title, description);
+            timeline.appendChild(entry);
+        });
+
+        scrollArea.scrollTop = 0;
+    }
+
+    buttons.forEach(button => {
+
+        button.addEventListener("click", event => {
+
+            event.stopPropagation();
+
+            buttons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            button.classList.add("active");
+
+            renderChronicle(button.dataset.filter);
+        });
+    });
+
+    // 연표 내부 스크롤이 책 넘김 이벤트로
+    // 전달되는 것을 방지
+
+    scrollArea.addEventListener("wheel", event => {
+        event.stopPropagation();
+    }, { passive: true });
+
+    scrollArea.addEventListener("touchstart", event => {
+        event.stopPropagation();
+    }, { passive: true });
+
+    scrollArea.addEventListener("touchmove", event => {
+        event.stopPropagation();
+    }, { passive: true });
+
+    scrollArea.addEventListener("touchend", event => {
+        event.stopPropagation();
+    }, { passive: true });
+
+    renderChronicle("all");
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        initChronicle
+    );
+} else {
+    initChronicle();
+}
