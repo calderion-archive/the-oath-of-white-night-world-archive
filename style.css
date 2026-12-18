@@ -463,3 +463,11 @@ button { font: inherit; }
         font-size: 14px;
     }
 }
+
+/* Chronicle integration */
+.chronicle[hidden] { display:none !important; }
+.chronicle { position:absolute; z-index:3; top:50%; left:50%; transform:translate(-50%,-50%); width:min(94vw,780px); height:min(88svh,760px); border-radius:5px; box-shadow:0 24px 50px #0008; color-scheme:light; }
+.chronicle-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+#chronicleBack { border:1px solid var(--line); background:transparent; color:var(--ink); padding:8px; cursor:pointer; font-size:11px; }
+@media(min-width:900px){ .chronicle { left:auto; right:clamp(36px,7vw,130px); transform:translateY(-50%); width:min(72vw,980px); height:min(84svh,760px); } }
+@media(max-height:500px){ .chronicle { padding:8px 16px; height:96svh; } .chronicle-ornament { margin:3px 0; } .chronicle-header h1 { margin:2px 0; } }

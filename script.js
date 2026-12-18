@@ -137,6 +137,7 @@ tocScene.addEventListener("touchend", (event) => {
 document.querySelectorAll(".toc-entry").forEach((entry) => {
   entry.addEventListener("click", () => {
     const section = entry.dataset.section;
+    if (section === "timeline") { showChronicle(); return; }
     noticeTitle.textContent = sectionNames[section] || "준비 중";
     sectionNotice.classList.add("is-visible");
   });
@@ -146,6 +147,7 @@ noticeBack.addEventListener("click", () => sectionNotice.classList.remove("is-vi
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
+    if (currentPage === "chronicle") { hideChronicle(); return; }
     if (sectionNotice.classList.contains("is-visible")) {
       sectionNotice.classList.remove("is-visible");
     } else if (currentPage === "toc") {
@@ -589,3 +591,19 @@ if (document.readyState === "loading") {
 } else {
     initChronicle();
 }
+
+function showChronicle() {
+  sectionNotice.classList.remove("is-visible");
+  tocScene.classList.remove("is-visible");
+  tocScene.setAttribute("aria-hidden", "true");
+  document.getElementById("chronicle").hidden = false;
+  currentPage = "chronicle";
+  gestureStart = null;
+  document.getElementById("chronicle-scroll").focus({preventScroll:true});
+}
+function hideChronicle() {
+  document.getElementById("chronicle").hidden = true;
+  showToc();
+  document.querySelector('[data-section="timeline"]').focus({preventScroll:true});
+}
+document.getElementById("chronicleBack").addEventListener("click", hideChronicle);
