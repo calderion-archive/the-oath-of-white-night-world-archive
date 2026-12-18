@@ -217,3 +217,249 @@ button { font: inherit; }
   .intro-leaf { transition-duration: .58s; }
   .page-hint { font-size: 10px; margin-top: 12px; }
 }
+
+/* ==============================
+   CALDERION CHRONICLE
+   ============================== */
+
+.chronicle {
+    --paper: #f3ebdb;
+    --ink: #45382c;
+    --muted: #8e7b63;
+    --gold: #a58a57;
+    --line: #cbbba0;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 22px 12px;
+    background: var(--paper);
+    color: var(--ink);
+
+    font-family: "Noto Serif KR", Georgia, serif;
+    overflow: hidden;
+}
+
+.chronicle-header {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.chronicle-subtitle {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.chronicle-header h1 {
+    margin: 8px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 5vw, 38px);
+    font-weight: 400;
+    letter-spacing: 5px;
+}
+
+.chronicle-header p {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.chronicle-ornament {
+    margin: 12px 0;
+    font-size: 12px;
+    color: var(--gold);
+}
+
+/* Filter */
+
+.chronicle-filters {
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 4px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.chronicle-filters button {
+    flex: 1;
+    max-width: 90px;
+    padding: 8px 3px;
+
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.chronicle-filters button:hover {
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+.chronicle-filters button.active {
+    color: var(--ink);
+    background: rgba(165, 138, 87, 0.12);
+    border-color: var(--gold);
+}
+
+/* Scroll Area */
+
+.chronicle-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 12px 8px 24px 0;
+
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: #b6a386 transparent;
+}
+
+.chronicle-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chronicle-scroll::-webkit-scrollbar-thumb {
+    background: #b6a386;
+    border-radius: 4px;
+}
+
+/* Year */
+
+.chronicle-year {
+    margin: 24px 0 18px;
+    padding-bottom: 8px;
+
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+    letter-spacing: 2px;
+
+    color: var(--gold);
+    border-bottom: 1px solid var(--line);
+}
+
+/* Timeline */
+
+.chronicle-entry {
+    position: relative;
+    margin-left: 8px;
+    padding: 0 0 24px 22px;
+    border-left: 1px solid var(--line);
+}
+
+.chronicle-entry::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: -4px;
+
+    width: 7px;
+    height: 7px;
+
+    background: var(--gold);
+    transform: rotate(45deg);
+}
+
+.chronicle-date {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--gold);
+}
+
+.chronicle-category {
+    margin-left: 8px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.chronicle-entry h3 {
+    margin: 7px 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.chronicle-entry p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.9;
+    word-break: keep-all;
+}
+
+/* Category Colors */
+
+.chronicle-entry[data-type="history"]::before {
+    background: #887b69;
+}
+
+.chronicle-entry[data-type="story"]::before {
+    background: #9c6553;
+}
+
+.chronicle-entry[data-type="event"]::before {
+    background: #a58a57;
+}
+
+.chronicle-entry[data-type="birthday"]::before {
+    background: #758c88;
+}
+
+/* Prologue & Finale */
+
+.chronicle-entry.highlight {
+    margin-bottom: 18px;
+    padding: 14px 14px 14px 22px;
+    background: rgba(165, 138, 87, 0.08);
+    border-left: 2px solid var(--gold);
+}
+
+.chronicle-entry.highlight::before {
+    top: 20px;
+    width: 9px;
+    height: 9px;
+    left: -5px;
+}
+
+.chronicle-footer {
+    flex-shrink: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+@media (min-width: 768px) {
+    .chronicle {
+        padding: 32px 40px 18px;
+    }
+
+    .chronicle-entry h3 {
+        font-size: 17px;
+    }
+
+    .chronicle-entry p {
+        font-size: 14px;
+    }
+}
