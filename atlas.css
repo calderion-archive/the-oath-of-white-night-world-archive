@@ -1,0 +1,86 @@
+/* The atlas is a separate leaf of the existing book. */
+.atlas-scene[hidden],.atlas-detail[hidden],#mapInfoClose[hidden]{display:none!important}
+.atlas-scene,.atlas-detail{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e0c995;background:radial-gradient(ellipse,#3a2d22 0%,#211a14 48%,#100e0c 100%);padding:clamp(12px,2vw,25px);overflow:hidden}
+.atlas-header{width:min(100%,1250px);display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.atlas-kicker{font-family:var(--serif-en);font-size:11px;letter-spacing:.17em;margin:0 0 3px;color:#bda479}
+.atlas-header h1{font:600 clamp(27px,4vw,46px)/1 var(--serif-en);margin:0;letter-spacing:.08em;color:#e4c68d}
+.atlas-header h1 span{font:400 clamp(12px,2vw,16px) var(--serif-ko);letter-spacing:0;margin-left:10px;color:#cab896;white-space:nowrap}
+.atlas-actions{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.atlas-actions button,.atlas-pagination button,.atlas-detail-top button{min-height:42px;padding:8px 14px;border:1px solid #92794f;border-radius:3px;color:#eed6a4;background:#30251b;cursor:pointer}
+.atlas-actions button:hover,.atlas-pagination button:hover,.atlas-detail-top button:hover{background:#4a3726}
+.atlas-actions #mapZoomIn,.atlas-actions #mapZoomOut{min-width:42px;font:24px Georgia,serif;padding:3px 8px}
+#mapZoom{font:600 14px Georgia,serif;min-width:48px;text-align:center}
+.atlas-actions button:disabled,.atlas-pagination button:disabled{opacity:.38;cursor:not-allowed}
+.atlas-sheet{width:min(100%,calc((100svh - 178px)*1.44),1250px);padding:7px 7px 0;border:1px solid #8a7150;background:#e4d6b6;box-shadow:0 18px 36px #0008,inset 0 0 18px #7256333b;position:relative}
+.atlas-viewport{position:relative;overflow:hidden;aspect-ratio:1.44;background:#98adb0;border:1px solid #856f50}
+#atlasSvg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:default}
+#atlasSvg.is-zoomed{cursor:grab} #atlasSvg.is-dragging{cursor:grabbing}
+.atlas-territory{fill:transparent;stroke:transparent;stroke-width:3;stroke-linejoin:round;cursor:pointer;transition:fill .15s,stroke .15s;vector-effect:non-scaling-stroke;outline:none}
+.atlas-territory.is-active,.atlas-territory:focus-visible{fill:var(--territory-color);fill-opacity:.23;stroke:var(--territory-color);stroke-width:2.5}
+.atlas-crest{cursor:pointer;outline:none} .atlas-crest image{filter:drop-shadow(0px 3px 3px #1f1e1845);transition:filter .18s;pointer-events:none}
+.atlas-crest:hover image,.atlas-crest:focus-visible image{filter:drop-shadow(0px 0px 8px #fff2c9) drop-shadow(0 2px 2px #493720)}
+.atlas-label{cursor:pointer;outline:none} .atlas-label text{pointer-events:none;paint-order:stroke;stroke:#e3d8b8;stroke-width:3px;stroke-linejoin:round;font-family:Georgia,serif;fill:#413b2e}
+.atlas-label .map-label-ko{font:600 16px var(--serif-ko);stroke-width:2.8px;letter-spacing:.02em}
+.atlas-label .map-label-en{font:italic 13px Georgia,serif;stroke-width:2.5px}
+.atlas-label.region .map-label-ko{font:700 18px var(--serif-ko)}
+.atlas-label.region .map-label-en{font:italic 13.3px Georgia,serif}
+.atlas-label.sea text,.atlas-label.river text{fill:#365c65;stroke:#c0ccd0}
+.atlas-label.sea .map-label-ko{font-size:22px;letter-spacing:.08em}
+.atlas-label.sea .map-label-en{font-size:18px}
+.atlas-label.forest text{fill:#263c2e;stroke:#cbd0ac}
+.atlas-label:focus-visible text,.atlas-label:hover text{stroke:#fff0c8;stroke-width:4px;fill:#4c2c14}
+.map-site-icon{fill:#e2d4b2;stroke:#59503e;stroke-width:1.7;paint-order:stroke fill}
+.atlas-help{position:absolute;left:8px;bottom:8px;max-width:min(385px,calc(100% - 16px));padding:10px 35px 10px 13px;background:#eee5d2f2;color:#493b2b;border:1px solid #987c50;box-shadow:0 4px 12px #26201939;border-radius:3px;pointer-events:none;display:none}
+.atlas-help.is-visible{display:block}
+.atlas-help strong{font-size:14px}.atlas-help p{margin:4px 0 0;font-size:12px;line-height:1.65}
+#mapInfoClose{position:absolute;right:6px;top:6px;border:0;background:transparent;color:#5d4932;font-size:20px;cursor:pointer;pointer-events:auto;line-height:1}
+.atlas-book-footer{display:flex;justify-content:space-between;color:#625039;padding:7px 13px;font:13px Georgia,serif}
+.atlas-pagination{width:min(100%,1250px);display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.atlas-pagination p{margin:0;font-size:12px;color:#cfbd9e;text-align:center;line-height:1.5}
+.atlas-pagination.is-locked p{color:#e7bf83}
+.atlas-pagination button{white-space:nowrap}
+.atlas-detail{justify-content:flex-start;padding:clamp(12px,3vw,36px);overflow:auto;overscroll-behavior:contain}
+.atlas-detail-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;width:min(100%,960px);padding-bottom:14px}
+.atlas-detail-top span{font:12px var(--serif-en);letter-spacing:.13em;text-align:center}
+.atlas-detail-content{background:#e9dfc9;color:#403528;border:1px solid #a98c58;box-shadow:0 17px 55px #0008;width:min(100%,960px);padding:clamp(18px,4vw,44px);overflow:auto;flex:1;min-height:0;max-height:calc(100svh - 100px);outline:none}
+.house-hero{display:grid;grid-template-columns:minmax(110px,205px) 1fr;align-items:center;gap:clamp(10px,3vw,34px);padding-bottom:22px;border-bottom:1px solid #a68e6966}
+.house-hero img{display:block;width:100%;max-height:210px;object-fit:contain}
+.house-hero h1,.character-profile h1,.directory-title{font-weight:600;font-size:clamp(23px,4vw,38px);margin:0 0 6px}
+.house-hero .english,.character-profile .english{font:600 clamp(18px,3vw,29px) var(--serif-en);color:#7f623a;margin:0}
+.house-hero .territory-name{font:italic 16px Georgia,serif;color:#6c5a42;margin:8px 0}
+.house-hero .motto{font-size:15px;font-style:italic;margin:8px 0;color:#76603e}
+.house-info{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:18px 0 22px}
+.house-info div{border-bottom:1px solid #a68e6945;padding:11px 0}
+.house-info dt{font-size:12px;color:#846c48;margin:0 0 6px;letter-spacing:.04em}
+.house-info dd{margin:0;font-size:15px;line-height:1.75}
+.house-subtitle{font-size:19px;margin:22px 0 12px}
+.house-members,.character-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.member-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;border:1px solid #bba77c;background:#f1e9d8;color:#493921;padding:14px;min-height:75px;text-align:left}
+button.member-card{cursor:pointer;transition:background .2s}button.member-card:hover{background:#dfcc9e}
+.member-card strong{font-size:15px}.member-card span{font-size:12px;color:#78674c}.member-card small{font-size:11px;color:#967746}
+.family-inset{display:flex;align-items:center;gap:16px;padding:13px;background:#e3d5b8;border:1px solid #bba77c;margin-top:18px}
+.family-inset img{width:100px;height:112px;object-fit:contain}
+.family-inset p{margin:5px 0;font-size:14px;line-height:1.65}
+.character-profile .profile-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}.profile-facts div{border-bottom:1px solid #a68e6988;padding:12px 0}.profile-facts small{display:block;font-size:12px;color:#90764d;margin-bottom:5px}.character-profile p{font-size:16px;line-height:1.9}
+.atlas-scene button:focus-visible,.atlas-detail button:focus-visible{outline:2px solid #bd8b35;outline-offset:3px}
+@media(max-width:650px){
+  .atlas-scene{justify-content:flex-start;padding:clamp(10px,3vw,18px);gap:8px}
+  .atlas-header{flex-direction:column;align-items:stretch;text-align:center;margin:0;gap:10px}
+  .atlas-header h1 span{display:block;margin:4px 0 0;font-size:13px}
+  .atlas-actions{justify-content:center}.atlas-kicker{font-size:10px}
+  .atlas-sheet{width:100%;margin:auto 0}
+  .atlas-pagination{margin:0;flex-wrap:wrap;justify-content:space-between}
+  .atlas-pagination button{order:1;min-height:44px;flex:1}
+  .atlas-pagination p{width:100%;order:2;font-size:11px}
+  .atlas-help{position:fixed;left:12px;right:12px;bottom:104px;max-width:none;z-index:3;padding:10px 35px 10px 12px;border-color:#92794f;background:#eee5d2}
+  .house-hero{grid-template-columns:100px 1fr;gap:12px}
+  .house-hero .english{font-size:18px}
+  .house-info{grid-template-columns:1fr}.house-members,.character-directory{grid-template-columns:1fr}
+  .atlas-detail-top span{font-size:10px}
+}
+@media(max-height:450px) and (orientation:landscape){.atlas-header{margin-bottom:4px}.atlas-header h1{font-size:25px}.atlas-kicker{font-size:9px}.atlas-scene{padding:6px}.atlas-sheet{width:min(100%,calc((100svh - 112px)*1.44))}.atlas-pagination{margin-top:4px}.atlas-actions button,.atlas-pagination button{min-height:30px;padding:3px 9px}.atlas-book-footer{display:none}}
+@media(max-width:650px) and (min-height:451px){
+  .atlas-sheet{margin:auto 0}
+  .atlas-label.region .map-label-ko{font-size:19px}
+  .atlas-label.region .map-label-en{font-size:14px}
+}

@@ -1,57 +1,23 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#17130f"><title>The Oath of White Night — World Archive</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=characters2"></head><body>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#17130f"><title>The Oath of White Night — World Archive</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="atlas.css"></head><body>
 <main class="experience" id="experience">
 <section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><span class="cover-border"><span class="cover-top">CALDERION</span><span class="cover-emblem" aria-hidden="true">✦</span><span class="cover-title">THE OATH<br>OF WHITE NIGHT</span><span class="cover-rule"></span><span class="cover-subtitle">WORLD ARCHIVE</span><span class="cover-bottom">A CHRONICLE OF THE CONTINENT</span></span></button></div><p class="gesture-hint" id="gestureHint">책을 옆으로 밀거나 터치해 펼치기</p></section>
-<section class="toc-scene" id="tocScene" aria-label="펼쳐진 책과 목차" aria-hidden="true"><div class="open-book" id="openBookSpread"><div class="book-spread"><aside class="toc-left"><p class="eyebrow">THE OATH OF WHITE NIGHT</p><div class="left-ornament" aria-hidden="true">❧</div><p class="left-quote">“기록되지 않은 역사는<br>두 번 사라진다.”</p><p class="left-caption">THE WORLD OF CALDERION</p><span class="page-number">-2-</span></aside><div class="book-gutter" aria-hidden="true"></div><section class="toc-right"><p class="toc-kicker">CONTENTS · 목차</p><h1>차례</h1><p class="toc-description">칼데리온 대륙의 기록과 그 안에 살아가는 이들의 이야기.</p><nav class="toc-list" aria-label="아카이브 목차">
+<section class="toc-scene" id="tocScene" aria-label="펼쳐진 책과 목차" aria-hidden="true"><div class="open-book" id="openBookSpread"><div class="book-spread"><aside class="toc-left"><p class="eyebrow">THE OATH OF WHITE NIGHT</p><div class="left-ornament" aria-hidden="true">❧</div><p class="left-quote">“기록되지 않은 역사는<br>두 번 사라진다.”</p><p class="left-caption">THE WORLD OF CALDERION</p><span class="page-number">Ⅰ</span></aside><div class="book-gutter" aria-hidden="true"></div><section class="toc-right"><p class="toc-kicker">CONTENTS · 목차</p><h1>차례</h1><p class="toc-description">칼데리온 대륙의 기록과 그 안에 살아가는 이들의 이야기.</p><nav class="toc-list" aria-label="아카이브 목차">
 <button class="toc-entry" type="button" data-section="map"><span class="toc-number">01</span><span class="toc-label"><strong>세계 지도</strong><small>WORLD MAP</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
-<button class="toc-entry" type="button" data-section="characters"><span class="toc-number">02</span><span class="toc-label"><strong>등장인물</strong><small>CHARACTERS</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
+<button class="toc-entry" type="button" data-section="characters"><span class="toc-number">02</span><span class="toc-label"><strong>인물 도감</strong><small>CHARACTERS</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
 <button class="toc-entry" type="button" data-section="timeline"><span class="toc-number">03</span><span class="toc-label"><strong>연표</strong><small>CHRONOLOGY</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
-</nav><p class="toc-footer">— FINIS INITIUM EST —</p><span class="page-number">-3-</span></section><div class="leaf-stack" id="leafStack" aria-hidden="true"><div class="intro-leaf leaf-one"></div><div class="intro-leaf leaf-two"></div><div class="intro-leaf leaf-three"></div></div></div></div><p class="page-hint" id="pageHint">오른쪽으로 밀어 표지로 · 목차를 눌러 이동</p><nav class="page-controls" aria-label="책장 이동"><button id="prevPage" type="button">‹ 이전 장</button><button id="nextPage" type="button">다음 장 ›</button></nav><button class="back-to-cover" id="backToCover" type="button">← 표지로 돌아가기</button></section>
-<section class="archive-scene" id="mapScene" aria-label="세계 지도" hidden>
-  <div class="archive-paper map-paper">
-    <header class="archive-heading"><p>WORLD MAP · CALDERION</p><h1>세계 지도</h1></header>
-    <div class="map-window" id="mapWindow" tabindex="0" aria-label="지도 확대 및 이동">
-      <img id="worldMap" src="assets/world-map.webp" alt="칼데리온 대륙 지도" draggable="false" hidden>
-      <p id="mapPlaceholder" class="map-placeholder">지도 이미지 준비 중</p>
+</nav><p class="toc-footer">— FINIS INITIUM EST —</p><span class="page-number">- 3 -</span></section><div class="leaf-stack" id="leafStack" aria-hidden="true"><div class="intro-leaf leaf-one"></div><div class="intro-leaf leaf-two"></div><div class="intro-leaf leaf-three"></div></div></div></div><p class="page-hint" id="pageHint">오른쪽으로 밀어 표지로 · 목차를 눌러 이동</p><button class="back-to-cover" id="backToCover" type="button">← 표지로 돌아가기</button></section>
+<section id="chronicle" class="chronicle" aria-label="연표" hidden><header class="chronicle-header"><span class="chronicle-subtitle">THE OATH OF WHITE NIGHT</span><h1>CHRONICLE</h1><p>칼데리온 연대기</p><div class="chronicle-ornament">──── ◆ ────</div></header><nav class="chronicle-filters" aria-label="연표 분류"><button type="button" class="active" data-filter="all">전체</button><button type="button" data-filter="history">역사</button><button type="button" data-filter="story">원작</button><button type="button" data-filter="event">행사</button><button type="button" data-filter="birthday">생일</button></nav><div id="chronicle-scroll" class="chronicle-scroll" tabindex="0" aria-label="연표 본문"><div id="chronicle-timeline"></div></div><footer class="chronicle-footer"><button id="chronicleBack" type="button">← 목차로 돌아가기</button><span>IMPERIAL ARCHIVES · CALDERION</span></footer></section>
+<section id="atlasScene" class="atlas-scene" hidden aria-label="칼데리온 세계 지도">
+  <header class="atlas-header"><div><p class="atlas-kicker">THE OATH OF WHITE NIGHT · WORLD ARCHIVE</p><h1>CALDERION <span>칼데리온 대륙</span></h1></div><div class="atlas-actions" aria-label="지도 확대 조절"><button id="mapZoomOut" type="button" aria-label="지도 축소">−</button><span id="mapZoom" aria-live="polite">100%</span><button id="mapZoomIn" type="button" aria-label="지도 확대">+</button><button id="mapReset" type="button">초기화</button></div></header>
+  <div class="atlas-sheet">
+    <div class="atlas-viewport" id="mapViewport"><svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" aria-label="상호작용 지도"><image href="assets/calderion-terrain.svg" width="1440" height="1000" pointer-events="none"/><g id="atlasTerritories"></g><g id="atlasLabels"></g><g id="atlasCrests"></g></svg>
+      <div class="atlas-help" id="atlasHelp" role="status"><strong id="mapInfoTitle">영토와 지명 탐색</strong><p id="mapInfoText">문장을 누르면 가문을 열람할 수 있습니다. 영토나 지명 위에 커서를 올리거나 탭하세요.</p><button id="mapInfoClose" type="button" aria-label="정보 닫기" hidden>×</button></div>
     </div>
-    <div class="map-tools" aria-label="지도 확대 및 축소">
-      <button id="zoomOut" type="button" aria-label="축소" disabled>−</button>
-      <button id="zoomReset" type="button" disabled>맞춤 · 100%</button>
-      <button id="zoomIn" type="button" aria-label="확대" disabled>+</button>
-    </div>
-    <p class="map-instructions">두 손가락으로 확대 · 확대 후 드래그</p>
-    <span class="archive-number map-number-left">-4-</span><span class="archive-number map-number-right">-5-</span>
+    <footer class="atlas-book-footer"><span>− 4 −</span><span>− 5 −</span></footer>
   </div>
-  <nav class="page-controls" aria-label="책장 이동"><button type="button" data-go="toc">‹ 목차</button><button type="button" data-go="characters">등장인물 ›</button></nav>
+  <nav class="atlas-pagination" aria-label="책 페이지 이동"><button type="button" id="mapPrev" data-map-nav>‹ 목차</button><p id="mapStatus" role="status">휠·두 손가락으로 확대 · 초기 상태에서 좌우로 페이지 이동</p><button type="button" id="mapNext" data-map-nav>인물 도감 ›</button></nav>
 </section>
-<section class="archive-scene character-scene" id="charactersScene" aria-label="등장인물" hidden>
-  <div class="archive-paper character-spread" id="characterSpread" data-leaf="0">
-    <section class="character-leaf roster-left" aria-label="등장인물 첫 장">
-      <header class="archive-heading"><p>CHARACTERS · CALDERION</p><h1>등장인물</h1></header>
-      <div class="portrait-grid" id="rosterFirst"></div>
-      <span class="character-page-number">-6-</span>
-    </section>
-    <section class="character-leaf roster-right" aria-label="등장인물 다음 장">
-      <div class="portrait-grid" id="rosterSecond"></div>
-      <span class="character-page-number">-7-</span>
-    </section>
-  </div>
-  <nav class="page-controls" aria-label="책장 이동">
-    <button type="button" id="rosterPrev">‹ 세계 지도</button><button type="button" id="rosterNext">연표 ›</button>
-  </nav>
-  <button type="button" class="back-to-cover" data-go="toc">← 목차로 돌아가기</button>
-</section>
-<section class="archive-scene character-scene" id="characterDetailScene" aria-label="등장인물 상세" hidden>
-  <div class="archive-paper profile-paper" id="profilePaper">
-    <article class="profile-layout" id="profileContent"></article>
-    <span class="character-page-number" id="profilePageNumber"></span>
-  </div>
-  <nav class="page-controls profile-controls" aria-label="다른 등장인물">
-    <button type="button" id="profilePrev">‹ 이전 인물</button>
-    <button type="button" id="profileBack">등장인물</button>
-    <button type="button" id="profileNext">다음 인물 ›</button>
-  </nav>
-</section>
-<div id="characterTurnSheet" class="character-turn-sheet" hidden aria-hidden="true"></div>
-<section id="chronicle" class="chronicle" aria-label="연표" hidden><header class="chronicle-header"><span class="chronicle-subtitle">THE OATH OF WHITE NIGHT</span><h1>CHRONICLE</h1><p>칼데리온 연대기</p><div class="chronicle-ornament">──── ◆ ────</div></header><nav class="chronicle-filters" aria-label="연표 분류"><button type="button" class="active" data-filter="all">전체</button><button type="button" data-filter="history">역사</button><button type="button" data-filter="story">원작</button><button type="button" data-filter="event">행사</button><button type="button" data-filter="birthday">생일</button></nav><div id="chronicle-scroll" class="chronicle-scroll" tabindex="0" aria-label="연표 본문"><div id="chronicle-timeline"></div></div><footer class="chronicle-footer"><button id="chroniclePrev" type="button">‹ 등장인물</button><button id="chronicleBack" type="button">← 목차로 돌아가기</button><span>IMPERIAL ARCHIVES · CALDERION</span></footer></section>
-</main><script src="characters.js?v=characters2"></script><script src="script.js?v=characters2"></script></body></html>
+<section id="atlasDetail" class="atlas-detail" hidden aria-label="국가 및 가문 상세 페이지"><header class="atlas-detail-top"><button type="button" id="detailBack">‹ 지도</button><span>WORLD ARCHIVE · COAT OF ARMS</span></header><div id="detailContent" class="atlas-detail-content" tabindex="-1"></div></section>
+<section id="characterScene" class="atlas-detail" hidden aria-label="인물 도감"><header class="atlas-detail-top"><button type="button" id="characterBack">‹ 지도</button><span>WORLD ARCHIVE · CHARACTERS</span><button type="button" id="characterTimeline">연표 ›</button></header><div id="characterContent" class="atlas-detail-content" tabindex="-1"></div></section>
+<div class="section-notice" id="sectionNotice" role="status" aria-live="polite"><div class="notice-card"><p class="notice-kicker">WORLD ARCHIVE</p><h2 id="noticeTitle">준비 중</h2><p id="noticeDescription">이 항목은 다음 제작 단계에서 연결합니다.</p><button id="noticeBack" type="button">목차로 돌아가기</button></div></div></main><script src="script.js"></script><script src="atlas-data.js"></script><script src="atlas.js"></script></body></html>

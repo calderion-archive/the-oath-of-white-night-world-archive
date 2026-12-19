@@ -1,27 +1,26 @@
-# 백야의 서약 — Calderion World Archive
+# The Oath of White Night — Calderion Atlas
+기존 `calderion-chronicle.zip`의 책 표지, 목차와 연표를 기반으로 세계 지도 페이지(-4-, -5-)를 추가한 버전입니다. 빌드나 외부 라이브러리 없이 실행됩니다.
 
-초기 프로토타입입니다. HTML/CSS/JavaScript만 사용하며 별도의 설치가 필요하지 않습니다.
+## GitHub Pages에 올리는 방법
+1. 현재 저장소를 백업한 뒤 압축을 풉니다.
+2. 압축 내 `index.html`, `style.css`, `script.js`, `atlas.css`, `atlas-data.js`, `atlas.js` 및 `assets` 폴더를 기존 GitHub Pages 루트에 동일한 경로로 업로드합니다. 기존 사이트에 다른 에셋이 있다면 그대로 둡니다.
+3. Commit changes 후 GitHub Pages 배포를 기다립니다. 기존 저장소의 최근 추가 수정사항이 이 파일 묶음에는 포함되어 있지 않을 수 있으니 백업해 둡니다.
 
-## 로컬에서 보기
-1. 압축을 풉니다.
-2. `index.html` 파일을 더블 클릭해 브라우저에서 엽니다.
-3. 국가/영지와 인물 카드를 클릭해 상세 기록을 확인합니다.
+## 지도 사용
+- PC: 휠 혹은 +/−로 확대/축소, 확대 후 드래그로 지도 이동
+- 모바일: 두 손가락 핀치 또는 +/−, 확대 후 한 손가락 드래그
+- 100% 초기 상태에서만 좌우 버튼, 스와이프, 화살표 키로 책장을 넘길 수 있습니다.
+- 영토 또는 가문 이름에 마우스 커서를 올리거나 탭하면 해당 경계를 강조하며 정보가 표시됩니다.
+- 문장을 클릭/탭하면 국가·가문 상세 페이지에 들어갑니다. 주요 인물 카드를 누르면 인물 페이지로 연결됩니다.
+- 검은 숲의 공개 정보는 ???로 유지합니다.
 
-## GitHub Pages에 공개하기
-1. GitHub에서 새 Public Repository를 만듭니다. 예: `white-night-archive`
-2. 이 폴더 안의 파일(`index.html`, `style.css`, `script.js`)을 저장소 최상위에 업로드합니다.
-3. 저장소의 Settings → Pages로 이동합니다.
-4. Build and deployment에서 `Deploy from a branch`를 선택합니다.
-5. Branch는 `main`, 폴더는 `/ (root)`로 지정하고 Save를 누릅니다.
-6. 잠시 후 `https://계정이름.github.io/저장소이름/` 주소로 공개됩니다.
+## 편집 파일
+- assets/calderion-terrain.svg: 지명 / 문장 / 국경 레이어 없는 지도 지형
+- atlas-data.js: 영토 경계 path, 문장 및 지명 좌표, 공개 정보, 가문 데이터와 인물 데이터
+- assets/crests: 원본 투명 PNG 11종
+- assets/crests/map: 지도 위 표시를 위한 저용량 WebP (투명 배경 유지)
+- atlas.js: 지도 조작, 정보 표시, 상세 페이지 전환
+- atlas.css: 지도 및 상세 페이지 스타일
+- build-terrain.cjs: 지형 SVG 재생성용 Node 스크립트. 자료 보존용이며 GitHub Pages 구동에는 필요 없습니다.
 
-## 파일 역할
-- `index.html`: 페이지 구조와 콘텐츠 영역
-- `style.css`: 색상, 글꼴, 배치, 반응형 디자인
-- `script.js`: 메뉴 전환, 검색, 국가/인물 상세 팝업과 데이터
-
-## 수정할 때
-국가/영지 정보는 `script.js`의 `lands` 배열, 인물 정보는 `people` 배열에서 수정합니다.
-현재 지도는 정확한 지형도가 아니라 위치 관계를 위한 개략 인덱스입니다. 확정된 지도 이미지나 SVG가 준비되면 교체하는 것이 좋습니다.
-
-초기 버전에 들어간 설정은 현재까지 정리된 세계관 정보를 바탕으로 한 시작용 데이터입니다. 세부 설정은 직접 확인하고 수정해 주세요.
+지형은 현재 텍스트 배치에 기반한 벡터 지도 초안이며, 미정 해안선과 영지 경계는 편집 가능한 임시 도형입니다. 가문 상세 내용은 앞서 확정한 내용과 이전에 허용한 임의 보완 설명을 사용했습니다. 인물 도감은 현재 링크 연결 및 공개 프로필 중심입니다.
