@@ -202,35 +202,8 @@ function showHouse(id){
   if(personId){card.append(H('small',{},'인물 상세 보기'));card.addEventListener('click',()=>showCharacters(personId,'house'));}
   members.append(card);
  }
- root.append(members);root.scrollTop=0;root.focus({preventScroll:true});
+ root.append(members);updateHousePageNumber(id);root.scrollTop=0;root.focus({preventScroll:true});
 }
 function backFromHouse(){showAtlas();}
 document.getElementById('detailBack').addEventListener('click',backFromHouse);
-function showCharacters(id=null,origin='map'){
- if(origin!=='directory'){characterOrigin=origin;characterReturnHouse=origin==='house'?selectedHouse:null;}
- selectedPerson=id;
- setHidden(mapScene,true);setHidden(detailScene,true);setHidden(characterScene,false);
- tocScene.classList.remove('is-visible');tocScene.setAttribute('aria-hidden','true');
- currentPage='characters';gestureStart=null;
- const root=document.getElementById('characterContent');root.replaceChildren();
- const back=document.getElementById('characterBack');back.textContent=id&&origin==='directory'?'‹ 인물 도감':characterOrigin==='house'?'‹ 가문':characterOrigin==='toc'?'‹ 목차':'‹ 지도';
- if(id&&ATLAS.people[id]){
-  const [name,en,role,desc,house,gem]=ATLAS.people[id];
-  const p=H('article',{class:'character-profile'});p.append(H('p',{class:'english'},en),H('h1',{},name),H('p',{},desc));
-  const facts=H('div',{class:'profile-facts'});for(const [k,v] of [['직위',role],['소속',house],['개인 상징',gem]]){const box=H('div');box.append(H('small',{},k),H('strong',{},v));facts.append(box);}p.append(facts);root.append(p);
- }else{
-  root.append(H('h1',{class:'directory-title'},'인물 도감'));
-  const grid=H('div',{class:'character-directory'});
-  Object.entries(ATLAS.people).forEach(([pid,p])=>{const b=H('button',{class:'member-card',type:'button'});b.append(H('strong',{},p[0]),H('span',{},p[1]+' · '+p[2]));b.addEventListener('click',()=>showCharacters(pid,'directory'));grid.append(b);});root.append(grid);
- }
- root.scrollTop=0;root.focus({preventScroll:true});
-}
-function backFromCharacters(){
- if(selectedPerson&&document.getElementById('characterBack').textContent.includes('인물 도감')){showCharacters(null,'directory');return;}
- if(characterOrigin==='house'&&characterReturnHouse){showHouse(characterReturnHouse);return;}
- if(characterOrigin==='toc'){setHidden(characterScene,true);showToc();return;}
- showAtlas();
-}
-document.getElementById('characterBack').addEventListener('click',backFromCharacters);
-document.getElementById('characterTimeline').addEventListener('click',()=>{setHidden(characterScene,true);showChronicle();});
 initAtlas();

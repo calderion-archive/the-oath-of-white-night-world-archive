@@ -1,74 +1,207 @@
-/* Public character profiles. Edit these records as lorebook entries evolve.
-   Only verified/previously established details are included; no private story spoilers. */
-const characterData = [
-  {
-    id:"luciel", short:"루시엘", name:"루시엘 폰 아스테르", roman:"Luciel von Aster",
-    role:"아스테르 제국 황태자", affiliation:"아스테르 황실", birthday:"9월 10일", symbol:"사파이어 · 과꽃",
-    appearance:"백금발, 푸른 눈. 흰색과 짙은 청색을 기본으로 한 금사 장식 황실 예복.",
-    trait:"여유로운 미소와 절제된 태도로 속내를 감추는 황위 계승자.",
-    duty:"황실의 후계자로서 제국의 정치와 외교에 관여한다."
-  },
-  {
-    id:"cailus", short:"카일러스", name:"카일러스 폰 프로스트", roman:"Cailus von Frost",
-    role:"프로스트 대공국 대공", affiliation:"프로스트 대공가", birthday:"1월 24일", symbol:"흑요석 · 은빛 늑대", personality:"ISTP",
-    appearance:"흑발, 회흑색 눈. 검술로 단련된 체격과 검은 모피를 두른 제복.",
-    trait:"과묵하고 실질적인 판단을 중시하며, 책임과 행동으로 신뢰를 쌓는다.",
-    duty:"독립 대공국의 군주이자 북부 마수 최전선의 군사 지휘관."
-  },
-  {
-    id:"serena", short:"세레나", name:"세레나 폰 블랑셰", roman:"Serena von Blanche",
-    role:"블랑셰 백작가 영애 · 치유마법 사용자", affiliation:"블랑셰 백작가", birthday:"10월 1일", symbol:"오팔",
-    appearance:"금발, 맑은 연보랏빛 눈. 단정하고 청초한 인상.",
-    trait:"온화한 인상 속에 올곧은 의지와 당찬 면모를 지닌다.",
-    duty:"몰락한 백작가의 영애로서 데뷔탕트를 치렀으며, 신전에 종속되지 않는 독립적인 치유 능력자."
-  },
-  {
-    id:"rosalind", short:"로잘린드", name:"로잘린드 폰 로젠하임", roman:"Rosalind von Rosenheim",
-    role:"로젠하임 후작가 영애", affiliation:"로젠하임 후작가", birthday:"7월 15일", symbol:"루비 · 부채",
-    appearance:"붉은 머리와 붉은 눈. 장미와 루비 장식을 활용하는 화려하고 우아한 귀족.",
-    trait:"당당하고 날카로운 사교적 감각을 지니며 사람과 관계 사이의 흐름을 읽는다.",
-    duty:"서부 로젠하임 후작가의 영애로서 제국 사교계에서 활약한다."
-  },
-  {
-    id:"adrian", short:"에드리안", name:"에드리안 폰 발테른", roman:"Adrian von Valtern",
-    role:"발테른 공작가 후계자(소공작)", affiliation:"발테른 공작가", birthday:"5월 24일", symbol:"에메랄드 · 차", age:"26세", personality:"ISFJ",
-    appearance:"백발, 녹안. 단정한 백색과 녹색의 귀족 예복.",
-    trait:"온화하고 세심한 태도를 지니며, 가문과 자신의 책무를 소중히 여긴다.",
-    duty:"남부 발테른 공작가의 후계자로서 농업·식량과 영지 경영에 밝다."
-  },
-  {
-    id:"leonel", short:"레오넬", name:"레오넬 폰 마레노스", roman:"Leonel von Marenos",
-    role:"마레노스 공작 · 해군 지휘관", affiliation:"마레노스 공작가", birthday:"3월 7일", symbol:"아쿠아마린 · 은빛 닻", age:"28세", personality:"ESFP · 7w8",
-    appearance:"깊은 청록빛 머리, 아쿠아마린빛 눈, 햇빛에 그을린 피부.",
-    trait:"호쾌하고 친화력이 뛰어나며 현장에서의 실무와 판단에 밝다.",
-    duty:"서남부 마레노스 공작령의 통치자로서 해군, 항만, 해양 질서와 해상무역을 관장한다."
-  },
-  {
-    id:"edwin", short:"에드윈", name:"에드윈 폰 크뇌펠", roman:"Edwin von Knopfel",
-    role:"마탑주", affiliation:"마탑", birthday:"2월 16일", symbol:"자수정", age:"29세",
-    appearance:"은발, 보랏빛 눈. 마법학자의 정복과 자수정 장식.",
-    trait:"마력 현상의 원리와 증거를 탐구하는 학술적·분석적 태도.",
-    duty:"독립적인 마탑을 이끌며 마법 연구와 마력 이상 현상의 조사에 관여한다."
-  },
-  {
-    id:"yurian", short:"유리안", name:"유리안", roman:"Yurian",
-    role:"대신관", affiliation:"신전", birthday:"11월 29일", symbol:"임페리얼 토파즈", age:"32세", personality:"INFJ · 1w2",
-    appearance:"금발, 금안. 백색과 금빛의 신전 예복.",
-    trait:"온화하면서도 확고한 도덕적 기준과 종교적 책임 의식을 지닌다.",
-    duty:"독립적인 신전의 지도자로서 신성재판과 제도적 구휼을 관장하며 황실 신년 축성을 집전한다."
-  },
-  {
-    id:"ilona", short:"일로나", name:"일로나 바토리", roman:"Ilona Báthory",
-    role:"베르카인 왕국 외교대신 · 상주 특명전권대사", affiliation:"베르카인 왕국", birthday:"8월 27일", symbol:"페리도트 · 분홍 작약", age:"29세", personality:"ESFJ · 3w2",
-    appearance:"더스티 로즈 핑크 헤어, 딥 올리브 그린 아이. 우아한 올리브색 예복.",
-    trait:"우아한 사교적 태도와 정교한 관계 조율 능력을 갖춘 외교가.",
-    duty:"베르카인 왕국의 외교를 담당하며 제국에 상주하는 특명전권대사로 활동한다."
-  },
-  {
-    id:"perla", short:"페를라", name:"페를라 콘티니", roman:"Perla Contini",
-    role:"아르벨로스 공화국 원로원 의원", affiliation:"아르벨로스 공화국", birthday:"6월 26일", symbol:"진주 · 자개 · 황금 나침반", age:"26세", personality:"INTJ · 1w9",
-    appearance:"짙은 애시 브라운 머리, 스모키 토파즈빛 눈, 밝은 상아색 피부. 슬레이트 블루와 아이보리, 샴페인 골드 장식의 공식복.",
-    trait:"원칙과 장기적 관점을 중시하며 냉철한 분석과 판단을 바탕으로 정책을 검토한다.",
-    duty:"대평의회 아래 원로원에서 정책 심의·의결과 행정 실무를 담당한다."
-  }
+/* The Oath of White Night — the character leaves of the world archive.
+   All page numbers are assigned from the same ordered manifest. */
+const CHARACTER_ORDER = ['luciel','cailus','serena','rosalind','adrian','leonel','edwin','yurian','ilona','perla'];
+const CHARACTER_INDEX = [CHARACTER_ORDER.slice(0,4), CHARACTER_ORDER.slice(4)];
+const PREFERRED_HOUSE_ORDER = ['aster','frost','arden','rosenheim','valtern','blanche','marenos','verkain','arvelos'];
+const HOUSE_ORDER = [...PREFERRED_HOUSE_ORDER, ...ATLAS.regions.map(r=>r.id).filter(id=>!PREFERRED_HOUSE_ORDER.includes(id))];
+const BOOK_PAGE_ORDER = [
+  'toc', 'map-left', 'map-right',
+  ...HOUSE_ORDER.filter(id=>ATLAS.regions.some(r=>r.id===id)).map(id=>'house:'+id),
+  ...CHARACTER_INDEX.map((_,i)=>'directory:'+i),
+  ...CHARACTER_ORDER.map(id=>'person:'+id), 'timeline'
 ];
+function bookPageNumber(key) {
+  const position = BOOK_PAGE_ORDER.indexOf(key);
+  return position === -1 ? null : 3 + position;
+}
+function bookPageLabel(key) {
+  const n = bookPageNumber(key);
+  return n === null ? '' : '- '+ n +' -';
+}
+document.querySelectorAll('[data-page-key]').forEach(el=>{
+  el.textContent=bookPageLabel(el.dataset.pageKey);
+});
+function updateHousePageNumber(id){
+  document.getElementById('housePageNumber').textContent=bookPageLabel('house:'+id);
+}
+
+/* Additional PUBLIC character details. Heights and unconfirmed ages are editable
+   suggestions, not hidden lore. No meta knowledge or changed-world plot. */
+const CHARACTER_PROFILES = {
+  luciel: {short:'루시엘',age:24,height:187,appearance:'백금발, 맑은 벽안',personality:'여유롭고 예의 바르며 판단력이 빠르다.',description:'아스테르 제국의 황태자. 오토 황제와 엘레오노라 황후의 장남으로, 공식적인 황위 계승자이다. 격식 있는 태도와 뛰어난 화술로 황실의 품위를 지킨다.'},
+  cailus: {short:'카일러스',age:27,height:192,appearance:'흑발, 회흑안',personality:'과묵하고 현실적이며 결단력이 뛰어나다.',description:'프로스트 대공국의 군주. 북방의 마수로부터 대륙을 지키는 최전선의 지휘관으로, 검술에 능하고 설원의 지배자라 불리는 대공가를 이끈다.'},
+  serena: {short:'세레나',age:19,height:162,appearance:'금발, 연보랏빛 눈',personality:'다정하고 올곧으며 어려움 속에서도 당차다.',description:'몰락한 블랑셰 백작가의 영애이자 『백야의 서약』의 여주인공. 황궁 봄 대연회에서 데뷔탕트를 치르며 희귀한 치유 능력을 지닌 인물로 등장한다.'},
+  rosalind: {short:'로잘린드',age:23,height:170,appearance:'적발, 적안',personality:'자신감 있고 재치 있으며 사교에 능하다.',description:'로젠하임 후작가의 영애. 서부의 유력 귀족 가문 출신으로 사교계에서 두각을 드러낸다. 붉은 장미와 루비, 검은 레이스 부채가 그녀의 인상을 대표한다.'},
+  adrian: {short:'에드리안',age:26,height:186,appearance:'백발, 녹안',personality:'온화하고 세심하며 예의를 중시한다.',description:'발테른 공작가의 장남이자 후계자. 풍요로운 남부의 명문가를 대표하는 귀족으로, 차분하고 부드러운 태도로 알려져 있다.'},
+  leonel: {short:'레오넬',age:28,height:189,appearance:'짙은 청색 머리, 푸른 눈',personality:'호쾌하고 친화적이며 현장 실무에 밝다.',description:'마레노스 공작가의 현 가주. 제국 해군과 헤스페리아 해의 해양 질서를 통솔하는 젊은 공작으로, 항해와 해상 교역에 능하다.'},
+  edwin: {short:'에드윈',age:28,height:183,appearance:'은빛 장발, 보랏빛 눈',personality:'지적 호기심이 강하고 논리와 연구를 중시한다.',description:'마탑주이자 마도공학 분야의 마법학자. 제국력 840년, 26세의 나이에 마탑주에 취임하여 마탑의 연구와 운영을 맡고 있다.'},
+  yurian: {short:'유리안',age:32,height:185,appearance:'금빛 장발, 금안',personality:'온화하고 신중하며 책임감이 강하다.',description:'대신전의 대신관. 강한 신성력을 지녔으며 신성재판과 구휼을 관장한다. 신년 황실 알현에서 황제에 대한 축성을 집전한다.'},
+  ilona: {short:'일로나',age:29,height:172,appearance:'더스티 로즈빛 머리, 올리브 녹안',personality:'사교적이고 능숙하며 협상에 밝다.',description:'베르카인 왕국의 왕실 방계 출신 외교대신. 우아하고 절제된 태도로 왕국의 외교 관계와 교섭을 담당한다.'},
+  perla: {short:'페를라',age:26,height:167,appearance:'갈색 머리, 회갈색 눈',personality:'이성적이고 꼼꼼하며 원칙을 중시한다.',description:'아르벨로스 공화국의 원로원 의원. 콘티니 가문의 출신으로 원로원에서 정책의 실무적인 심의와 의결을 담당한다.'},
+};
+const CHARACTER_LEAVES = [
+  ...CHARACTER_INDEX.map((ids,i)=>({key:'directory:'+i,ids,type:'directory'})),
+  ...CHARACTER_ORDER.map(id=>({key:'person:'+id,id,type:'person'}))
+];
+const characterBook = document.getElementById('characterContent');
+const characterPrevious = document.getElementById('characterPrevious');
+const characterNext = document.getElementById('characterTimeline');
+const characterStatus = document.getElementById('characterStatus');
+const characterBack = document.getElementById('characterBack');
+const characterSpread = window.matchMedia('(min-width: 760px) and (min-height: 420px)');
+const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+let characterLeaf = 0, characterTurning = false, characterTurnTimer=0;
+let characterPointer = null, characterClickBlock = 0;
+
+function currentCharacterSpreadStart(index=characterLeaf){
+  return characterSpread.matches?Math.floor(index/2)*2:index;
+}
+function makePortrait(id,small=false){
+  return H('img',{
+    class:small?'directory-portrait':'profile-portrait',
+    src:'assets/characters/'+id+'.webp',
+    alt:CHARACTER_PROFILES[id].short+' 초상화',
+    width:'960',height:'960',draggable:'false',decoding:'async'
+  });
+}
+function createCharacterLeaf(leaf,index){
+  const page=H('article',{class:'character-leaf '+(leaf.type==='directory'?'directory-leaf':'profile-leaf'),
+    'data-leaf':String(index),'aria-label':bookPageLabel(leaf.key)+' '+(leaf.type==='directory'?'등장인물 목차':CHARACTER_PROFILES[leaf.id].short)});
+  const body=H('div',{class:'character-leaf-body'});
+  if(leaf.type==='directory'){
+    if(index===0)body.append(H('h1',{class:'directory-heading'},'등장인물'));
+    const grid=H('div',{class:'portrait-grid '+(leaf.ids.length===4?'two-rows':'three-rows')});
+    for(const id of leaf.ids){
+      const button=H('button',{class:'portrait-card',type:'button','data-person':id,'aria-label':ATLAS.people[id][0]+' 상세 페이지'});
+      button.append(makePortrait(id,true),H('span',{},CHARACTER_PROFILES[id].short));
+      button.addEventListener('click',()=>showCharacters(id,'directory'));
+      grid.append(button);
+    }
+    body.append(grid);
+  } else {
+    const id=leaf.id, p=CHARACTER_PROFILES[id], person=ATLAS.people[id];
+    body.append(makePortrait(id));
+    const heading=H('div',{class:'profile-heading'});
+    heading.append(H('h1',{tabindex:'-1'},p.short),H('p',{class:'profile-full-name'},person[0]),H('p',{class:'profile-role'},person[2]));
+    body.append(heading);
+    const facts=H('dl',{class:'character-facts'});
+    const birthday=chronicleData.find(item=>item.type==='birthday' && item.title===p.short+'의 생일');
+    const entries=[['나이',p.age+'세'],['키',p.height+'cm'],['생일',birthday?birthday.date.replace('.', '월 ')+'일':'—'],['상징',person[5]],['외관',p.appearance],['성격',p.personality]];
+    for(const [key,value] of entries){
+      const item=H('div',{class:(key==='외관'||key==='성격')?'fact-wide':''});
+      item.append(H('dt',{},key),H('dd',{},value));facts.append(item);
+    }
+    body.append(facts,H('p',{class:'character-description'},p.description));
+    const back=H('button',{type:'button',class:'directory-return'},'‹ 인물 목차로 돌아가기');
+    back.addEventListener('click',()=>goCharacterLeaf(0));
+    page.append(body,back,H('footer',{class:'character-page-number'},bookPageLabel(leaf.key)));
+    return page;
+  }
+  page.append(body,H('footer',{class:'character-page-number'},bookPageLabel(leaf.key)));
+  return page;
+}
+
+function renderCharacterBook(){
+  const start=currentCharacterSpreadStart(), end=Math.min(start+(characterSpread.matches?2:1),CHARACTER_LEAVES.length);
+  const fragment=document.createDocumentFragment();
+  for(let i=start;i<end;i++)fragment.append(createCharacterLeaf(CHARACTER_LEAVES[i],i));
+  characterBook.replaceChildren(fragment);
+  characterBook.classList.toggle('is-spread',characterSpread.matches);
+  selectedPerson=CHARACTER_LEAVES[characterLeaf].id||null;
+  const first=bookPageNumber(CHARACTER_LEAVES[start].key),last=bookPageNumber(CHARACTER_LEAVES[end-1].key);
+  characterStatus.textContent=first===last?String(first):first+'–'+last;
+  characterPrevious.textContent=start===0?'‹ 지도':'‹ 이전';
+  characterPrevious.setAttribute('aria-label',start===0?'지도 페이지':'이전 페이지');
+  characterNext.textContent=end===CHARACTER_LEAVES.length?'연표 ›':'다음 ›';
+  characterNext.setAttribute('aria-label',end===CHARACTER_LEAVES.length?'연표 페이지':'다음 페이지');
+  characterBack.textContent=selectedPerson?'‹ 인물 목차':characterOrigin==='house'?'‹ 가문':characterOrigin==='toc'?'‹ 목차':'‹ 지도';
+}
+function finishCharacterTurn(){
+  clearTimeout(characterTurnTimer);
+  characterBook.querySelectorAll('.turning-leaf').forEach(el=>el.remove());
+  characterBook.classList.remove('is-turning','is-entering');
+  characterTurning=false;
+}
+function goCharacterLeaf(index,{animate=true,entering=false,focus=false}={}){
+  index=Math.max(0,Math.min(CHARACTER_LEAVES.length-1,index));
+  if(characterTurning)finishCharacterTurn();
+  const oldStart=currentCharacterSpreadStart(),newStart=currentCharacterSpreadStart(index);
+  const forward=newStart>=oldStart;
+  const oldPages=[...characterBook.querySelectorAll(':scope > .character-leaf')];
+  const outgoing=(!entering&&animate&&newStart!==oldStart&&oldPages.length&&!motionReduced.matches)
+    ?oldPages[forward?oldPages.length-1:0].cloneNode(true):null;
+  characterLeaf=index;renderCharacterBook();
+  if(outgoing){
+    outgoing.classList.add('turning-leaf',forward?'turn-forward':'turn-backward');
+    outgoing.setAttribute('aria-hidden','true');outgoing.inert=true;
+    characterBook.append(outgoing);characterBook.classList.add('is-turning');
+    characterTurning=true;characterTurnTimer=setTimeout(finishCharacterTurn,610);
+  } else if(entering&&animate&&!motionReduced.matches){
+    characterBook.classList.add('is-entering');
+    characterTurning=true;characterTurnTimer=setTimeout(finishCharacterTurn,480);
+  }
+  if(focus){
+    const h=characterBook.querySelector('[data-leaf="'+index+'"] h1');
+    (h||characterBook).focus({preventScroll:true});
+  }
+}
+function showCharacters(id=null,origin='map'){
+  if(id&&!CHARACTER_ORDER.includes(id))return;
+  const entering=currentPage!=='characters';
+  if(origin!=='directory'){
+    characterOrigin=origin;characterReturnHouse=origin==='house'?selectedHouse:null;
+  }
+  setHidden(mapScene,true);setHidden(detailScene,true);setHidden(document.getElementById('chronicle'),true);
+  tocScene.classList.remove('is-visible');tocScene.setAttribute('aria-hidden','true');
+  setHidden(characterScene,false);currentPage='characters';gestureStart=null;
+  goCharacterLeaf(id?CHARACTER_ORDER.indexOf(id)+CHARACTER_INDEX.length:0,{entering,focus:true});
+}
+function backFromCharacters(){
+  if(selectedPerson){goCharacterLeaf(0,{focus:true});return;}
+  finishCharacterTurn();
+  if(characterOrigin==='house'&&characterReturnHouse){setHidden(characterScene,true);showHouse(characterReturnHouse);return;}
+  if(characterOrigin==='toc'){setHidden(characterScene,true);showToc();return;}
+  showAtlas();
+}
+function navigateCharacter(direction){
+  if(currentPage!=='characters'||characterTurning)return;
+  const step=characterSpread.matches?2:1,start=currentCharacterSpreadStart(),target=start+direction*step;
+  if(target<0){finishCharacterTurn();showAtlas();return;}
+  if(target>=CHARACTER_LEAVES.length){finishCharacterTurn();setHidden(characterScene,true);showChronicle();return;}
+  goCharacterLeaf(target);
+}
+characterPrevious.addEventListener('click',()=>navigateCharacter(-1));
+characterNext.addEventListener('click',()=>navigateCharacter(1));
+characterBack.addEventListener('click',backFromCharacters);
+document.getElementById('characterMainContents').addEventListener('click',()=>{finishCharacterTurn();setHidden(characterScene,true);showToc();});
+document.getElementById('chroniclePrevious').addEventListener('click',()=>{
+  showCharacters('perla','map');
+});
+characterSpread.addEventListener('change',()=>{if(currentPage==='characters'){finishCharacterTurn();renderCharacterBook();}});
+document.addEventListener('keydown',e=>{
+  if(currentPage!=='characters'||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();navigateCharacter(e.key==='ArrowLeft'?-1:1);}
+});
+/* Click in a page margin, mouse drag or horizontal touch swipes. */
+characterBook.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+  characterPointer={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+window.addEventListener('pointerup',e=>{
+  if(!characterPointer||e.pointerId!==characterPointer.id)return;
+  const {x,y}=characterPointer;characterPointer=null;
+  if(currentPage!=='characters')return;
+  const dx=e.clientX-x,dy=e.clientY-y;
+  if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.3){
+    characterClickBlock=performance.now()+420;navigateCharacter(dx<0?1:-1);
+  }
+});
+window.addEventListener('pointercancel',()=>{characterPointer=null;});
+characterBook.addEventListener('click',e=>{
+  if(performance.now()<characterClickBlock){e.preventDefault();e.stopImmediatePropagation();}
+},true);
+characterBook.addEventListener('click',e=>{
+  if(e.target.closest('button,a')||characterTurning)return;
+  const rect=characterBook.getBoundingClientRect();
+  navigateCharacter(e.clientX<rect.left+rect.width/2?-1:1);
+});

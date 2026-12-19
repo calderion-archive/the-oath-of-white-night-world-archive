@@ -16,7 +16,7 @@ let leafTimers = [];
 
 const sectionNames = {
   map: "세계 지도",
-  characters: "인물 도감",
+  characters: "등장인물",
   timeline: "연표"
 };
 
@@ -253,7 +253,7 @@ const chronicleData = [
         date: "",
         type: "history",
         title: "에드윈 마탑주 취임",
-        desc: "에드윈 폰 크뇌펠이 26세의 나이로 마탑주에 취임하다."
+        desc: "에드윈 폰 크노펠이 26세의 나이로 마탑주에 취임하다."
     },
 
     // ORIGINAL STORY
