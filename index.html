@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#17130f"><title>The Oath of White Night — World Archive</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet"><style data-source="style.css">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#05080c"><title>The Oath of White Night — World Archive</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet"><style data-source="style.css">
 :root {
   color-scheme: dark;
   --night: #17130f;
@@ -1041,9 +1041,103 @@ button.member-card{cursor:pointer;transition:background .2s}button.member-card:h
 .physical-cover .physical-front{border-radius:4px 12px 12px 4px;background:#111b2b;border:1px solid #83807b;container-type:inline-size;box-shadow:0 1px 5px #03070c88}
 .physical-cover-inside{border-radius:12px 4px 4px 12px;border:clamp(3px,1cqi,7px) solid #242b36;background-color:#e9dcbe;background-image:linear-gradient(270deg,#60402136,transparent 14%),var(--vellum-art);box-shadow:inset 0 0 5px #4735203e}
 @media(prefers-reduced-motion:reduce){.physical-intro,.intro-volume,.physical-leaf{transition:none!important}}
+
+</style><style data-source="archive-circular-volume.css">
+:root{
+ --night:#05080c;
+ --archive-night:radial-gradient(ellipse at 48% 43%,#273349 0%,#111b2b 35%,#080d15 70%,#05080c 100%);
+ --cover-page-width:min(80vw,440px,calc((100svh - 112px)*2/3));
+ --archive-spread-height:min(760px,calc(100svh - clamp(88px,15svh,144px)),calc((100vw - 36px)*3/4));
+ --archive-spread-width:calc(var(--archive-spread-height)*4/3);
+}
+html,body{background:#05080c}
+.experience,.cover-scene,.atlas-scene,.atlas-detail,.character-scene,.physical-intro,.volume-rotation{background:var(--archive-night)}
+.toc-scene,.atlas-scene,.atlas-detail,.character-scene,.chronicle,.cover-scene{touch-action:pan-y}
+.cover-scene .book{
+ flex:none;width:var(--cover-page-width);height:calc(var(--cover-page-width)*1.5);
+ max-height:none;aspect-ratio:2/3;
+}
+.cover-art{object-fit:contain}
+@media(orientation:landscape) and (min-width:600px){
+ .cover-scene .book{width:calc(var(--archive-spread-height)*2/3);height:var(--archive-spread-height)}
+}
+@media(orientation:portrait),(max-width:599px){
+ .cover-scene .book{position:relative;left:auto;right:auto;top:auto;transform:none}
+}
+@media(max-height:430px) and (max-width:599px){
+ :root{--cover-page-width:min(77vw,calc((100svh - 62px)*2/3),440px)}
+}
+/* A warm ivory wash raises the texture only, preserving text contrast and the original artwork. */
+.toc-left,.character-leaf:nth-child(odd){
+ background-image:linear-gradient(90deg,#785b391c,transparent 10%,transparent 83%,#69482018),linear-gradient(#fffaf0a0,#fffaf0a0),var(--vellum-art);
+ background-size:100% 100%;
+}
+.toc-right,.character-leaf:nth-child(even){
+ background-image:linear-gradient(90deg,#69482019,transparent 10%,transparent 92%,#785b3917),linear-gradient(#fffaf0a0,#fffaf0a0),var(--vellum-art);
+ background-size:100% 100%;
+}
+.character-book,.atlas-sheet,.atlas-detail-content,.chronicle,.archive-turn-half,.archive-turn-face{
+ background-image:linear-gradient(#fffaf0a0,#fffaf0a0),var(--vellum-art);
+ background-size:100% 100%;
+}
+.intro-paper-block,.physical-face,.physical-back,.physical-cover-inside{
+ background-image:linear-gradient(90deg,#63482e20,transparent 13%,transparent 92%,#88623f1c),linear-gradient(#fffaf0a0,#fffaf0a0),var(--vellum-art);
+ background-size:100% 100%;
+}
+.physical-cover .physical-front{background:#111b2b}
+.physical-leaf{transition-duration:.24s}
+.physical-cover{transition-duration:.78s}
+/* Closed volume: true front/rear boards, left binding and three edges of paper. */
+.volume-rotation[hidden]{display:none!important}
+.volume-rotation{position:absolute;inset:0;z-index:35;overflow:hidden;perspective:1800px;touch-action:none}
+.rotating-volume{
+ position:absolute;transform-style:preserve-3d;
+ transition:left 1.05s cubic-bezier(.36,.1,.22,1),top 1.05s cubic-bezier(.36,.1,.22,1),transform 1.05s cubic-bezier(.36,.1,.22,1);
+}
+.volume-face{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.volume-front,.volume-rear{
+ inset:0;overflow:hidden;border:1px solid #9b9b9e;border-radius:4px 10px 10px 4px;
+ background:#111b2b;container-type:inline-size;
+ box-shadow:inset 2px 0 6px #0006;
+}
+.volume-front{transform:translateZ(calc(var(--volume-depth)/2))}
+.volume-rear{transform:rotateY(180deg) translateZ(calc(var(--volume-depth)/2));border-radius:10px 4px 4px 10px}
+.volume-spine,.volume-fore-edge{
+ top:0;bottom:0;left:50%;width:var(--volume-depth);
+ margin-left:calc(var(--volume-depth)/-2);
+}
+.volume-spine{
+ transform:rotateY(-90deg) translateZ(calc(var(--volume-width)/2));
+ background:linear-gradient(90deg,#040910,#26344d 18%,#172238 49%,#303c52 78%,#08101c);
+ border:1px solid #9d9990;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ color:#e2d9c4;box-shadow:inset 0 0 0 2px #0c1424,inset 0 0 0 3px #8f9297;
+}
+.volume-spine::before,.volume-spine::after{
+ content:"";position:absolute;left:8%;right:8%;height:5%;border-top:1px solid #cac4b2;border-bottom:1px solid #888a91;
+ background:linear-gradient(#101a2b,#394457,#101a2b);
+}
+.volume-spine::before{top:10%}.volume-spine::after{bottom:10%}
+.spine-rule{height:14%;width:48%;border:1px solid #b7b6b1;position:relative;margin:9% 0;background:radial-gradient(ellipse,#60759c 0%,#1b2c4b 40%,#141e2e 75%)}
+.spine-rule::after{content:"";position:absolute;inset:20% 20%;border:1px solid #a7a9ae;transform:rotate(45deg) scale(.65)}
+.spine-title{writing-mode:vertical-rl;text-orientation:upright;font:400 clamp(9px,2.7vw,16px)/1 var(--archive-cover-kr);letter-spacing:.18em;text-shadow:0 1px 3px #000;white-space:nowrap}
+.spine-en{writing-mode:vertical-rl;font:700 clamp(7px,1.8vw,11px)/1 var(--archive-cover-en);letter-spacing:.12em;margin-top:12%;white-space:nowrap}
+.volume-fore-edge{
+ transform:rotateY(90deg) translateZ(calc(var(--volume-width)/2));
+ background:repeating-linear-gradient(90deg,#b4a58b 0 1px,#f5ebd5 1px 3px,#e1d2b5 3px 4px);
+ border-inline:3px solid #202a3b;box-shadow:inset 0 0 7px #49361f54;
+}
+.volume-top,.volume-bottom{
+ left:0;right:0;top:50%;height:var(--volume-depth);margin-top:calc(var(--volume-depth)/-2);
+ background:repeating-linear-gradient(0deg,#c2b095 0 1px,#f2e7d1 1px 3px,#e2d3b8 3px 4px);
+ border-block:3px solid #202a3b;
+}
+.volume-top{transform:rotateX(90deg) translateZ(calc(var(--volume-height)/2))}
+.volume-bottom{transform:rotateX(-90deg) translateZ(calc(var(--volume-height)/2))}
+.rotating-volume.no-transition{transition:none}
+@media(prefers-reduced-motion:reduce){.rotating-volume{transition:none!important}}
 </style></head><body>
 <main class="experience" id="experience">
-<section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><span class="cover-title">백야의 서약</span><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">책을 옆으로 밀거나 터치해 펼치기</p></section>
+<section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><span class="cover-title">백야의 서약</span><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 뒷표지</p></section>
 <section class="cover-scene rear-cover-scene" id="rearCoverScene" hidden aria-hidden="true" aria-label="책 뒷표지">
   <div class="book rear-cover-book" id="rearCoverBook">
     <div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div>
@@ -1051,7 +1145,7 @@ button.member-card{cursor:pointer;transition:background .2s}button.member-card:h
       <img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp">
     </button>
   </div>
-  <p class="gesture-hint">책을 오른쪽으로 밀거나 터치해 다시 펼치기</p>
+  <p class="gesture-hint">왼쪽으로 밀어 앞표지 · 오른쪽으로 밀어 연표</p>
 </section>
 <section class="toc-scene" id="tocScene" aria-label="펼쳐진 책과 목차" aria-hidden="true"><div class="open-book" id="openBookSpread"><div class="book-spread"><aside class="toc-left note-leaf" aria-label="첫 번째 기록"><img class="handwritten-note" src="assets/archive-art/ink-note.webp" alt="이곳은 누군가의 소설이기 이전에, 누군가의 세계였다-" draggable="false"><span class="page-number">Ⅰ</span></aside><div class="book-gutter" aria-hidden="true"></div><section class="toc-right"><p class="toc-kicker">CONTENTS · 목차</p><h1>차례</h1><p class="toc-description">칼데리온 대륙의 기록과 그 안에 살아가는 이들의 이야기.</p><nav class="toc-list" aria-label="아카이브 목차">
 <button class="toc-entry" type="button" data-section="map"><span class="toc-number">01</span><span class="toc-label"><strong>세계 지도</strong><small>WORLD MAP</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
@@ -1090,7 +1184,7 @@ button.member-card{cursor:pointer;transition:background .2s}button.member-card:h
     <div class="physical-leaf" data-blank="2"><div class="physical-face physical-front"></div><div class="physical-face physical-back"></div></div>
     <div class="physical-leaf physical-cover" id="physicalCover"><div class="physical-face physical-front" id="physicalCoverFront"></div><div class="physical-face physical-back physical-cover-inside"></div></div>
   </div>
-</div></main><script data-source="archive-assets.js">
+</div><div id="volumeRotation" class="volume-rotation" hidden aria-hidden="true"><div id="rotatingVolume" class="rotating-volume"><div class="volume-face volume-front" id="rotationFront"></div><div class="volume-face volume-rear" id="rotationRear"></div><div class="volume-face volume-spine"><span class="spine-rule"></span><span class="spine-title">백야의 서약</span><span class="spine-en">WORLD ARCHIVE</span><span class="spine-rule"></span></div><div class="volume-face volume-fore-edge"></div><div class="volume-face volume-top"></div><div class="volume-face volume-bottom"></div></div></div></main><script data-source="archive-assets.js">
 /* Map logical asset paths to byte-identical repository images. */
 const ARCHIVE_ASSETS = {"assets/calderion-terrain.svg":"calderion-terrain.svg","assets/crests/map/arden.webp":"arden.webp","assets/crests/map/arvelos.webp":"arvelos.webp","assets/crests/map/aster.webp":"aster.webp","assets/crests/map/bathory.webp":"bathory.webp","assets/crests/map/blanche.webp":"blanche.webp","assets/crests/map/contini.webp":"contini.webp","assets/crests/map/frost.webp":"frost.webp","assets/crests/map/marenos.webp":"marenos.webp","assets/crests/map/rosenheim.webp":"rosenheim.webp","assets/crests/map/valtern.webp":"valtern.webp","assets/crests/map/verkain.webp":"verkain.webp","assets/crests/detail/arden.webp":"assets/crests/detail/arden.webp","assets/crests/detail/arvelos.webp":"assets/crests/detail/arvelos.webp","assets/crests/detail/aster.webp":"assets/crests/detail/aster.webp","assets/crests/detail/bathory.webp":"assets/crests/detail/bathory.webp","assets/crests/detail/blanche.webp":"assets/crests/detail/blanche.webp","assets/crests/detail/contini.webp":"assets/crests/detail/contini.webp","assets/crests/detail/frost.webp":"assets/crests/detail/frost.webp","assets/crests/detail/marenos.webp":"assets/crests/detail/marenos.webp","assets/crests/detail/rosenheim.webp":"assets/crests/detail/rosenheim.webp","assets/crests/detail/valtern.webp":"assets/crests/detail/valtern.webp","assets/crests/detail/verkain.webp":"assets/crests/detail/verkain.webp","assets/characters/adrian.webp":"adrian.webp","assets/characters/cailus.webp":"cailus.webp","assets/characters/edwin.webp":"edwin.webp","assets/characters/ilona.webp":"ilona.webp","assets/characters/leonel.webp":"leonel.webp","assets/characters/luciel.webp":"luciel.webp","assets/characters/perla.webp":"perla.webp","assets/characters/rosalind.webp":"rosalind.webp","assets/characters/serena.webp":"serena.webp","assets/characters/yurian.webp":"yurian.webp"};
 function archiveAsset(path){return ARCHIVE_ASSETS[path] || path;}
@@ -1147,7 +1241,7 @@ function showClosedCover(keepAnimating=false){
   coverScene.classList.remove("is-hidden");
   coverScene.setAttribute("aria-hidden","false");
   book.classList.remove("is-opening");
-  gestureHint.textContent="책을 옆으로 밀거나 터치해 펼치기";
+  gestureHint.textContent="왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 뒷표지";
   currentPage="cover";
   if(!keepAnimating)isAnimating=false;
 }
@@ -1189,7 +1283,7 @@ async function turnIntroCover(opening){
 async function turnIntroLeaf(i,opening){
   const leaf=introBlankLeaves[i];leaf.style.zIndex="18";
   leaf.classList.toggle("turned",opening);
-  await introDelay(490);
+  await introDelay(245);
   leaf.style.zIndex=String(opening?2+i:10-i);
 }
 async function endIntro(){
@@ -1260,67 +1354,6 @@ backToCoverButton.addEventListener("click",closeBook);
 quoteNext.addEventListener("click",()=>turnQuote(false));
 tocScene.querySelector(".note-leaf").addEventListener("click",()=>{if(currentPage==="quote")turnQuote(false);});
 introWide.addEventListener("change",()=>{if(currentPage==="quote"&&introWide.matches)showToc();});
-document.addEventListener("keydown",event=>{
-  if(isAnimating||event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey)return;
-  if(currentPage==="quote"&&event.key==="ArrowRight"){event.preventDefault();turnQuote(false);}
-  else if(currentPage==="quote"&&event.key==="ArrowLeft"){event.preventDefault();closeBook();}
-  else if(currentPage==="toc"&&!introWide.matches&&event.key==="ArrowLeft"){event.preventDefault();turnQuote(true);}
-});
-
-function handleSwipeStart(x, y) {
-  gestureStart = { x, y };
-}
-
-function handleSwipeEnd(x, y) {
-  if (!gestureStart || isAnimating) return;
-  const dx = x - gestureStart.x;
-  const dy = y - gestureStart.y;
-  gestureStart = null;
-  if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
-
-  if (currentPage === "cover") {
-    openBook();
-  } else if (currentPage === "quote" && dx < 0) {
-    turnQuote(false);
-  } else if (currentPage === "quote" && dx > 0) {
-    closeBook();
-  } else if (currentPage === "toc" && dx < 0) {
-    showAtlas();
-  } else if (currentPage === "toc" && dx > 0) {
-    if(introWide.matches)closeBook();else turnQuote(true);
-  }
-  // 목차 다음 페이지가 추가되면 dx < 0에 다음 페이지 이동을 연결합니다.
-}
-
-coverScene.addEventListener("touchstart", (event) => {
-  const touch = event.changedTouches[0];
-  handleSwipeStart(touch.clientX, touch.clientY);
-}, { passive: true });
-coverScene.addEventListener("touchend", (event) => {
-  const touch = event.changedTouches[0];
-  handleSwipeEnd(touch.clientX, touch.clientY);
-}, { passive: true });
-tocScene.addEventListener("touchstart", (event) => {
-  const touch = event.changedTouches[0];
-  handleSwipeStart(touch.clientX, touch.clientY);
-}, { passive: true });
-tocScene.addEventListener("touchend", (event) => {
-  const touch = event.changedTouches[0];
-  handleSwipeEnd(touch.clientX, touch.clientY);
-}, { passive: true });
-
-// 마우스 드래그도 동일한 방향 규칙으로 작동합니다.
-[coverScene, tocScene].forEach((scene) => {
-  scene.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "touch") return;
-    handleSwipeStart(event.clientX, event.clientY);
-  });
-  scene.addEventListener("pointerup", (event) => {
-    if (event.pointerType === "touch") return;
-    handleSwipeEnd(event.clientX, event.clientY);
-  });
-});
-
 document.querySelectorAll(".toc-entry").forEach((entry) => {
   entry.addEventListener("click", () => {
     const section = entry.dataset.section;
@@ -2092,11 +2125,6 @@ function endPointer(e,cancel=false){
 window.addEventListener('pointerup',e=>endPointer(e));
 window.addEventListener('pointercancel',e=>endPointer(e,true));
 mapSvg.addEventListener('click',()=>{if(performance.now()>=blockClickUntil)clearAtlasInfo();});
-document.addEventListener('keydown',e=>{
- if(currentPage!=='map'||!atlasIsInitial()||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.key==='ArrowLeft'){e.preventDefault();hideAtlas();}
- if(e.key==='ArrowRight'){e.preventDefault();showCharacters(null,'map');}
-});
 function showHouse(id){
  if(archiveTurnActive())return;
  const r=ATLAS.regions.find(r=>r.id===id);if(!r)return;
@@ -2312,28 +2340,6 @@ document.getElementById('chroniclePrevious').addEventListener('click',()=>{
   showCharacters('perla','map');
 });
 characterSpread.addEventListener('change',()=>{if(currentPage==='characters'){finishCharacterTurn();renderCharacterBook();}});
-document.addEventListener('keydown',e=>{
-  if(currentPage!=='characters'||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();navigateCharacter(e.key==='ArrowLeft'?-1:1);}
-});
-/* Click in a page margin, mouse drag or horizontal touch swipes. */
-characterBook.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
-  characterPointer={id:e.pointerId,x:e.clientX,y:e.clientY};
-});
-window.addEventListener('pointerup',e=>{
-  if(!characterPointer||e.pointerId!==characterPointer.id)return;
-  const {x,y}=characterPointer;characterPointer=null;
-  if(currentPage!=='characters')return;
-  const dx=e.clientX-x,dy=e.clientY-y;
-  if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.3){
-    characterClickBlock=performance.now()+420;navigateCharacter(dx<0?1:-1);
-  }
-});
-window.addEventListener('pointercancel',()=>{characterPointer=null;});
-characterBook.addEventListener('click',e=>{
-  if(performance.now()<characterClickBlock){e.preventDefault();e.stopImmediatePropagation();}
-},true);
 characterBook.addEventListener('click',e=>{
   if(e.target.closest('button,a')||characterTurning)return;
   const rect=characterBook.getBoundingClientRect();
@@ -2341,66 +2347,117 @@ characterBook.addEventListener('click',e=>{
 });
 
 </script><script data-source="rear-cover.js">
-/* Only the last chapter gains a new end leaf; previous navigation remains unchanged. */
-(() => {
-  const rear = document.getElementById('rearCoverScene');
-  const reopen = document.getElementById('reopenBook');
-  const chronicle = document.getElementById('chronicle');
-  const next = document.getElementById('chronicleNext');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let busy = false, pointer = null, blockClickUntil=0, timer=0;
-  function visible(el,state){
-    el.hidden=!state;el.setAttribute('aria-hidden',String(!state));
+/* The archive is a circular book: forwards left, backwards right. */
+const rearScene=document.getElementById('rearCoverScene');
+const rearBook=document.getElementById('rearCoverBook');
+const reopenButton=document.getElementById('reopenBook');
+const chronicleScene=document.getElementById('chronicle');
+const rotationStage=document.getElementById('volumeRotation');
+const rotationVolume=document.getElementById('rotatingVolume');
+let rearBusy=false;
+function displayRear(){
+ setHidden(rearScene,false);
+ rearScene.classList.remove('is-closing','is-reopening');
+ coverScene.classList.add('is-hidden');coverScene.setAttribute('aria-hidden','true');
+ setHidden(chronicleScene,true);
+ currentPage='rear-cover';
+}
+function showRear(){
+ if(rearBusy||currentPage!=='chronicle'||archiveTurnActive())return;
+ rearBusy=true;gestureStart=null;displayRear();
+ if(!introReduced.matches)rearScene.classList.add('is-closing');
+ setTimeout(()=>{rearScene.classList.remove('is-closing');rearBusy=false;reopenButton.focus({preventScroll:true});},introReduced.matches?0:570);
+}
+function openRear(){
+ if(rearBusy||currentPage!=='rear-cover')return;
+ rearBusy=true;gestureStart=null;
+ showChronicle();chronicleScene.setAttribute('aria-hidden','false');
+ if(!introReduced.matches)rearScene.classList.add('is-reopening');
+ setTimeout(()=>{setHidden(rearScene,true);rearScene.classList.remove('is-reopening','is-closing');rearBusy=false;document.getElementById('chronicle-scroll').focus({preventScroll:true});},introReduced.matches?0:570);
+}
+function placeRotation(r,angle){
+ Object.assign(rotationVolume.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',transform:'rotateY('+angle+'deg)'});
+ rotationVolume.style.setProperty('--volume-width',r.width+'px');
+ rotationVolume.style.setProperty('--volume-height',r.height+'px');
+ rotationVolume.style.setProperty('--volume-depth',Math.max(16,r.width*.105)+'px');
+}
+async function rotateClosedBook(toFront){
+ if(rearBusy||isAnimating||currentPage!==(toFront?'rear-cover':'cover'))return;
+ rearBusy=true;isAnimating=true;gestureStart=null;
+ const from=relativeRect(toFront?rearBook:book);
+ // A hidden rear cover is measured while the still-visible front conceals it.
+ const target=toFront?coverScene:rearScene;
+ const oldVisibility=target.style.visibility;
+ if(!toFront){rearScene.style.visibility='hidden';rearScene.hidden=false;}
+ const dest=relativeRect(toFront?book:rearBook);
+ if(!toFront){rearScene.hidden=true;rearScene.style.visibility=oldVisibility;}
+ try{
+  if(!introReduced.matches){
+   document.getElementById('rotationFront').replaceChildren(...[...openBookButton.children].map(n=>n.cloneNode(true)));
+   document.getElementById('rotationRear').replaceChildren(...[...reopenButton.children].map(n=>n.cloneNode(true)));
+   rotationVolume.classList.add('no-transition');rotationStage.hidden=false;
+   placeRotation(from,toFront?180:0);
+   await introFrame();
+   rotationVolume.classList.remove('no-transition');
+   // Rotate via the bound spine, moving the closed book between its two resting leaves.
+   placeRotation(dest,toFront?0:180);
+   await introDelay(1070);
   }
-  function finishClose(){
-    rear.classList.remove('is-closing');busy=false;reopen.focus({preventScroll:true});
-  }
-  function showRear(){
-    if(busy||currentPage!=='chronicle'||archiveTurnActive())return;
-    busy=true;pointer=null;gestureStart=null;
-    visible(chronicle,false);visible(rear,true);currentPage='rear-cover';
-    rear.classList.remove('is-reopening');
-    if(reduced.matches){finishClose();return;}
-    rear.classList.add('is-closing');timer=window.setTimeout(finishClose,570);
-  }
-  function finishOpen(){
-    visible(rear,false);rear.classList.remove('is-reopening','is-closing');busy=false;
-    document.getElementById('chronicle-scroll').focus({preventScroll:true});
-  }
-  function openRear(){
-    if(busy||currentPage!=='rear-cover')return;
-    busy=true;pointer=null;gestureStart=null;
-    showChronicle();chronicle.setAttribute('aria-hidden','false');
-    if(reduced.matches){finishOpen();return;}
-    rear.classList.add('is-reopening');timer=window.setTimeout(finishOpen,570);
-  }
-  next.addEventListener('click',showRear);
-  reopen.addEventListener('click',()=>{if(performance.now()<blockClickUntil)return;openRear();});
-  [chronicle,rear].forEach(el=>{
-    el.addEventListener('pointerdown',e=>{
-      if(busy||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
-      if(el===chronicle&&e.target.closest('button,a,input,select,textarea'))return;
-      pointer={id:e.pointerId,x:e.clientX,y:e.clientY,page:currentPage};
-    });
-  });
-  window.addEventListener('pointerup',e=>{
-    if(!pointer||e.pointerId!==pointer.id)return;
-    const p=pointer;pointer=null;
-    if(p.page!==currentPage||busy)return;
-    const dx=e.clientX-p.x,dy=e.clientY-p.y;
-    if(Math.abs(dx)<54||Math.abs(dx)<Math.abs(dy)*1.35)return;
-    blockClickUntil=performance.now()+450;
-    if(currentPage==='chronicle'&&dx<0)showRear();
-    else if(currentPage==='rear-cover'&&dx>0)openRear();
-  });
-  window.addEventListener('pointercancel',()=>{pointer=null});
-  document.addEventListener('keydown',e=>{
-    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
-    if(currentPage==='rear-cover'&&(e.key==='ArrowLeft'||e.key==='Escape')){
-      e.preventDefault();openRear();
-    }else if(currentPage==='chronicle'&&e.key==='ArrowRight'&&!e.target.closest('button,input,select,textarea')){
-      e.preventDefault();showRear();
-    }
-  });
-})();
+  if(toFront){setHidden(rearScene,true);showClosedCover(true);}
+  else{displayRear();}
+  // Keep the volume stage until the destination face is visible, avoiding a flash.
+  const scene=toFront?coverScene:rearScene;
+  scene.style.transition='none';
+  await introFrame();
+  scene.style.transition='';
+ }finally{
+  rotationStage.hidden=true;rearBusy=false;isAnimating=false;
+  (toFront?openBookButton:reopenButton).focus({preventScroll:true});
+ }
+}
+document.getElementById('chronicleNext').addEventListener('click',showRear);
+reopenButton.addEventListener('click',openRear);
+function previousChronicle(){
+ if(archiveTurnActive())return;
+ showCharacters('perla','map');
+}
+function archiveNavigate(direction){
+ if(isAnimating||rearBusy||archiveTurnActive()||sectionNotice.classList.contains('is-visible'))return;
+ const forward=direction>0;
+ switch(currentPage){
+  case 'cover':if(forward)openBook();else rotateClosedBook(false);break;
+  case 'quote':if(forward)turnQuote(false);else closeBook();break;
+  case 'toc':if(forward)showAtlas();else if(introWide.matches)closeBook();else turnQuote(true);break;
+  case 'map':if(atlasIsInitial()){if(forward)showCharacters(null,'map');else hideAtlas();}break;
+  case 'house':if(forward)showCharacters(null,'map');else backFromHouse();break;
+  case 'characters':navigateCharacter(direction);break;
+  case 'chronicle':if(forward)showRear();else previousChronicle();break;
+  case 'rear-cover':if(forward)rotateClosedBook(true);else openRear();break;
+ }
+}
+let archivePointer=null,archiveClickGuard=0;
+const archiveExperience=document.getElementById('experience');
+archiveExperience.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0)||isAnimating||rearBusy||archiveTurnActive())return;
+ // The SVG already handles pinch, pan and page turning at its resting zoom.
+ if(e.target.closest('#atlasSvg,input,select,textarea')||sectionNotice.classList.contains('is-visible'))return;
+ archivePointer={id:e.pointerId,x:e.clientX,y:e.clientY,page:currentPage};
+},{capture:true});
+window.addEventListener('pointerup',e=>{
+ if(!archivePointer||archivePointer.id!==e.pointerId)return;
+ const p=archivePointer;archivePointer=null;
+ const dx=e.clientX-p.x,dy=e.clientY-p.y;
+ if(p.page!==currentPage||Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.35)return;
+ archiveClickGuard=performance.now()+420;
+ archiveNavigate(dx<0?1:-1);
+},{capture:true});
+window.addEventListener('pointercancel',()=>{archivePointer=null;},{capture:true});
+archiveExperience.addEventListener('click',e=>{
+ if(performance.now()<archiveClickGuard){e.preventDefault();e.stopImmediatePropagation();}
+},{capture:true});
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea'))return;
+ if(e.key==='Escape'&&currentPage==='rear-cover'){e.preventDefault();openRear();return;}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();archiveNavigate(e.key==='ArrowRight'?1:-1);}
+});
 </script></body></html>
