@@ -919,7 +919,7 @@ button.member-card{cursor:pointer;transition:background .2s}button.member-card:h
 .rear-cover-scene .book-pages{left:-8px;right:7px;box-shadow:inset 8px 0 12px #3b302b5c,-2px 2px 4px #0005}
 .rear-cover-scene .book-back{background:linear-gradient(260deg,#090e19,#202d43 12%,#111a2a 100%)}
 .rear-cover-scene .book-cover{transform-origin:right center}
-.rear-cover-scene .cover-art{transform:rotate(180deg)}
+.rear-cover-scene .cover-art{transform:none}
 .rear-cover-scene .cover-title-block{top:26%;gap:0}
 .rear-cover-scene .cover-title-block .cover-rule{margin:4% 0 5.5%}
 .rear-cover-scene .cover-dlc{margin-top:0;margin-bottom:4.2%}
@@ -950,6 +950,97 @@ button.member-card{cursor:pointer;transition:background .2s}button.member-card:h
 @media(orientation:landscape) and (max-height:500px){
  .chronicle-footer #chroniclePrevious,.chronicle-footer #chronicleBack,.chronicle-footer #chronicleNext{min-height:26px;padding:4px 6px}
 }
+</style><style data-source="physical-intro-and-vellum.css">
+/* Local, subsetted serif fonts ensure the embossed cover is serif on Android too. */
+@font-face{font-family:"Archive Cover KR";src:url("assets/fonts/archive-cover-ko.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Archive Cover EN";src:url("assets/fonts/archive-cover-en.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+:root{--vellum-art:url("assets/archive-art/aged-parchment.webp");--archive-cover-kr:"Archive Cover KR","Noto Serif KR","Noto Serif CJK KR",Batang,serif;--archive-cover-en:"Archive Cover EN","Cormorant Garamond",Georgia,serif}
+.cover-title-block .cover-title{font-family:var(--archive-cover-kr);font-weight:400;letter-spacing:-.045em;font-size:clamp(18px,10.1cqi,54px)}
+.cover-dlc,.cover-title-block .cover-subtitle{font-family:var(--archive-cover-en);font-weight:700}
+/* All bound inner sheets share the same quiet paper fibres and slightly aged rim. */
+.toc-left,.character-leaf:nth-child(odd){
+  background-color:#ebdfc5;background-image:linear-gradient(90deg,#785b3924,transparent 10%,transparent 83%,#6948201f),var(--vellum-art);
+  background-size:100% 100%,100% 100%;background-position:center;background-repeat:no-repeat
+}
+.toc-right,.character-leaf:nth-child(even){
+  background-color:#ebdfc5;background-image:linear-gradient(90deg,#69482023,transparent 10%,transparent 92%,#785b391d),var(--vellum-art);
+  background-size:100% 100%,100% 100%;background-position:center;background-repeat:no-repeat
+}
+.character-book,.atlas-sheet,.atlas-detail-content,.chronicle,.archive-turn-half,.archive-turn-face{
+  background-color:#ebdfc5;background-image:linear-gradient(#fff9e426,#fff9e426),var(--vellum-art);
+  background-size:100% 100%,100% 100%;background-position:center;background-repeat:no-repeat
+}
+.toc-left.note-leaf{display:flex;justify-content:center;align-items:center;padding:clamp(14px,3vw,38px)}
+.handwritten-note{display:block;width:100%;max-width:450px;max-height:66%;height:auto;object-fit:contain;mix-blend-mode:multiply;user-select:none;-webkit-user-drag:none;filter:contrast(1.08);pointer-events:none}
+.toc-left .page-number{left:50%;transform:translateX(-50%);bottom:14px}
+.intro-navigation{display:flex;align-items:center;justify-content:center;gap:8px}
+.intro-navigation .back-to-cover{margin:0}
+#quoteNext[hidden]{display:none!important}
+#quoteNext{background:#e1c998;color:#32261b;border-color:#c5a970;font-weight:600}
+@media(orientation:portrait),(max-width:599px){
+  .toc-scene .toc-left.note-leaf{display:none}
+  .toc-scene.show-quote .toc-left.note-leaf{display:flex;min-height:min(69svh,610px)}
+  .toc-scene.show-quote .toc-right{display:none}
+  .toc-scene .book-spread{min-height:min(69svh,610px)}
+  .toc-scene.show-quote .handwritten-note{width:100%;max-width:460px}
+}
+/* Generous title breathing room on the four-character directory only. */
+.directory-leaf[data-leaf="0"] .character-leaf-body{
+  padding-top:clamp(7px,1.7svh,18px);overflow:hidden
+}
+.directory-leaf[data-leaf="0"] .directory-heading{
+  flex:none;margin:0 0 clamp(15px,3.1svh,30px);line-height:1.35
+}
+.directory-leaf[data-leaf="0"] .portrait-grid.two-rows{
+  flex:1;height:auto;min-height:0;align-content:start;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(7px,1.6svh,15px) 12px
+}
+.directory-leaf[data-leaf="0"] .portrait-card{max-height:100%;min-height:0;overflow:hidden}
+.directory-leaf[data-leaf="0"] .directory-portrait{
+  --portrait-size:min(100%,max(40px,calc((var(--leaf-height) - clamp(112px,20svh,185px)) / 2)));
+  width:var(--portrait-size);height:auto;max-width:100%;aspect-ratio:1;object-fit:cover
+}
+@media(orientation:landscape) and (max-height:500px){
+ .directory-leaf[data-leaf="0"] .character-leaf-body{padding-top:5px}
+ .directory-leaf[data-leaf="0"] .directory-heading{margin-bottom:12px}
+ .directory-leaf[data-leaf="0"] .directory-portrait{--portrait-size:min(100%,max(35px,calc((var(--leaf-height) - 130px)/2)))}
+}
+/* Dedicated three-dimensional opening/closing stage.  The cover front and blank inner
+   pastedown are separate faces of one hinged board, never a mirrored front image. */
+.physical-intro[hidden]{display:none!important}
+.physical-intro{
+  position:absolute;inset:0;z-index:30;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 48% 43%,#273349 0%,#111b2b 35%,#080d15 70%,#05080c 100%);
+  opacity:1;transition:opacity .24s ease;touch-action:none;pointer-events:auto
+}
+.physical-intro.fading{opacity:0;pointer-events:none}
+.intro-volume{position:absolute;perspective:1700px;perspective-origin:50% 50%;transform-style:preserve-3d}
+.physical-intro.sizing .intro-volume{transition:left .42s cubic-bezier(.3,.68,.28,1),top .42s cubic-bezier(.3,.68,.28,1),width .42s cubic-bezier(.3,.68,.28,1),height .42s cubic-bezier(.3,.68,.28,1)}
+.intro-binding,.intro-paper-block{position:absolute;top:0;right:0;bottom:0;width:50%;border-radius:4px 10px 10px 4px}
+.intro-binding{background:#182337;border:1px solid #85766c;transform:translate(3px,3px);box-shadow:0 15px 30px #0008}
+.intro-paper-block{
+  background:linear-gradient(90deg,#5e3b2335,transparent 9%,transparent 96%,#6c4b2b38),var(--vellum-art);
+  background-size:100% 100%;background-color:#e7d8ba;
+  box-shadow:4px 2px 0 #a28d70,6px 3px 0 #e4d1b2,8px 4px 0 #a28d70
+}
+.physical-leaf{
+  position:absolute;top:0;right:0;width:50%;height:100%;
+  transform-origin:left center;transform:rotateY(0deg);transform-style:preserve-3d;
+  transition:transform .48s cubic-bezier(.31,.06,.35,1);will-change:transform
+}
+.physical-leaf.turned{transform:rotateY(-180deg)}
+.physical-cover{transition:transform .78s cubic-bezier(.23,.65,.26,1)}
+.physical-face{
+  position:absolute;inset:0;border-radius:2px 5px 5px 2px;overflow:hidden;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  background-color:#ebdec1;background-image:linear-gradient(90deg,#63482e2f,transparent 13%,transparent 92%,#88623f25),var(--vellum-art);
+  background-size:100% 100%,100% 100%;
+  box-shadow:inset 0 0 15px #8b6a4215,2px 0 3px #51331829
+}
+.physical-front{transform:rotateY(0deg) translateZ(.2px)}
+.physical-back{transform:rotateY(180deg) translateZ(.2px);border-radius:5px 2px 2px 5px;background-image:linear-gradient(270deg,#63482e2f,transparent 13%,transparent 92%,#88623f25),var(--vellum-art)}
+.physical-cover .physical-front{border-radius:4px 12px 12px 4px;background:#111b2b;border:1px solid #83807b;container-type:inline-size;box-shadow:0 1px 5px #03070c88}
+.physical-cover-inside{border-radius:12px 4px 4px 12px;border:clamp(3px,1cqi,7px) solid #242b36;background-color:#e9dcbe;background-image:linear-gradient(270deg,#60402136,transparent 14%),var(--vellum-art);box-shadow:inset 0 0 5px #4735203e}
+@media(prefers-reduced-motion:reduce){.physical-intro,.intro-volume,.physical-leaf{transition:none!important}}
 </style></head><body>
 <main class="experience" id="experience">
 <section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><span class="cover-title">백야의 서약</span><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">책을 옆으로 밀거나 터치해 펼치기</p></section>
@@ -962,11 +1053,11 @@ button.member-card{cursor:pointer;transition:background .2s}button.member-card:h
   </div>
   <p class="gesture-hint">책을 오른쪽으로 밀거나 터치해 다시 펼치기</p>
 </section>
-<section class="toc-scene" id="tocScene" aria-label="펼쳐진 책과 목차" aria-hidden="true"><div class="open-book" id="openBookSpread"><div class="book-spread"><aside class="toc-left"><p class="eyebrow">THE OATH OF WHITE NIGHT</p><div class="left-ornament" aria-hidden="true">❧</div><p class="left-quote">“기록되지 않은 역사는<br>두 번 사라진다.”</p><p class="left-caption">THE WORLD OF CALDERION</p><span class="page-number">Ⅰ</span></aside><div class="book-gutter" aria-hidden="true"></div><section class="toc-right"><p class="toc-kicker">CONTENTS · 목차</p><h1>차례</h1><p class="toc-description">칼데리온 대륙의 기록과 그 안에 살아가는 이들의 이야기.</p><nav class="toc-list" aria-label="아카이브 목차">
+<section class="toc-scene" id="tocScene" aria-label="펼쳐진 책과 목차" aria-hidden="true"><div class="open-book" id="openBookSpread"><div class="book-spread"><aside class="toc-left note-leaf" aria-label="첫 번째 기록"><img class="handwritten-note" src="assets/archive-art/ink-note.webp" alt="이곳은 누군가의 소설이기 이전에, 누군가의 세계였다-" draggable="false"><span class="page-number">Ⅰ</span></aside><div class="book-gutter" aria-hidden="true"></div><section class="toc-right"><p class="toc-kicker">CONTENTS · 목차</p><h1>차례</h1><p class="toc-description">칼데리온 대륙의 기록과 그 안에 살아가는 이들의 이야기.</p><nav class="toc-list" aria-label="아카이브 목차">
 <button class="toc-entry" type="button" data-section="map"><span class="toc-number">01</span><span class="toc-label"><strong>세계 지도</strong><small>WORLD MAP</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
 <button class="toc-entry" type="button" data-section="characters"><span class="toc-number">02</span><span class="toc-label"><strong>등장인물</strong><small>CHARACTERS</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
 <button class="toc-entry" type="button" data-section="timeline"><span class="toc-number">03</span><span class="toc-label"><strong>연표</strong><small>CHRONOLOGY</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
-</nav><p class="toc-footer">— FINIS INITIUM EST —</p><span class="page-number" data-page-key="toc"></span></section><div class="leaf-stack" id="leafStack" aria-hidden="true"><div class="intro-leaf leaf-one"></div><div class="intro-leaf leaf-two"></div><div class="intro-leaf leaf-three"></div></div></div></div><div class="toc-controls"><p class="page-hint" id="pageHint">오른쪽으로 밀어 표지로 · 목차를 눌러 이동</p><button class="back-to-cover" id="backToCover" type="button">← 표지로 돌아가기</button></div></section>
+</nav><p class="toc-footer">— FINIS INITIUM EST —</p><span class="page-number" data-page-key="toc"></span></section></div></div><div class="toc-controls"><p class="page-hint" id="pageHint">오른쪽으로 밀어 표지로 · 목차를 눌러 이동</p><div class="intro-navigation"><button class="back-to-cover" id="backToCover" type="button">← 표지로 돌아가기</button><button class="back-to-cover" id="quoteNext" type="button" hidden>목차 ›</button></div></div></section>
 <section id="chronicle" class="chronicle" aria-label="연표" hidden><header class="chronicle-header"><span class="chronicle-subtitle">THE OATH OF WHITE NIGHT</span><h1>CHRONICLE</h1><p>칼데리온 연대기</p><div class="chronicle-ornament">──── ◆ ────</div></header><nav class="chronicle-filters" aria-label="연표 분류"><button type="button" class="active" data-filter="all">전체</button><button type="button" data-filter="history">역사</button><button type="button" data-filter="story">원작</button><button type="button" data-filter="event">행사</button><button type="button" data-filter="birthday">생일</button></nav><div id="chronicle-scroll" class="chronicle-scroll" tabindex="0" aria-label="연표 본문"><div id="chronicle-timeline"></div></div><footer class="chronicle-footer"><div class="chronicle-left-nav"><button id="chronicleBack" type="button">목차</button><button id="chroniclePrevious" type="button">‹ 등장인물</button></div><span class="chronicle-page-number" data-page-key="timeline"></span><button id="chronicleNext" type="button" aria-label="뒷표지로 넘어가기">뒷표지 ›</button></footer></section>
 <section id="atlasScene" class="atlas-scene" hidden aria-label="칼데리온 세계 지도">
   <header class="atlas-header"><div><p class="atlas-kicker">THE OATH OF WHITE NIGHT · WORLD ARCHIVE</p><h1>CALDERION <span>칼데리온 대륙</span></h1></div><div class="atlas-actions" aria-label="지도 확대 조절"><button id="mapZoomOut" type="button" aria-label="지도 축소">−</button><span id="mapZoom" aria-live="polite">100%</span><button id="mapZoomIn" type="button" aria-label="지도 확대">+</button><button id="mapReset" type="button">초기화</button></div></header>
@@ -991,7 +1082,15 @@ button.member-card{cursor:pointer;transition:background .2s}button.member-card:h
     <button type="button" id="characterTimeline" aria-label="다음 페이지">다음 ›</button>
   </nav>
 </section>
-<div class="section-notice" id="sectionNotice" role="status" aria-live="polite"><div class="notice-card"><p class="notice-kicker">WORLD ARCHIVE</p><h2 id="noticeTitle">준비 중</h2><p id="noticeDescription">이 항목은 다음 제작 단계에서 연결합니다.</p><button id="noticeBack" type="button">목차로 돌아가기</button></div></div></main><script data-source="archive-assets.js">
+<div class="section-notice" id="sectionNotice" role="status" aria-live="polite"><div class="notice-card"><p class="notice-kicker">WORLD ARCHIVE</p><h2 id="noticeTitle">준비 중</h2><p id="noticeDescription">이 항목은 다음 제작 단계에서 연결합니다.</p><button id="noticeBack" type="button">목차로 돌아가기</button></div></div><div id="physicalIntro" class="physical-intro" hidden aria-hidden="true">
+  <div class="intro-volume" id="introVolume">
+    <div class="intro-binding"></div><div class="intro-paper-block"></div>
+    <div class="physical-leaf" data-blank="0"><div class="physical-face physical-front"></div><div class="physical-face physical-back"></div></div>
+    <div class="physical-leaf" data-blank="1"><div class="physical-face physical-front"></div><div class="physical-face physical-back"></div></div>
+    <div class="physical-leaf" data-blank="2"><div class="physical-face physical-front"></div><div class="physical-face physical-back"></div></div>
+    <div class="physical-leaf physical-cover" id="physicalCover"><div class="physical-face physical-front" id="physicalCoverFront"></div><div class="physical-face physical-back physical-cover-inside"></div></div>
+  </div>
+</div></main><script data-source="archive-assets.js">
 /* Map logical asset paths to byte-identical repository images. */
 const ARCHIVE_ASSETS = {"assets/calderion-terrain.svg":"calderion-terrain.svg","assets/crests/map/arden.webp":"arden.webp","assets/crests/map/arvelos.webp":"arvelos.webp","assets/crests/map/aster.webp":"aster.webp","assets/crests/map/bathory.webp":"bathory.webp","assets/crests/map/blanche.webp":"blanche.webp","assets/crests/map/contini.webp":"contini.webp","assets/crests/map/frost.webp":"frost.webp","assets/crests/map/marenos.webp":"marenos.webp","assets/crests/map/rosenheim.webp":"rosenheim.webp","assets/crests/map/valtern.webp":"valtern.webp","assets/crests/map/verkain.webp":"verkain.webp","assets/crests/detail/arden.webp":"assets/crests/detail/arden.webp","assets/crests/detail/arvelos.webp":"assets/crests/detail/arvelos.webp","assets/crests/detail/aster.webp":"assets/crests/detail/aster.webp","assets/crests/detail/bathory.webp":"assets/crests/detail/bathory.webp","assets/crests/detail/blanche.webp":"assets/crests/detail/blanche.webp","assets/crests/detail/contini.webp":"assets/crests/detail/contini.webp","assets/crests/detail/frost.webp":"assets/crests/detail/frost.webp","assets/crests/detail/marenos.webp":"assets/crests/detail/marenos.webp","assets/crests/detail/rosenheim.webp":"assets/crests/detail/rosenheim.webp","assets/crests/detail/valtern.webp":"assets/crests/detail/valtern.webp","assets/crests/detail/verkain.webp":"assets/crests/detail/verkain.webp","assets/characters/adrian.webp":"adrian.webp","assets/characters/cailus.webp":"cailus.webp","assets/characters/edwin.webp":"edwin.webp","assets/characters/ilona.webp":"ilona.webp","assets/characters/leonel.webp":"leonel.webp","assets/characters/luciel.webp":"luciel.webp","assets/characters/perla.webp":"perla.webp","assets/characters/rosalind.webp":"rosalind.webp","assets/characters/serena.webp":"serena.webp","assets/characters/yurian.webp":"yurian.webp"};
 function archiveAsset(path){return ARCHIVE_ASSETS[path] || path;}
@@ -1006,12 +1105,20 @@ const backToCoverButton = document.getElementById("backToCover");
 const sectionNotice = document.getElementById("sectionNotice");
 const noticeTitle = document.getElementById("noticeTitle");
 const noticeBack = document.getElementById("noticeBack");
-const leafStack = document.getElementById("leafStack");
+const introStage = document.getElementById("physicalIntro");
+const introVolume = document.getElementById("introVolume");
+const introCover = document.getElementById("physicalCover");
+const introCoverFront = document.getElementById("physicalCoverFront");
+const introBlankLeaves = [...introStage.querySelectorAll("[data-blank]")];
+const quoteNext = document.getElementById("quoteNext");
+const pageHint = document.getElementById("pageHint");
+const introWide = window.matchMedia("(orientation:landscape) and (min-width:600px)");
+const introReduced = window.matchMedia("(prefers-reduced-motion:reduce)");
 
 let isAnimating = false;
 let gestureStart = null;
 let currentPage = "cover";
-let leafTimers = [];
+
 
 const sectionNames = {
   map: "세계 지도",
@@ -1019,70 +1126,146 @@ const sectionNames = {
   timeline: "연표"
 };
 
-function clearLeafTimers() {
-  leafTimers.forEach(window.clearTimeout);
-  leafTimers = [];
-}
-
-function resetLeaves() {
-  clearLeafTimers();
-  leafStack.querySelectorAll(".intro-leaf").forEach((leaf) => leaf.classList.remove("is-turned"));
-}
-
-function showToc() {
+function introDelay(ms){return new Promise(resolve=>window.setTimeout(resolve,ms));}
+function introFrame(){return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));}
+function showContents(quote=false,keepAnimating=false){
+  const singleNote=quote&&!introWide.matches;
   coverScene.classList.add("is-hidden");
+  tocScene.classList.toggle("show-quote",singleNote);
   tocScene.classList.add("is-visible");
-  tocScene.setAttribute("aria-hidden", "false");
-  coverScene.setAttribute("aria-hidden", "true");
-  currentPage = "toc";
-  isAnimating = false;
+  tocScene.setAttribute("aria-hidden","false");
+  coverScene.setAttribute("aria-hidden","true");
+  quoteNext.hidden=!singleNote;
+  pageHint.textContent=singleNote?"왼쪽으로 밀어 목차로 · 오른쪽으로 밀어 표지로":(introWide.matches?"오른쪽으로 밀어 표지로 · 목차를 눌러 이동":"왼쪽으로 밀어 지도로 · 오른쪽으로 밀어 이전 기록으로");
+  currentPage=singleNote?"quote":"toc";
+  if(!keepAnimating)isAnimating=false;
 }
-
-function openBook() {
-  if (isAnimating || currentPage !== "cover") return;
-  isAnimating = true;
-  currentPage = "opening";
-  book.classList.add("is-opening");
-  gestureHint.textContent = "책장을 넘기는 중…";
-
-  // 표지가 열린 뒤 세 장의 속지가 차례로 넘어가며 목차를 드러냅니다.
-  leafTimers.push(window.setTimeout(() => {
-    showToc();
-    const leaves = [...leafStack.querySelectorAll(".intro-leaf")].reverse();
-    leaves.forEach((leaf, index) => {
-      leafTimers.push(window.setTimeout(() => leaf.classList.add("is-turned"), 180 + index * 360));
-    });
-    leafTimers.push(window.setTimeout(() => { isAnimating = false; }, 180 + leaves.length * 360 + 650));
-  }, 720));
+function showToc(){showContents(false);}
+function showClosedCover(keepAnimating=false){
+  tocScene.classList.remove("is-visible","show-quote");
+  tocScene.setAttribute("aria-hidden","true");
+  coverScene.classList.remove("is-hidden");
+  coverScene.setAttribute("aria-hidden","false");
+  book.classList.remove("is-opening");
+  gestureHint.textContent="책을 옆으로 밀거나 터치해 펼치기";
+  currentPage="cover";
+  if(!keepAnimating)isAnimating=false;
 }
-
-function closeBook() {
-  if (isAnimating) return;
-  isAnimating = true;
-  sectionNotice.classList.remove("is-visible");
-  currentPage = "closing";
-
-  // 이전 방향으로 속지가 되감기듯 돌아간 뒤 표지가 닫힙니다.
-  const leaves = [...leafStack.querySelectorAll(".intro-leaf")];
-  leaves.forEach((leaf, index) => {
-    leafTimers.push(window.setTimeout(() => leaf.classList.remove("is-turned"), 100 + index * 220));
+function relativeRect(el){
+  const r=el.getBoundingClientRect(),base=document.getElementById("experience").getBoundingClientRect();
+  return {left:r.left-base.left,top:r.top-base.top,width:r.width,height:r.height};
+}
+function closedGeometry(r){return {left:r.left-r.width,top:r.top,width:r.width*2,height:r.height};}
+function compactGeometry(r){
+  const vw=document.getElementById("experience").clientWidth,vh=document.getElementById("experience").clientHeight;
+  const leafW=Math.min(r.width,vw*.455);
+  const leafH=Math.min(r.height,leafW*r.height/r.width);
+  return {left:(vw-2*leafW)/2,top:(vh-leafH)/2,width:2*leafW,height:leafH};
+}
+function openGeometry(r){return introWide.matches?r:{left:r.left,top:r.top,width:r.width*2,height:r.height};}
+function placeIntro(g){Object.assign(introVolume.style,{left:g.left+"px",top:g.top+"px",width:g.width+"px",height:g.height+"px"});}
+function prepareIntro(g,opened){
+  introStage.classList.remove("fading","sizing");
+  introStage.hidden=false;
+  introCoverFront.replaceChildren(...[...openBookButton.children].map(node=>node.cloneNode(true)));
+  placeIntro(g);
+  // Set all starting angles without transitions so rapid re-entry never flashes.
+  [introCover,...introBlankLeaves].forEach(el=>el.style.transition="none");
+  introCover.classList.toggle("turned",opened);
+  introCover.style.zIndex=opened?"1":"14";
+  introBlankLeaves.forEach((leaf,i)=>{
+    leaf.classList.toggle("turned",opened);
+    leaf.style.zIndex=String(opened?2+i:10-i);
   });
-
-  const closeDelay = 100 + leaves.length * 220 + 250;
-  leafTimers.push(window.setTimeout(() => {
-    tocScene.classList.remove("is-visible");
-    tocScene.setAttribute("aria-hidden", "true");
-    coverScene.classList.remove("is-hidden");
-    coverScene.setAttribute("aria-hidden", "false");
-    book.classList.remove("is-opening");
-    gestureHint.textContent = "책을 옆으로 밀거나 터치해 펼치기";
-    currentPage = "cover";
-    isAnimating = false;
-  }, closeDelay));
+  introVolume.getBoundingClientRect();
+  [introCover,...introBlankLeaves].forEach(el=>el.style.transition="");
 }
-
-openBookButton.addEventListener("click", openBook);
-backToCoverButton.addEventListener("click", closeBook);
+async function turnIntroCover(opening){
+  introCover.style.zIndex="20";
+  introCover.classList.toggle("turned",opening);
+  await introDelay(790);
+  introCover.style.zIndex=opening?"1":"14";
+}
+async function turnIntroLeaf(i,opening){
+  const leaf=introBlankLeaves[i];leaf.style.zIndex="18";
+  leaf.classList.toggle("turned",opening);
+  await introDelay(490);
+  leaf.style.zIndex=String(opening?2+i:10-i);
+}
+async function endIntro(){
+  introStage.classList.add("fading");
+  await introDelay(255);
+  introStage.hidden=true;introStage.classList.remove("fading","sizing");
+}
+async function openBook(){
+  if(isAnimating||currentPage!=="cover")return;
+  isAnimating=true;currentPage="opening";gestureStart=null;
+  if(introReduced.matches){showContents(true);return;}
+  const r=relativeRect(book);
+  try{
+    prepareIntro(closedGeometry(r),false);
+    await introFrame();
+    coverScene.classList.add("is-hidden");
+    if(!introWide.matches){
+      introStage.classList.add("sizing");placeIntro(compactGeometry(r));await introDelay(435);
+    }
+    await turnIntroCover(true);
+    for(let i=0;i<introBlankLeaves.length;i++)await turnIntroLeaf(i,true);
+    showContents(true,true);
+    await introFrame();
+    const target=relativeRect(tocScene.querySelector(".book-spread"));
+    if(!introWide.matches){placeIntro(openGeometry(target));await introDelay(435);}
+    await endIntro();
+  }finally{
+    introStage.hidden=true;
+    if(currentPage==="opening")showContents(true);
+    isAnimating=false;
+    (currentPage==="quote"?quoteNext:document.querySelector(".toc-entry")).focus({preventScroll:true});
+  }
+}
+async function closeBook(){
+  if(isAnimating||!["toc","quote"].includes(currentPage))return;
+  isAnimating=true;currentPage="closing";gestureStart=null;
+  sectionNotice.classList.remove("is-visible");
+  if(introReduced.matches){showClosedCover();return;}
+  const r=relativeRect(book),page=relativeRect(tocScene.querySelector(".book-spread"));
+  try{
+    prepareIntro(openGeometry(page),true);
+    await introFrame();
+    if(!introWide.matches){
+      introStage.classList.add("sizing");placeIntro(compactGeometry(r));await introDelay(435);
+    }
+    for(let i=introBlankLeaves.length-1;i>=0;i--)await turnIntroLeaf(i,false);
+    await turnIntroCover(false);
+    showClosedCover(true);
+    if(!introWide.matches){placeIntro(closedGeometry(r));await introDelay(435);}
+    await endIntro();
+  }finally{
+    introStage.hidden=true;
+    if(currentPage==="closing")showClosedCover();
+    isAnimating=false;openBookButton.focus({preventScroll:true});
+  }
+}
+function turnQuote(toQuote){
+  if(isAnimating||introWide.matches||archiveTurnActive())return;
+  const page=tocScene.querySelector(currentPage==="quote"?".toc-left":".toc-right");
+  const old=captureArchivePaper(page);
+  if(old){old.clone.style.display=getComputedStyle(page).display;}
+  showContents(toQuote);
+  if(old)animateArchiveTurn(old,tocScene.querySelector(".book-spread"),toQuote?-1:1);
+  (toQuote?quoteNext:document.querySelector(".toc-entry")).focus({preventScroll:true});
+}
+openBookButton.addEventListener("click",openBook);
+backToCoverButton.addEventListener("click",closeBook);
+quoteNext.addEventListener("click",()=>turnQuote(false));
+tocScene.querySelector(".note-leaf").addEventListener("click",()=>{if(currentPage==="quote")turnQuote(false);});
+introWide.addEventListener("change",()=>{if(currentPage==="quote"&&introWide.matches)showToc();});
+document.addEventListener("keydown",event=>{
+  if(isAnimating||event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey)return;
+  if(currentPage==="quote"&&event.key==="ArrowRight"){event.preventDefault();turnQuote(false);}
+  else if(currentPage==="quote"&&event.key==="ArrowLeft"){event.preventDefault();closeBook();}
+  else if(currentPage==="toc"&&!introWide.matches&&event.key==="ArrowLeft"){event.preventDefault();turnQuote(true);}
+});
 
 function handleSwipeStart(x, y) {
   gestureStart = { x, y };
@@ -1097,11 +1280,14 @@ function handleSwipeEnd(x, y) {
 
   if (currentPage === "cover") {
     openBook();
+  } else if (currentPage === "quote" && dx < 0) {
+    turnQuote(false);
+  } else if (currentPage === "quote" && dx > 0) {
+    closeBook();
   } else if (currentPage === "toc" && dx < 0) {
     showAtlas();
   } else if (currentPage === "toc" && dx > 0) {
-    // 오른쪽으로 밀기 = 이전 장으로 이동(현재 목차에서 표지 방향)
-    closeBook();
+    if(introWide.matches)closeBook();else turnQuote(true);
   }
   // 목차 다음 페이지가 추가되면 dx < 0에 다음 페이지 이동을 연결합니다.
 }
@@ -1156,7 +1342,7 @@ document.addEventListener("keydown", (event) => {
     if (currentPage === "characters") { backFromCharacters(); return; }
     if (sectionNotice.classList.contains("is-visible")) {
       sectionNotice.classList.remove("is-visible");
-    } else if (currentPage === "toc") {
+    } else if (currentPage === "toc" || currentPage === "quote") {
       closeBook();
     }
   }
