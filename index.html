@@ -1146,7 +1146,6 @@ html,body{background:#05080c}
 .spine-rule{height:14%;width:48%;border:1px solid #b7b6b1;position:relative;margin:9% 0;background:radial-gradient(ellipse,#60759c 0%,#1b2c4b 40%,#141e2e 75%)}
 .spine-rule::after{content:"";position:absolute;inset:20% 20%;border:1px solid #a7a9ae;transform:rotate(45deg) scale(.65)}
 .spine-title{writing-mode:vertical-rl;text-orientation:upright;font:400 clamp(9px,2.7vw,16px)/1 var(--archive-cover-kr);letter-spacing:.18em;text-shadow:0 1px 3px #000;white-space:nowrap}
-.spine-en{writing-mode:vertical-rl;font:700 clamp(7px,1.8vw,11px)/1 var(--archive-cover-en);letter-spacing:.12em;margin-top:12%;white-space:nowrap}
 .volume-fore-edge{
  transform:rotateY(90deg) translateZ(calc(var(--volume-width)/2));
  background:repeating-linear-gradient(90deg,#b4a58b 0 1px,#f5ebd5 1px 3px,#e1d2b5 3px 4px);
@@ -1636,22 +1635,14 @@ html,body{background:#05080c}
  color:#fff9ec;font-family:var(--archive-cover-kr);font-weight:600;line-height:1.15;
  font-size:clamp(10px,2.9vw,18px);letter-spacing:.23em;text-shadow:0 1px 2px #08101e,0 0 3px #09152b;
 }
-.spine-en{
- color:#e8e0ce;font-family:var(--archive-cover-en);font-size:clamp(7px,1.6vw,11px);letter-spacing:.12em;
- margin-top:0;text-shadow:0 1px 3px #080d16;
-}
 </style><style data-source="spine-title-and-rose-border.css">
 /* Raise the front title composition slightly, without changing the cover's ratio. */
 .cover-title-block{top:48.5%}
-/* Title lettering is a separately illustrated vertical image inside the clear
-   central leather panel of the spine, ahead of the original English subtitle. */
+/* The spine displays only the illustrated Korean title. */
 .volume-spine .spine-title-art{
  display:block;flex:none;width:80%;height:29%;object-fit:contain;
  filter:drop-shadow(0 1px 2px #07101d90);
  pointer-events:none;user-select:none;-webkit-user-drag:none;
-}
-.volume-spine .spine-en{
- font-size:clamp(5px,calc(var(--volume-height)*.0145),11px);letter-spacing:.08em
 }
 /* Use the complete L-shaped artwork, not the cropped floral ornament.
    Equal-size opposite corners wrap the frame rather than intrude on text. */
@@ -1727,7 +1718,7 @@ html,body{background:#05080c}
     <div class="physical-leaf" data-blank="2"><div class="physical-face physical-front"></div><div class="physical-face physical-back"></div></div>
     <div class="physical-leaf physical-cover" id="physicalCover"><div class="physical-face physical-front" id="physicalCoverFront"></div><div class="physical-face physical-back physical-cover-inside"></div></div>
   </div>
-</div><div id="volumeRotation" class="volume-rotation" hidden aria-hidden="true"><div id="rotatingVolume" class="rotating-volume"><div class="volume-face volume-front" id="rotationFront"></div><div class="volume-face volume-rear" id="rotationRear"></div><div class="volume-face volume-spine"><span class="spine-rule"></span><img class="spine-title-art" src="assets/archive-art/spine-title-white-night.webp" alt="백야의 서약" draggable="false"><span class="spine-en">WORLD ARCHIVE</span><span class="spine-rule"></span></div><div class="volume-face volume-fore-edge"></div><div class="volume-face volume-top"></div><div class="volume-face volume-bottom"></div></div></div></main><script data-source="archive-assets.js">
+</div><div id="volumeRotation" class="volume-rotation" hidden aria-hidden="true"><div id="rotatingVolume" class="rotating-volume"><div class="volume-face volume-front" id="rotationFront"></div><div class="volume-face volume-rear" id="rotationRear"></div><div class="volume-face volume-spine"><img class="spine-title-art" src="assets/archive-art/spine-title-white-night.webp" alt="백야의 서약" draggable="false"></div><div class="volume-face volume-fore-edge"></div><div class="volume-face volume-top"></div><div class="volume-face volume-bottom"></div></div></div></main><script data-source="archive-assets.js">
 /* Map logical asset paths to byte-identical repository images. */
 const ARCHIVE_ASSETS = {"assets/calderion-terrain.svg":"calderion-terrain.svg","assets/crests/map/arden.webp":"arden.webp","assets/crests/map/arvelos.webp":"arvelos.webp","assets/crests/map/aster.webp":"aster.webp","assets/crests/map/bathory.webp":"bathory.webp","assets/crests/map/blanche.webp":"blanche.webp","assets/crests/map/contini.webp":"contini.webp","assets/crests/map/frost.webp":"frost.webp","assets/crests/map/marenos.webp":"marenos.webp","assets/crests/map/rosenheim.webp":"rosenheim.webp","assets/crests/map/valtern.webp":"valtern.webp","assets/crests/map/verkain.webp":"verkain.webp","assets/crests/detail/arden.webp":"assets/crests/detail/arden.webp","assets/crests/detail/arvelos.webp":"assets/crests/detail/arvelos.webp","assets/crests/detail/aster.webp":"assets/crests/detail/aster.webp","assets/crests/detail/bathory.webp":"assets/crests/detail/bathory.webp","assets/crests/detail/blanche.webp":"assets/crests/detail/blanche.webp","assets/crests/detail/contini.webp":"assets/crests/detail/contini.webp","assets/crests/detail/frost.webp":"assets/crests/detail/frost.webp","assets/crests/detail/marenos.webp":"assets/crests/detail/marenos.webp","assets/crests/detail/rosenheim.webp":"assets/crests/detail/rosenheim.webp","assets/crests/detail/valtern.webp":"assets/crests/detail/valtern.webp","assets/crests/detail/verkain.webp":"assets/crests/detail/verkain.webp","assets/characters/adrian.webp":"adrian.webp","assets/characters/cailus.webp":"cailus.webp","assets/characters/edwin.webp":"edwin.webp","assets/characters/ilona.webp":"ilona.webp","assets/characters/leonel.webp":"leonel.webp","assets/characters/luciel.webp":"luciel.webp","assets/characters/perla.webp":"perla.webp","assets/characters/rosalind.webp":"rosalind.webp","assets/characters/serena.webp":"serena.webp","assets/characters/yurian.webp":"yurian.webp"};
 function archiveAsset(path){return ARCHIVE_ASSETS[path] || path;}
@@ -2592,12 +2583,13 @@ function registerAtlasMarker(g,x,y,kind='text'){
   g.setAttribute('data-fixed-map-marker','');
   return g;
 }
+const ATLAS_RIBBON_TOP=-36,ATLAS_RIBBON_HEIGHT=81;
 function sizeAtlasRibbon(g,textWidth){
   const width=Math.max(112,Math.ceil((textWidth+17)/.84));
   const ribbon=g.querySelector('.atlas-name-ribbon'),hit=g.querySelector('.atlas-label-hit');
   if(ribbon){
-    ribbon.setAttribute('x',-width/2);ribbon.setAttribute('width',width);
-    hit.setAttribute('x',-width/2);hit.setAttribute('width',width);hit.setAttribute('y',-28);hit.setAttribute('height',63);
+    ribbon.setAttribute('x',-width/2);ribbon.setAttribute('width',width);ribbon.setAttribute('y',ATLAS_RIBBON_TOP);ribbon.setAttribute('height',ATLAS_RIBBON_HEIGHT);
+    hit.setAttribute('x',-width/2);hit.setAttribute('width',width);hit.setAttribute('y',ATLAS_RIBBON_TOP);hit.setAttribute('height',ATLAS_RIBBON_HEIGHT);
   }
 }
 function measureAtlasRibbons(){
@@ -2617,7 +2609,7 @@ function label(group,x,y,title,en,type='region',icon=null){
   const half=labelW/2+7;
   g.append(S('rect',{class:'atlas-label-hit',x:-half-5,y:-25,width:half*2+10,height:57,rx:4,fill:'transparent'}));
   if(isRegion){
-    g.append(S('image',{class:'atlas-name-ribbon',href:'assets/archive-art/map-parchment-ribbon.webp',x:-half-5,y:-28,width:half*2+10,height:63,preserveAspectRatio:'none','aria-hidden':'true'}));
+    g.append(S('image',{class:'atlas-name-ribbon',href:'assets/archive-art/map-parchment-ribbon.webp',x:-half-5,y:ATLAS_RIBBON_TOP,width:half*2+10,height:ATLAS_RIBBON_HEIGHT,preserveAspectRatio:'none','aria-hidden':'true'}));
     sizeAtlasRibbon(g,labelW);
   }
   const artGroup=icon?S('g',{class:'atlas-landmark-art-group'}):null;
