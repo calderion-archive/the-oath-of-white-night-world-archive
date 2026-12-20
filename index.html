@@ -1165,6 +1165,120 @@ html,body{background:#05080c}
  .toc-right .toc-entry{padding-block:9px}
  .toc-right .toc-footer{margin-top:9px}
 }
+
+</style><style data-source="single-leaf-atlas-and-ornament.css">
+/* A mobile leaf never shrinks into a two-page preview during a turn. */
+:root{--single-leaf-width:min(88vw,440px,calc((100svh - 190px)*2/3));--single-leaf-height:calc(var(--single-leaf-width)*1.5)}
+.intro-volume.single-leaf{overflow:clip;perspective:1200px;perspective-origin:50% 50%}
+.intro-volume.single-leaf .intro-binding,.intro-volume.single-leaf .intro-paper-block,.intro-volume.single-leaf .physical-leaf{left:0;right:0;width:100%}
+.intro-volume.single-leaf .physical-leaf.turned{transform:rotateY(-105deg)}
+@media(orientation:portrait),(max-width:599px){
+ .cover-scene .book,.toc-scene .open-book,.atlas-scene .atlas-sheet{
+  position:absolute;left:50%;right:auto;top:50%;transform:translate(-50%,-50%);
+  width:var(--single-leaf-width);height:var(--single-leaf-height);max-height:none;margin:0;aspect-ratio:2/3;
+ }
+ .toc-scene .book-spread{height:100%;min-height:0;aspect-ratio:2/3}
+ .toc-scene.show-quote .toc-left.note-leaf{min-height:0;height:100%}
+ .cover-scene .gesture-hint,.toc-controls{
+  position:absolute;top:calc(50% + var(--single-leaf-height)/2 + 15px);left:50%;transform:translateX(-50%);
+  margin:0;width:max-content;max-width:94vw;text-align:center;
+ }
+ .cover-scene .gesture-hint{font-size:clamp(9px,2.8vw,12px)}
+ .toc-scene .toc-right{min-height:0;padding-top:clamp(17px,4svh,38px);padding-bottom:31px}
+ .toc-right .toc-description{margin:8px 0 clamp(8px,1.9svh,18px)}
+ .toc-right .toc-entry{padding-block:clamp(8px,1.6svh,16px)}
+ .toc-right .toc-footer{margin-top:clamp(8px,2svh,19px)}
+ .atlas-scene .atlas-sheet{display:flex;flex-direction:column;padding:6px 6px 0;overflow:hidden}
+ .atlas-scene .atlas-viewport{flex:1;min-height:0;aspect-ratio:auto;width:100%}
+ .turn-paper-copy.atlas-sheet{display:flex;flex-direction:column}
+ .turn-paper-copy .atlas-viewport{flex:1;min-height:0;aspect-ratio:auto}
+ .atlas-viewport>svg{display:block;width:100%;height:100%}
+ .atlas-scene .atlas-header{
+  position:absolute;left:50%;bottom:calc(50% + var(--single-leaf-height)/2 + 12px);transform:translateX(-50%);
+  width:var(--single-leaf-width);gap:8px;margin:0;flex-direction:column;align-items:center;text-align:center
+ }
+ .atlas-header h1{font-size:clamp(21px,6vw,32px);line-height:1}
+ .atlas-header h1 span{display:inline;margin-left:5px;font-size:11px}
+ .atlas-kicker{font-size:8px;margin-bottom:4px}
+ .atlas-actions button{min-height:30px;padding:4px 10px;font-size:11px}
+ .atlas-actions #mapZoomIn,.atlas-actions #mapZoomOut{min-width:33px;font-size:19px}
+ #mapZoom{min-width:37px;font-size:12px}
+ .atlas-scene .atlas-pagination{
+  position:absolute;left:50%;top:calc(50% + var(--single-leaf-height)/2 + 10px);transform:translateX(-50%);
+  width:var(--single-leaf-width);margin:0;gap:4px 8px;flex-wrap:wrap
+ }
+ .atlas-pagination button{min-height:34px;padding:5px 9px;font-size:11px;flex:1;order:1}
+ .atlas-pagination p{width:100%;order:2;font-size:10px;line-height:1.5}
+ .atlas-book-footer{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:5px 0;font-size:12px;flex:none}
+ .atlas-book-footer span.is-current{font-weight:700;color:#30291e}
+}
+@media(orientation:portrait) and (max-height:680px),(max-width:599px) and (max-height:680px){
+ .toc-scene .toc-right{padding-top:14px;padding-bottom:27px}
+ .toc-right h1{font-size:22px;margin-top:2px}
+ .toc-right .toc-description{font-size:10px;margin:4px 0 7px}
+ .toc-right .toc-entry{padding-block:6px}
+ .toc-right .toc-footer{margin-top:7px}
+ .atlas-scene .atlas-header{gap:5px}
+ .atlas-header h1{font-size:21px}
+ .atlas-scene .atlas-pagination{top:calc(50% + var(--single-leaf-height)/2 + 6px)}
+}
+/* Silver and sapphire information panel, matching the forbidden volume. */
+.atlas-help,.atlas-help.is-visible{
+ position:absolute;left:10px;right:auto;bottom:10px;max-width:min(390px,calc(100% - 20px));
+ color:#e6e5e6;background:radial-gradient(ellipse at 50% 0%,#2f4569cc,transparent 60%),linear-gradient(135deg,#152032f7,#0b1220f5);
+ border:1px solid #b5b8c8;border-radius:3px;padding:14px 34px 14px 15px;
+ box-shadow:0 6px 22px #050a15a0,0 0 12px #a3bbeb40,inset 0 0 0 3px #131d31,inset 0 0 0 4px #a7adc647;
+}
+.atlas-help::before,.atlas-help::after{
+ content:"";position:absolute;width:9px;height:9px;border:1px solid #d4d5e2;transform:rotate(45deg);background:#36486c;
+ box-shadow:0 0 6px #9fb9f480;pointer-events:none
+}
+.atlas-help::before{top:6px;left:6px}.atlas-help::after{right:6px;bottom:6px}
+.atlas-help strong{display:block;color:#eef0fa;font-size:15px;font-weight:600;padding:1px 0 7px;border-bottom:1px solid #b0bed35c;text-shadow:0 0 7px #9eb5e06b}
+.atlas-help p{color:#d4d9e5;font-size:12px;line-height:1.7;margin:7px 0 0;word-break:keep-all;overflow-wrap:anywhere}
+#mapInfoClose{color:#e3e4ee;right:9px;top:7px}
+.atlas-crest:hover image,.atlas-crest:focus-visible image{filter:drop-shadow(0 0 8px #f1f4ff) drop-shadow(0 0 4px #8ba2d7) drop-shadow(0 3px 2px #1b2539)}
+@media(orientation:portrait),(max-width:599px){.atlas-help,.atlas-help.is-visible{left:7px;right:7px;bottom:7px;max-width:none;padding:12px 25px 12px 12px}.atlas-help strong{font-size:14px}.atlas-help p{font-size:11px}}
+/* Antique gilt filigree frames: multiple metal bands and corner ornaments,
+   drawn as CSS so the original portraits are untouched. */
+.portrait-frame{
+ --frame-inset:clamp(5px,1.1vw,8px);position:relative;isolation:isolate;
+ box-sizing:border-box;overflow:hidden;aspect-ratio:1;border:1px solid #725933;
+ background:
+  repeating-linear-gradient(135deg,#8d6e37 0 2px,#cbb074 2px 4px,#a88b4e 4px 5px);
+ box-shadow:0 2px 6px #4d392c50,inset 0 0 0 1px #ddc28e,inset 0 0 0 3px #795e39,inset 0 0 0 4px #cfb67e;
+}
+.portrait-frame>img{
+ display:block;position:absolute;top:var(--frame-inset);left:var(--frame-inset);
+ width:calc(100% - 2*var(--frame-inset));height:calc(100% - 2*var(--frame-inset));object-fit:cover;
+ border:1px solid #725933;box-shadow:0 0 0 1px #e6d29a;
+}
+.portrait-frame::before,.portrait-frame::after{
+ content:"";position:absolute;inset:2px;z-index:1;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 0 0,#f2dfaa 0 18%,#7c5d35 20% 30%,#cfb274 32% 43%,transparent 45%) top left,
+ radial-gradient(ellipse at 100% 0,#f2dfaa 0 18%,#7c5d35 20% 30%,#cfb274 32% 43%,transparent 45%) top right,
+ radial-gradient(ellipse at 0 100%,#f2dfaa 0 18%,#7c5d35 20% 30%,#cfb274 32% 43%,transparent 45%) bottom left,
+ radial-gradient(ellipse at 100% 100%,#f2dfaa 0 18%,#7c5d35 20% 30%,#cfb274 32% 43%,transparent 45%) bottom right;
+ background-size:18px 18px;background-repeat:no-repeat;
+}
+.portrait-frame::after{inset:4px;background-size:11px 11px;opacity:.7;transform:rotate(180deg)}
+.portrait-card{container-type:size;justify-content:center;gap:6px;--portrait-caption:clamp(14px,10cqi,22px)}
+.directory-leaf[data-leaf="0"] .portrait-card{--portrait-caption:clamp(16px,10.8cqi,24px)}
+.portrait-card span{font-size:var(--portrait-caption);line-height:1.3;font-weight:600;flex:none;letter-spacing:.035em}
+.directory-leaf .portrait-card .directory-portrait,.directory-leaf[data-leaf="0"] .portrait-card .directory-portrait{
+ width:min(100%,max(24px,calc(100cqh - var(--portrait-caption)*1.3 - 9px)));height:auto;aspect-ratio:1;flex:none;margin:0;
+}
+.directory-leaf .portrait-grid.two-rows,.directory-leaf .portrait-grid.three-rows{flex:1;min-height:0;height:auto;align-content:stretch;align-items:stretch}
+.profile-portrait.portrait-frame{flex:none}
+.profile-heading h1{font-size:clamp(24px,3.3vw,35px)}
+.profile-full-name{font-size:clamp(13px,1.7vw,18px)}
+@media(orientation:landscape) and (max-height:600px){
+ .portrait-card,.directory-leaf[data-leaf="0"] .portrait-card{--portrait-caption:clamp(10px,8.5cqi,16px);gap:3px}
+ .portrait-frame{--frame-inset:4px}
+ .portrait-frame::before{background-size:12px 12px}
+ .portrait-frame::after{background-size:7px 7px}
+}
 </style></head><body>
 <main class="experience" id="experience">
 <section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><span class="cover-title">백야의 서약</span><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 뒷표지</p></section>
@@ -1279,18 +1393,13 @@ function relativeRect(el){
   const r=el.getBoundingClientRect(),base=document.getElementById("experience").getBoundingClientRect();
   return {left:r.left-base.left,top:r.top-base.top,width:r.width,height:r.height};
 }
-function closedGeometry(r){return {left:r.left-r.width,top:r.top,width:r.width*2,height:r.height};}
-function compactGeometry(r){
-  const vw=document.getElementById("experience").clientWidth,vh=document.getElementById("experience").clientHeight;
-  const leafW=Math.min(r.width,vw*.455);
-  const leafH=Math.min(r.height,leafW*r.height/r.width);
-  return {left:(vw-2*leafW)/2,top:(vh-leafH)/2,width:2*leafW,height:leafH};
-}
-function openGeometry(r){return introWide.matches?r:{left:r.left,top:r.top,width:r.width*2,height:r.height};}
+function closedGeometry(r){return introWide.matches?{left:r.left-r.width,top:r.top,width:r.width*2,height:r.height}:r;}
+function openGeometry(r){return r;}
 function placeIntro(g){Object.assign(introVolume.style,{left:g.left+"px",top:g.top+"px",width:g.width+"px",height:g.height+"px"});}
 function prepareIntro(g,opened){
   introStage.classList.remove("fading","sizing");
   introStage.hidden=false;
+  introVolume.classList.toggle("single-leaf",!introWide.matches);
   introCoverFront.replaceChildren(...[...openBookButton.children].map(node=>node.cloneNode(true)));
   placeIntro(g);
   // Set all starting angles without transitions so rapid re-entry never flashes.
@@ -1330,15 +1439,10 @@ async function openBook(){
     prepareIntro(closedGeometry(r),false);
     await introFrame();
     coverScene.classList.add("is-hidden");
-    if(!introWide.matches){
-      introStage.classList.add("sizing");placeIntro(compactGeometry(r));await introDelay(435);
-    }
     await turnIntroCover(true);
     for(let i=0;i<introBlankLeaves.length;i++)await turnIntroLeaf(i,true);
     showContents(true,true);
     await introFrame();
-    const target=relativeRect(tocScene.querySelector(".book-spread"));
-    if(!introWide.matches){placeIntro(openGeometry(target));await introDelay(435);}
     await endIntro();
   }finally{
     introStage.hidden=true;
@@ -1356,13 +1460,9 @@ async function closeBook(){
   try{
     prepareIntro(openGeometry(page),true);
     await introFrame();
-    if(!introWide.matches){
-      introStage.classList.add("sizing");placeIntro(compactGeometry(r));await introDelay(435);
-    }
     for(let i=introBlankLeaves.length-1;i>=0;i--)await turnIntroLeaf(i,false);
     await turnIntroCover(false);
     showClosedCover(true);
-    if(!introWide.matches){placeIntro(closedGeometry(r));await introDelay(435);}
     await endIntro();
   }finally{
     introStage.hidden=true;
@@ -1985,12 +2085,24 @@ const characterScene = document.getElementById('characterScene');
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const MAP_W=1440, MAP_H=1000, MIN_Z=1, MAX_Z=5;
 let mapState={z:1,x:0,y:0};
+const atlasSingle=window.matchMedia("(orientation:portrait) and (min-width:1px), (max-width:599px)");
 let activeRegion=null, pinned=null, selectedHouse=null, characterOrigin='map', characterReturnHouse=null, selectedPerson=null;
 let pointers=new Map(), gesture=null, blockClickUntil=0;
 const S=(tag,attrs={},text)=>{const el=document.createElementNS(SVG_NS,tag);for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);if(text!==undefined)el.textContent=text;return el;};
 const H=(tag,attrs={},text)=>{const el=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='class')el.className=v;else el.setAttribute(k,v);}if(text!==undefined)el.textContent=text;return el;};
 const setHidden=(el,hidden)=>{el.hidden=hidden;el.setAttribute('aria-hidden',String(hidden));};
-function atlasIsInitial(){return mapState.z===1&&mapState.x===0&&mapState.y===0;}
+function atlasIsInitial(){return mapState.z===1&&(atlasSingle.matches||mapState.x===0&&mapState.y===0);}
+function atlasViewSize(z=mapState.z){
+ if(!atlasSingle.matches)return {w:MAP_W/z,h:MAP_H/z};
+ const r=mapSvg.getBoundingClientRect();
+ const ratio=r.width>0&&r.height>0?r.width/r.height:2/3;
+ return {w:Math.min(MAP_W,MAP_H*ratio)/z,h:MAP_H/z};
+}
+function clampMap(){
+ const d=atlasViewSize();
+ mapState.x=clamp(mapState.x,0,Math.max(0,MAP_W-d.w));
+ mapState.y=clamp(mapState.y,0,Math.max(0,MAP_H-d.h));
+}
 function showAtlas(){
   if(archiveTurnActive())return;
   const oldPaper=currentPage==='characters'?captureArchivePaper(characterScene.querySelector('.character-book')):null;
@@ -2062,7 +2174,7 @@ function initAtlas(){
     const l=label(labels,p.x,p.y,name,p.small?'Solea':p.en,p.type,p.icon);bindInfo(l,p,null);
   }
   for(const r of ATLAS.regions){
-    const [x,y]=r.crest,size=r.id==='blanche'?102:118;
+    const [x,originalY]=r.crest,size=r.id==='blanche'?122:142,y=originalY-(size-(r.id==='blanche'?102:118))/2;
     const g=S('g',{class:'atlas-crest',transform:`translate(${x} ${y})`,tabindex:'0',role:'button','aria-label':r.name+' 문장 상세 페이지'});
     g.append(S('rect',{x:-size/2-4,y:-size/2-4,width:size+8,height:size+8,rx:8,fill:'transparent'}),S('image',{href:archiveAsset('assets/crests/map/'+r.id+'.webp'),x:-size/2,y:-size/2,width:size,height:size,preserveAspectRatio:'xMidYMid meet'}));
     crests.append(g);bindInfo(g,r,r.id,()=>showHouse(r.id));
@@ -2072,23 +2184,24 @@ function initAtlas(){
 }
 function clamp(v,min,max){return Math.min(max,Math.max(min,v));}
 function renderMapState(){
-  const {z,x,y}=mapState;
-  mapSvg.setAttribute('viewBox',`${x} ${y} ${MAP_W/z} ${MAP_H/z}`);
-  mapSvg.classList.toggle('is-zoomed',z>1);
+  clampMap();const {z,x,y}=mapState,d=atlasViewSize();
+  mapSvg.setAttribute('viewBox',`${x} ${y} ${d.w} ${d.h}`);
+  mapSvg.classList.toggle('is-zoomed',z>1||atlasSingle.matches);
   const initial=atlasIsInitial();
   document.getElementById('mapZoom').textContent=Math.round(z*100)+'%';
   document.getElementById('mapZoomOut').disabled=z<=MIN_Z;
   document.getElementById('mapZoomIn').disabled=z>=MAX_Z;
-  document.getElementById('mapReset').disabled=initial;
+  document.getElementById('mapReset').disabled=z===1&&x===0&&y===0;
   document.querySelectorAll('[data-map-nav]').forEach(el=>el.disabled=!initial);
   document.querySelector('.atlas-pagination').classList.toggle('is-locked',!initial);
-  document.getElementById('mapStatus').textContent=initial?'휠·두 손가락으로 확대 · 좌우로 페이지 이동':'지도 확대 중 · 초기화하면 페이지 이동 가능';
+  document.getElementById('mapStatus').textContent=initial?(atlasSingle.matches?'지도를 밀어 탐색 · 양끝 또는 버튼으로 책장 이동':'휠·두 손가락으로 확대 · 좌우로 페이지 이동'):'지도 확대 중 · 초기화하면 페이지 이동 가능';
+  const numbers=[...mapScene.querySelectorAll('.atlas-book-footer span')];
+  numbers.forEach((el,i)=>el.classList.toggle('is-current',atlasSingle.matches&&(x+d.w/2>=MAP_W/2?1:0)===i));
 }
 function changeMap(z,x,y){
  z=clamp(z,MIN_Z,MAX_Z);
- if(z<1.0001){mapState={z:1,x:0,y:0};}
- else {mapState={z,x:clamp(x,0,MAP_W-MAP_W/z),y:clamp(y,0,MAP_H-MAP_H/z)};}
- renderMapState();
+ if(z<1.0001)z=1;
+ mapState={z,x,y};clampMap();renderMapState();
 }
 function mapPoint(clientX,clientY){
   const p=mapSvg.createSVGPoint();p.x=clientX;p.y=clientY;return p.matrixTransform(mapSvg.getScreenCTM().inverse());
@@ -2113,7 +2226,7 @@ mapSvg.addEventListener('pointerdown',e=>{
  if(e.button!==0&&e.pointerType==='mouse')return;
  if(currentPage!=='map')return;
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(pointers.size===1){gesture={firstX:e.clientX,firstY:e.clientY,lastX:e.clientX,lastY:e.clientY,base:atlasIsInitial(),moved:false,hadPinch:false};}
+ if(pointers.size===1){gesture={firstX:e.clientX,firstY:e.clientY,lastX:e.clientX,lastY:e.clientY,base:atlasIsInitial(),startX:mapState.x,startZ:mapState.z,rightLimit:Math.max(0,MAP_W-atlasViewSize().w),moved:false,hadPinch:false};}
  else if(pointers.size===2){gesture.hadPinch=true;gesture.moved=true;gesture.pair=getPair();mapSvg.classList.add('is-dragging');}
 });
 window.addEventListener('pointermove',e=>{
@@ -2130,7 +2243,7 @@ window.addEventListener('pointermove',e=>{
  }
  const dx=e.clientX-gesture.lastX,dy=e.clientY-gesture.lastY;
  if(Math.hypot(e.clientX-gesture.firstX,e.clientY-gesture.firstY)>7)gesture.moved=true;
- if(gesture.moved&&mapState.z>1){
+ if(gesture.moved&&(mapState.z>1||atlasSingle.matches)){
   const matrix=mapSvg.getScreenCTM();
   changeMap(mapState.z,mapState.x-dx/matrix.a,mapState.y-dy/matrix.d);
   mapSvg.classList.add('is-dragging');
@@ -2149,7 +2262,9 @@ function endPointer(e,cancel=false){
  if(g.moved||g.hadPinch)blockClickUntil=performance.now()+400;
  const dx=e.clientX-g.firstX,dy=e.clientY-g.firstY;
  if(!cancel&&!g.hadPinch&&g.base&&atlasIsInitial()&&Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5){
-  if(dx>0)hideAtlas();else showCharacters(null,'map');
+  if(!atlasSingle.matches){if(dx>0)hideAtlas();else showCharacters(null,'map');}
+  else if(dx>0&&g.startX<2)hideAtlas();
+  else if(dx<0&&g.startX>g.rightLimit-2)showCharacters(null,'map');
  }
 }
 window.addEventListener('pointerup',e=>endPointer(e));
@@ -2183,6 +2298,8 @@ function showHouse(id){
  root.append(members);updateHousePageNumber(id);root.scrollTop=0;root.focus({preventScroll:true});
 }
 function backFromHouse(){showAtlas();}
+window.addEventListener('resize',()=>{if(currentPage==='map')renderMapState();},{passive:true});
+atlasSingle.addEventListener('change',()=>{if(currentPage==='map')renderMapState();});
 document.getElementById('detailBack').addEventListener('click',backFromHouse);
 initAtlas();
 
@@ -2246,12 +2363,13 @@ function currentCharacterSpreadStart(index=characterLeaf){
   return characterSpread.matches?Math.floor(index/2)*2:index;
 }
 function makePortrait(id,small=false){
-  return H('img',{
-    class:small?'directory-portrait':'profile-portrait',
+  const frame=H('div',{class:'portrait-frame '+(small?'directory-portrait':'profile-portrait')});
+  frame.append(H('img',{
     src:archiveAsset('assets/characters/'+id+'.webp'),
     alt:CHARACTER_PROFILES[id].short+' 초상화',
     width:'960',height:'960',draggable:'false',decoding:'async'
-  });
+  }));
+  return frame;
 }
 function createCharacterLeaf(leaf,index){
   const page=H('article',{class:'character-leaf '+(leaf.type==='directory'?'directory-leaf':'profile-leaf'),
