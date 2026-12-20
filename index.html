@@ -1438,9 +1438,54 @@ html,body{background:#05080c}
  .character-page-controls #characterStatus{font-size:12px}
  .toc-scene .toc-left .page-number,.toc-scene .toc-right>.page-number{bottom:17px}
 }
+
+</style><style data-source="oath-title-and-mobile-profiles.css">
+/* Separate luminous title art overlays only the front board. Clones of the
+   front board automatically carry it through the existing 3D animation. */
+.cover-title-block .cover-title-art{
+ display:block;width:100%;height:auto;max-height:24cqi;object-fit:contain;
+ filter:drop-shadow(0 2px 5px #030711b0);pointer-events:none;user-select:none;
+}
+.cover-title-block .cover-title-art+.cover-dlc{margin-top:3.3%}
+/* A deliberate mobile reading rhythm, rather than a little cluster of
+   content at the top of an extra-tall handset. */
+@media(orientation:portrait),(max-width:599px){
+ .character-volume .profile-leaf{
+  padding:clamp(14px,2.7svh,30px) clamp(15px,5vw,28px) 0;
+ }
+ .profile-leaf .character-leaf-body{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:space-evenly;
+  gap:clamp(8px,1.5svh,17px);padding:2px 2px clamp(12px,2.4svh,24px);
+ }
+ .profile-leaf .profile-portrait{
+  width:min(90%,calc(var(--leaf-height)*.43),330px);
+  max-width:100%;align-self:center;margin:0;
+ }
+ .profile-leaf .profile-heading{margin:0}
+ .profile-leaf .profile-heading h1{font-size:clamp(26px,7.5vw,35px);line-height:1.2;margin:0 0 5px}
+ .profile-leaf .profile-full-name{font-size:clamp(14px,3.8vw,18px);line-height:1.45}
+ .profile-leaf .profile-role{font-size:clamp(12px,3.4vw,15px);margin-top:5px}
+ .profile-leaf .character-facts{margin:0;padding:clamp(5px,1svh,10px) 0;gap:0 11px}
+ .profile-leaf .character-facts div{padding:clamp(4px,.8svh,8px) 0;gap:6px}
+ .profile-leaf .character-facts dt{font-size:clamp(11px,3.2vw,13px)}
+ .profile-leaf .character-facts dd{font-size:clamp(12px,3.55vw,15px);line-height:1.5}
+ .profile-leaf .character-description{margin:0;font-size:clamp(13px,3.7vw,16px);line-height:1.8}
+ .character-volume .profile-leaf .character-page-number{display:none}
+}
+@media(orientation:portrait) and (max-height:680px),(max-width:599px) and (max-height:680px){
+ .profile-leaf .character-leaf-body{justify-content:flex-start;gap:8px;padding-bottom:12px}
+ .profile-leaf .profile-portrait{width:min(82%,calc(var(--leaf-height)*.36),260px)}
+ .profile-leaf .character-facts div{padding:3px 0}
+}
+.atlas-help .crest-detail-hint{color:#aabfdf;font-size:11px;line-height:1.5;margin:8px 0 0;padding-top:6px;border-top:1px solid #aebad23b}
+.atlas-help .crest-detail-hint[hidden]{display:none!important}
+.atlas-crest.is-preview image{
+ filter:drop-shadow(0 0 7px #eaf0fe) drop-shadow(0 0 3px #839bd0) drop-shadow(0 2px 2px #1b2539);
+}
 </style></head><body>
 <main class="experience" id="experience">
-<section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><span class="cover-title">백야의 서약</span><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 뒷표지</p></section>
+<section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><img class="cover-title-art" src="assets/archive-art/title-white-night.webp" alt="백야의 서약" draggable="false"><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 뒷표지</p></section>
 <section class="cover-scene rear-cover-scene" id="rearCoverScene" hidden aria-hidden="true" aria-label="책 뒷표지">
   <div class="book rear-cover-book" id="rearCoverBook">
     <div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div>
@@ -1459,8 +1504,8 @@ html,body{background:#05080c}
 <section id="atlasScene" class="atlas-scene" hidden aria-label="칼데리온 세계 지도">
   <header class="atlas-header"><div><p class="atlas-kicker">THE OATH OF WHITE NIGHT · WORLD ARCHIVE</p><h1><img class="ink-title" src="assets/archive-art/heading-calderion.webp" alt="CALDERION"><span>칼데리온 대륙</span></h1></div><div class="atlas-actions" aria-label="지도 확대 조절"><button id="mapZoomOut" type="button" aria-label="지도 축소">−</button><span id="mapZoom" aria-live="polite">100%</span><button id="mapZoomIn" type="button" aria-label="지도 확대">+</button><button id="mapReset" type="button">초기화</button></div></header>
   <div class="atlas-sheet">
-    <div class="atlas-viewport" id="mapViewport"><svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" aria-label="상호작용 지도"><image id="atlasTerrain" width="1440" height="1000" pointer-events="none"/><image id="atlasIllustration" x="0" y="0" width="1440" height="1000" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/parchment-atlas.webp"/><g id="atlasTerritories"></g><g id="atlasLabels"></g><g id="atlasCrests"></g></svg>
-      <div class="atlas-help" id="atlasHelp" role="status"><strong id="mapInfoTitle">영토와 지명 탐색</strong><p id="mapInfoText">문장을 누르면 가문을 열람할 수 있습니다. 영토나 지명 위에 커서를 올리거나 탭하세요.</p><button id="mapInfoClose" type="button" aria-label="정보 닫기" hidden>×</button></div>
+    <div class="atlas-viewport" id="mapViewport"><svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" aria-label="상호작용 지도"><image id="atlasTerrain" width="1440" height="1000" pointer-events="none"/><image id="atlasIllustration" x="0" y="0" width="1440" height="1000" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/refined-atlas.webp"/><g id="atlasTerritories"></g><g id="atlasLabels"></g><g id="atlasCrests"></g></svg>
+      <div class="atlas-help" id="atlasHelp" role="status"><strong id="mapInfoTitle">영토와 지명 탐색</strong><p id="mapInfoText">문장을 누르면 가문을 열람할 수 있습니다. 영토나 지명 위에 커서를 올리거나 탭하세요.</p><p class="crest-detail-hint" id="crestDetailHint" hidden>같은 문장을 한 번 더 누르면 상세 기록을 열람합니다.</p><button id="mapInfoClose" type="button" aria-label="정보 닫기" hidden>×</button></div>
     </div>
     <footer class="atlas-footer-area"><nav class="atlas-pagination archive-page-controls" aria-label="책 페이지 이동"><button type="button" id="mapPrev" data-map-nav>‹ 목차</button><button type="button" id="mapNext" data-map-nav>등장인물 ›</button></nav><div class="atlas-book-footer"><span data-page-key="map-left"></span><span data-page-key="map-right"></span></div></footer>
   </div>
@@ -2276,31 +2321,48 @@ function hideAtlas(){
 }
 function clearAtlasInfo(){
   pinned=null;setActiveRegion(null);mapHelp.classList.remove('is-visible');document.getElementById('mapInfoClose').hidden=true;
+  document.getElementById('crestDetailHint').hidden=true;
+  document.querySelectorAll('.atlas-crest.is-preview').forEach(el=>el.classList.remove('is-preview'));
 }
 function setActiveRegion(id){
   activeRegion=id;
   document.querySelectorAll('.atlas-territory').forEach(el=>el.classList.toggle('is-active',el.dataset.region===id));
 }
-function showInfo(item,regionId=null,pin=false){
-  if(pin)pinned={item,regionId};
+function showInfo(item,regionId=null,pin=false,crest=false){
+  if(pin)pinned={item,regionId,crest};
+  const confirmed=!!(pinned?.item===item);
+  const preview=confirmed&&pinned.crest;
   setActiveRegion(regionId);
   document.getElementById('mapInfoTitle').textContent=item.name;
   document.getElementById('mapInfoText').textContent=item.tip;
-  document.getElementById('mapInfoClose').hidden=!pin;
+  document.getElementById('mapInfoClose').hidden=!confirmed;
+  document.getElementById('crestDetailHint').hidden=!preview;
+  document.querySelectorAll('.atlas-crest').forEach(el=>el.classList.toggle('is-preview',preview&&el.dataset.region===regionId));
   mapHelp.classList.add('is-visible');
 }
 function restoreInfo(){
-  if(pinned)showInfo(pinned.item,pinned.regionId,true);
+  if(pinned)showInfo(pinned.item,pinned.regionId,true,!!pinned.crest);
   else clearAtlasInfo();
 }
+const touchAtlas=window.matchMedia('(hover: none) and (pointer: coarse)');
 function bindInfo(el,item,id,open){
-  el.addEventListener('pointerenter',ev=>{if(ev.pointerType!=='touch'&&!gesture)showInfo(item,id);});
-  el.addEventListener('pointerleave',ev=>{if(ev.pointerType!=='touch'&&!gesture)restoreInfo();});
-  el.addEventListener('focus',()=>showInfo(item,id));
-  el.addEventListener('blur',()=>restoreInfo());
-  const act=()=>{if(performance.now()<blockClickUntil)return;if(open)open();else {if(pinned?.item===item)clearAtlasInfo();else showInfo(item,id,true);}};
-  el.addEventListener('click',e=>{e.stopPropagation();act();});
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+  let lastTouch=-Infinity;
+  el.addEventListener('pointerdown',ev=>{if(ev.pointerType==='touch')lastTouch=performance.now();else lastTouch=-Infinity;});
+  el.addEventListener('pointerenter',ev=>{if(ev.pointerType!=='touch'&&!gesture&&!touchAtlas.matches)showInfo(item,id);});
+  el.addEventListener('pointerleave',ev=>{if(ev.pointerType!=='touch'&&!gesture&&!touchAtlas.matches)restoreInfo();});
+  el.addEventListener('focus',()=>{if(performance.now()-lastTouch>750&&!touchAtlas.matches)showInfo(item,id);});
+  el.addEventListener('blur',()=>{if(!touchAtlas.matches)restoreInfo();});
+  const act=(e,keyboard=false)=>{
+    if(performance.now()<blockClickUntil)return;
+    if(open){
+      const tap=!keyboard&&(e.pointerType==='touch'||performance.now()-lastTouch<1200||touchAtlas.matches);
+      if(tap&&!(pinned?.item===item&&pinned.crest)){showInfo(item,id,true,true);return;}
+      clearAtlasInfo();open();return;
+    }
+    if(pinned?.item===item)clearAtlasInfo();else showInfo(item,id,true);
+  };
+  el.addEventListener('click',e=>{e.stopPropagation();act(e);});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e,true);}});
 }
 function label(group,x,y,title,en,type='region',icon=null){
   const g=S('g',{class:'atlas-label '+type,transform:`translate(${x} ${y})`,tabindex:'0',role:'button','aria-label':title+' 정보'});
@@ -2331,7 +2393,7 @@ function initAtlas(){
   }
   for(const r of ATLAS.regions){
     const [x,originalY]=r.crest,size=r.id==='blanche'?122:142,y=originalY-(size-(r.id==='blanche'?102:118))/2;
-    const g=S('g',{class:'atlas-crest',transform:`translate(${x} ${y})`,tabindex:'0',role:'button','aria-label':r.name+' 문장 상세 페이지'});
+    const g=S('g',{class:'atlas-crest','data-region':r.id,transform:`translate(${x} ${y})`,tabindex:'0',role:'button','aria-label':r.name+' 문장 정보 및 상세 페이지'});
     g.append(S('rect',{x:-size/2-4,y:-size/2-4,width:size+8,height:size+8,rx:8,fill:'transparent'}),S('image',{href:archiveAsset('assets/crests/map/'+r.id+'.webp'),x:-size/2,y:-size/2,width:size,height:size,preserveAspectRatio:'xMidYMid meet'}));
     crests.append(g);bindInfo(g,r,r.id,()=>showHouse(r.id));
   }
@@ -2400,6 +2462,7 @@ window.addEventListener('pointermove',e=>{
  const dx=e.clientX-gesture.lastX,dy=e.clientY-gesture.lastY;
  if(Math.hypot(e.clientX-gesture.firstX,e.clientY-gesture.firstY)>7)gesture.moved=true;
  if(gesture.moved&&(mapState.z>1||atlasSingle.matches)){
+  if(pinned)clearAtlasInfo();
   const matrix=mapSvg.getScreenCTM();
   changeMap(mapState.z,mapState.x-dx/matrix.a,mapState.y-dy/matrix.d);
   mapSvg.classList.add('is-dragging');
