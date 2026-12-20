@@ -1415,6 +1415,29 @@ html,body{background:#05080c}
  .toc-right .toc-entry{padding-block:5px}
  .toc-right .toc-footer{margin-top:5px}
 }
+
+</style><style data-source="folio-footer-polish.css">
+.toc-controls #quoteNext{background:transparent;color:var(--folio-control-ink);border-color:var(--folio-control-line);font-weight:400}
+.toc-controls #quoteNext:hover{background:#c5b49b35}
+.toc-entry:focus-visible{outline:1px solid #8f9baa;outline-offset:2px}
+.character-volume .character-page-number{visibility:hidden}
+.character-page-controls #characterStatus{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;letter-spacing:.08em;color:#846f4d}
+.character-page-controls #characterStatus.is-spread{display:grid;grid-template-columns:1fr 1fr;justify-items:center}
+.character-page-controls .folio-nav-group{position:relative;z-index:1}
+@media(orientation:landscape) and (min-width:600px) and (min-height:601px){
+ .toc-scene .toc-controls{left:40px;right:40px;bottom:18px}
+ .toc-scene .toc-left .page-number,.toc-scene .toc-right>.page-number{bottom:29px}
+ .toc-scene .toc-right{padding-bottom:78px}
+ .atlas-footer-area{min-height:56px;padding:4px 32px 18px}
+ .atlas-footer-area .atlas-book-footer{bottom:14px}
+ .character-page-controls{min-height:56px;padding:4px 40px 18px}
+ .character-page-controls #characterStatus{bottom:14px}
+ .character-volume .character-book,.character-volume .character-book.is-spread{--leaf-height:calc(var(--archive-spread-height) - 56px)}
+}
+@media(orientation:portrait),(max-width:599px){
+ .character-page-controls #characterStatus{font-size:12px}
+ .toc-scene .toc-left .page-number,.toc-scene .toc-right>.page-number{bottom:17px}
+}
 </style></head><body>
 <main class="experience" id="experience">
 <section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><span class="cover-title">백야의 서약</span><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 뒷표지</p></section>
@@ -2549,7 +2572,7 @@ function renderCharacterBook(){
   characterBook.classList.toggle('is-spread',characterSpread.matches);
   selectedPerson=CHARACTER_LEAVES[characterLeaf].id||null;
   const first=bookPageNumber(CHARACTER_LEAVES[start].key),last=bookPageNumber(CHARACTER_LEAVES[end-1].key);
-  characterStatus.textContent=first===last?String(first):first+'–'+last;
+  characterStatus.replaceChildren(H('span',{},bookPageLabel(CHARACTER_LEAVES[start].key)));if(first!==last)characterStatus.append(H('span',{},bookPageLabel(CHARACTER_LEAVES[end-1].key)));characterStatus.classList.toggle('is-spread',first!==last);
   characterPrevious.textContent=start===0?'‹ 지도':'‹ 이전';
   characterPrevious.setAttribute('aria-label',start===0?'지도 페이지':'이전 페이지');
   characterNext.textContent=end===CHARACTER_LEAVES.length?'연표 ›':'다음 ›';
