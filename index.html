@@ -1135,6 +1135,36 @@ html,body{background:#05080c}
 .volume-bottom{transform:rotateX(-90deg) translateZ(calc(var(--volume-height)/2))}
 .rotating-volume.no-transition{transition:none}
 @media(prefers-reduced-motion:reduce){.rotating-volume{transition:none!important}}
+
+</style><style data-source="toc-spacing.css">
+/* Let the contents fill the leaf instead of collecting at its top. */
+.toc-scene .toc-right{
+ display:flex;flex-direction:column;
+ padding-top:clamp(28px,5.2svh,52px);
+ padding-bottom:clamp(36px,6svh,60px);
+}
+.toc-right .toc-kicker,.toc-right h1,.toc-right .toc-description,.toc-right .toc-footer{flex:none}
+.toc-right h1{margin-top:5px}
+.toc-right .toc-description{margin-top:12px;margin-bottom:clamp(16px,3svh,28px)}
+.toc-right .toc-list{flex:1 1 auto;min-height:0;justify-content:space-evenly}
+.toc-right .toc-entry{flex:1 1 0;min-height:0;padding-block:clamp(13px,2.5svh,25px)}
+.toc-right .toc-footer{margin-top:clamp(18px,3.5svh,32px);margin-bottom:0}
+@media(orientation:portrait),(max-width:599px){
+ .toc-scene .toc-right{padding-inline:clamp(24px,7vw,44px)}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .toc-scene .toc-right{padding-top:14px;padding-bottom:26px}
+ .toc-right h1{margin-top:0}
+ .toc-right .toc-description{margin-top:4px;margin-bottom:6px}
+ .toc-right .toc-entry{padding-block:4px}
+ .toc-right .toc-footer{margin-top:6px}
+}
+@media(max-height:500px) and (orientation:portrait){
+ .toc-scene .toc-right{padding-top:16px;padding-bottom:28px}
+ .toc-right .toc-description{margin-top:6px;margin-bottom:9px}
+ .toc-right .toc-entry{padding-block:9px}
+ .toc-right .toc-footer{margin-top:9px}
+}
 </style></head><body>
 <main class="experience" id="experience">
 <section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><span class="cover-title">백야의 서약</span><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 뒷표지</p></section>
@@ -1147,7 +1177,7 @@ html,body{background:#05080c}
   </div>
   <p class="gesture-hint">왼쪽으로 밀어 앞표지 · 오른쪽으로 밀어 연표</p>
 </section>
-<section class="toc-scene" id="tocScene" aria-label="펼쳐진 책과 목차" aria-hidden="true"><div class="open-book" id="openBookSpread"><div class="book-spread"><aside class="toc-left note-leaf" aria-label="첫 번째 기록"><img class="handwritten-note" src="assets/archive-art/ink-note.webp" alt="이곳은 누군가의 소설이기 이전에, 누군가의 세계였다-" draggable="false"><span class="page-number">Ⅰ</span></aside><div class="book-gutter" aria-hidden="true"></div><section class="toc-right"><p class="toc-kicker">CONTENTS · 목차</p><h1>차례</h1><p class="toc-description">칼데리온 대륙의 기록과 그 안에 살아가는 이들의 이야기.</p><nav class="toc-list" aria-label="아카이브 목차">
+<section class="toc-scene" id="tocScene" aria-label="펼쳐진 책과 목차" aria-hidden="true"><div class="open-book" id="openBookSpread"><div class="book-spread"><aside class="toc-left note-leaf" aria-label="첫 번째 기록"><img class="handwritten-note" src="assets/archive-art/ink-note.webp" alt="이곳은 누군가의 소설이기 이전에, 누군가의 세계였다-" draggable="false"><span class="page-number">Ⅰ</span></aside><div class="book-gutter" aria-hidden="true"></div><section class="toc-right"><p class="toc-kicker">CONTENTS · 목차</p><h1>목차</h1><p class="toc-description">칼데리온 대륙의 기록과 그 안에 살아가는 이들의 이야기.</p><nav class="toc-list" aria-label="아카이브 목차">
 <button class="toc-entry" type="button" data-section="map"><span class="toc-number">01</span><span class="toc-label"><strong>세계 지도</strong><small>WORLD MAP</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
 <button class="toc-entry" type="button" data-section="characters"><span class="toc-number">02</span><span class="toc-label"><strong>등장인물</strong><small>CHARACTERS</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
 <button class="toc-entry" type="button" data-section="timeline"><span class="toc-number">03</span><span class="toc-label"><strong>연표</strong><small>CHRONOLOGY</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
