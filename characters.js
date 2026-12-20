@@ -28,16 +28,16 @@ function updateHousePageNumber(id){
 /* Additional PUBLIC character details. Heights and unconfirmed ages are editable
    suggestions, not hidden lore. No meta knowledge or changed-world plot. */
 const CHARACTER_PROFILES = {
-  luciel: {short:'루시엘',age:24,height:187,appearance:'백금발, 맑은 벽안',personality:'여유롭고 예의 바르며 판단력이 빠르다.',description:'아스테르 제국의 황태자. 오토 황제와 엘레오노라 황후의 장남으로, 공식적인 황위 계승자이다. 격식 있는 태도와 뛰어난 화술로 황실의 품위를 지킨다.'},
+  luciel: {short:'루시엘',age:24,height:188,appearance:'백금발, 맑은 벽안',personality:'여유롭고 예의 바르며 판단력이 빠르다.',description:'아스테르 제국의 황태자. 오토 황제와 엘레오노라 황후의 장남으로, 공식적인 황위 계승자이다. 격식 있는 태도와 뛰어난 화술로 황실의 품위를 지킨다.'},
   cailus: {short:'카일러스',age:27,height:192,appearance:'흑발, 회흑안',personality:'과묵하고 현실적이며 결단력이 뛰어나다.',description:'프로스트 대공국의 군주. 북방의 마수로부터 대륙을 지키는 최전선의 지휘관으로, 검술에 능하고 설원의 지배자라 불리는 대공가를 이끈다.'},
-  serena: {short:'세레나',age:19,height:162,appearance:'금발, 연보랏빛 눈',personality:'다정하고 올곧으며 어려움 속에서도 당차다.',description:'몰락한 블랑셰 백작가의 영애이자 『백야의 서약』의 여주인공. 황궁 봄 대연회에서 데뷔탕트를 치르며 희귀한 치유 능력을 지닌 인물로 등장한다.'},
-  rosalind: {short:'로잘린드',age:23,height:170,appearance:'적발, 적안',personality:'자신감 있고 재치 있으며 사교에 능하다.',description:'로젠하임 후작가의 영애. 서부의 유력 귀족 가문 출신으로 사교계에서 두각을 드러낸다. 붉은 장미와 루비, 검은 레이스 부채가 그녀의 인상을 대표한다.'},
-  adrian: {short:'에드리안',age:26,height:186,appearance:'백발, 녹안',personality:'온화하고 세심하며 예의를 중시한다.',description:'발테른 공작가의 장남이자 후계자. 풍요로운 남부의 명문가를 대표하는 귀족으로, 차분하고 부드러운 태도로 알려져 있다.'},
-  leonel: {short:'레오넬',age:28,height:189,appearance:'짙은 청색 머리, 푸른 눈',personality:'호쾌하고 친화적이며 현장 실무에 밝다.',description:'마레노스 공작가의 현 가주. 제국 해군과 헤스페리아 해의 해양 질서를 통솔하는 젊은 공작으로, 항해와 해상 교역에 능하다.'},
-  edwin: {short:'에드윈',age:28,height:183,appearance:'은빛 장발, 보랏빛 눈',personality:'지적 호기심이 강하고 논리와 연구를 중시한다.',description:'마탑주이자 마도공학 분야의 마법학자. 제국력 840년, 26세의 나이에 마탑주에 취임하여 마탑의 연구와 운영을 맡고 있다.'},
-  yurian: {short:'유리안',age:32,height:185,appearance:'금빛 장발, 금안',personality:'온화하고 신중하며 책임감이 강하다.',description:'대신전의 대신관. 강한 신성력을 지녔으며 신성재판과 구휼을 관장한다. 신년 황실 알현에서 황제에 대한 축성을 집전한다.'},
-  ilona: {short:'일로나',age:29,height:172,appearance:'더스티 로즈빛 머리, 올리브 녹안',personality:'사교적이고 능숙하며 협상에 밝다.',description:'베르카인 왕국의 왕실 방계 출신 외교대신. 우아하고 절제된 태도로 왕국의 외교 관계와 교섭을 담당한다.'},
-  perla: {short:'페를라',age:26,height:167,appearance:'갈색 머리, 회갈색 눈',personality:'이성적이고 꼼꼼하며 원칙을 중시한다.',description:'아르벨로스 공화국의 원로원 의원. 콘티니 가문의 출신으로 원로원에서 정책의 실무적인 심의와 의결을 담당한다.'},
+  serena: {short:'세레나',age:20,height:164,appearance:'금발, 연보랏빛 눈',personality:'다정하고 올곧으며 어려움 속에서도 당차다.',description:'몰락한 블랑셰 백작가의 영애이자 『백야의 서약』의 여주인공. 황궁 봄 대연회에서 데뷔탕트를 치르며 희귀한 치유 능력을 지닌 인물로 등장한다.'},
+  rosalind: {short:'로잘린드',age:21,height:168,appearance:'적발, 적안',personality:'자신감 있고 재치 있으며 사교에 능하다.',description:'로젠하임 후작가의 영애. 서부의 유력 귀족 가문 출신으로 사교계에서 두각을 드러낸다. 붉은 장미와 루비, 검은 레이스 부채가 그녀의 인상을 대표한다.'},
+  adrian: {short:'에드리안',age:25,height:189,appearance:'백발, 녹안',personality:'온화하고 세심하며 예의를 중시한다.',description:'발테른 공작가의 장남이자 후계자. 풍요로운 남부의 명문가를 대표하는 귀족으로, 차분하고 부드러운 태도로 알려져 있다.'},
+  leonel: {short:'레오넬',age:29,height:190,appearance:'짙은 청색 머리, 푸른 눈',personality:'호쾌하고 친화적이며 현장 실무에 밝다.',description:'마레노스 공작가의 현 가주. 제국 해군과 헤스페리아 해의 해양 질서를 통솔하는 젊은 공작으로, 항해와 해상 교역에 능하다.'},
+  edwin: {short:'에드윈',age:29,height:186,appearance:'은빛 장발, 보랏빛 눈',personality:'지적 호기심이 강하고 논리와 연구를 중시한다.',description:'마탑주이자 마도공학 분야의 마법학자. 제국력 840년, 26세의 나이에 마탑주에 취임하여 마탑의 연구와 운영을 맡고 있다.'},
+  yurian: {short:'유리안',age:31,height:187,appearance:'금빛 장발, 금안',personality:'온화하고 신중하며 책임감이 강하다.',description:'대신전의 대신관. 강한 신성력을 지녔으며 신성재판과 구휼을 관장한다. 신년 황실 알현에서 황제에 대한 축성을 집전한다.'},
+  ilona: {short:'일로나',age:29,height:163,appearance:'더스티 로즈빛 머리, 올리브 녹안',personality:'사교적이고 능숙하며 협상에 밝다.',description:'베르카인 왕국의 왕실 방계 출신 외교대신. 우아하고 절제된 태도로 왕국의 외교 관계와 교섭을 담당한다.'},
+  perla: {short:'페를라',age:26,height:160,appearance:'갈색 머리, 회갈색 눈',personality:'이성적이고 꼼꼼하며 원칙을 중시한다.',description:'아르벨로스 공화국의 원로원 의원. 콘티니 가문의 출신으로 원로원에서 정책의 실무적인 심의와 의결을 담당한다.'},
 };
 const CHARACTER_LEAVES = [
   ...CHARACTER_INDEX.map((ids,i)=>({key:'directory:'+i,ids,type:'directory'})),
