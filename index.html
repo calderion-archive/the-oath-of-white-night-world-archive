@@ -494,6 +494,10 @@ button { font: inherit; }
 #atlasSvg.is-zoomed{cursor:grab} #atlasSvg.is-dragging{cursor:grabbing}
 .atlas-territory{fill:transparent;stroke:transparent;stroke-width:3;stroke-linejoin:round;cursor:pointer;transition:fill .15s,stroke .15s;vector-effect:non-scaling-stroke;outline:none}
 .atlas-territory.is-active,.atlas-territory:focus-visible{fill:var(--territory-color);fill-opacity:.23;stroke:var(--territory-color);stroke-width:2.5}
+.atlas-cardinals text{fill:#42301c;stroke:#f2d9a5;stroke-width:2.8px;stroke-linejoin:round;paint-order:stroke fill;font:700 16px Georgia,serif;text-anchor:middle;dominant-baseline:middle}
+.atlas-building{cursor:pointer;outline:none}
+.atlas-building image{pointer-events:visiblePainted;filter:drop-shadow(0 2px 2px #372b1d55);transition:filter .18s}
+.atlas-building:hover image,.atlas-building:focus-visible image{filter:drop-shadow(0 0 4px #fff0bf) drop-shadow(0 2px 2px #493720)}
 .atlas-crest{cursor:pointer;outline:none} .atlas-crest image{filter:drop-shadow(0px 3px 3px #1f1e1845);transition:filter .18s;pointer-events:none}
 .atlas-crest:hover image,.atlas-crest:focus-visible image{filter:drop-shadow(0px 0px 8px #fff2c9) drop-shadow(0 2px 2px #493720)}
 .atlas-label{cursor:pointer;outline:none} .atlas-label text{pointer-events:none;paint-order:stroke;stroke:#e3d8b8;stroke-width:3px;stroke-linejoin:round;font-family:Georgia,serif;fill:#413b2e}
@@ -1691,7 +1695,7 @@ html,body{background:#05080c}
 <section id="atlasScene" class="atlas-scene" hidden aria-label="칼데리온 세계 지도">
   <header class="atlas-header"><div><p class="atlas-kicker">THE OATH OF WHITE NIGHT · WORLD ARCHIVE</p><h1><img class="ink-title" src="assets/archive-art/heading-calderion.webp" alt="CALDERION"><span>칼데리온 대륙</span></h1></div><div class="atlas-actions" aria-label="지도 확대 조절"><button id="mapZoomOut" type="button" aria-label="지도 축소">−</button><span id="mapZoom" aria-live="polite">100%</span><button id="mapZoomIn" type="button" aria-label="지도 확대">+</button><button id="mapReset" type="button">초기화</button></div></header>
   <div class="atlas-sheet">
-    <div class="atlas-viewport" id="mapViewport"><svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" aria-label="상호작용 지도"><image id="atlasTerrain" width="1440" height="1000" pointer-events="none"/><image id="atlasIllustration" x="0" y="0" width="1440" height="1000" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/port-atlas.webp"/><g id="atlasTerritories"></g><g id="atlasLabels"></g><g id="atlasCrests"></g></svg>
+    <div class="atlas-viewport" id="mapViewport"><svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" aria-label="상호작용 지도"><image id="atlasTerrain" width="1440" height="1000" pointer-events="none"/><image id="atlasIllustration" x="0" y="0" width="1440" height="1000" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/port-atlas.webp"/><image id="atlasNorthernDetail" x="179.15265635507734" y="70.88846880907373" width="895.7632817753866" height="245.74669187145557" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/map-northern-detail.webp"/><g class="atlas-cardinals" aria-label="방위: 북쪽 N, 동쪽 E, 남쪽 S, 서쪽 W" pointer-events="none"><text x="110" y="27">N</text><text x="204" y="112">E</text><text x="110" y="220">S</text><text x="26" y="112">W</text></g><g id="atlasTerritories"></g><g id="atlasBuildings"></g><g id="atlasLabels"></g><g id="atlasCrests"></g></svg>
       <div class="atlas-help" id="atlasHelp" role="status"><strong id="mapInfoTitle">영토와 지명 탐색</strong><p id="mapInfoText">문장을 누르면 가문을 열람할 수 있습니다. 영토나 지명 위에 커서를 올리거나 탭하세요.</p><p class="crest-detail-hint" id="crestDetailHint" hidden>같은 문장을 한 번 더 누르면 상세 기록을 열람합니다.</p></div>
     </div>
     <footer class="atlas-footer-area"><nav class="atlas-pagination archive-page-controls" aria-label="책 페이지 이동"><button type="button" id="mapPrev" data-map-nav>‹ 목차</button><button type="button" id="mapNext" data-map-nav>등장인물 ›</button></nav><div class="atlas-book-footer"><span data-page-key="map-left"></span><span data-page-key="map-right"></span></div></footer>
@@ -2442,7 +2446,6 @@ const ATLAS = {
   places:[
     {id:"north",x:455,y:152,name:"북부 산맥",en:"The Northern Mountains",tip:"대륙 북부의 거대한 산맥. 만년설과 풍부한 광물자원으로 알려져 있다.",type:"mountain"},
     {id:"solea",x:525,y:331,name:"솔레아 대하",en:"The Great River of Solea",tip:"북부 산맥에서 발원하여 황도 루미나르와 로젠하임을 지나 헤스페리아 해로 흘러든다. 북부에서는 '설원의 눈물'이라 부른다.",type:"river"},
-    {id:"solea-west",x:154,y:468,name:"솔레아 대하",en:"The Great River of Solea",tip:"북부 산맥에서 발원하여 황도 루미나르와 로젠하임을 지나 헤스페리아 해로 흘러든다. 북부에서는 '설원의 눈물'이라 부른다.",type:"river",small:true},
     {id:"tower",x:816,y:349,name:"마탑 · 마법 아카데미",en:"Magic Tower & Academy",tip:"마탑과 마법 아카데미. 마법 연구와 교육의 중심지로, 마탑은 독립적인 권위를 지닌다.",type:"site",icon:"tower"},
     {id:"temple",x:792,y:459,name:"대신전",en:"Grand Temple",tip:"대신관이 주재하는 신전의 중심지. 신전은 황실과 별개의 독립 세력이다.",type:"site",icon:"temple"},
     {id:"border",x:1100,y:525,name:"동부 국경",en:"Eastern Frontier",tip:"아르덴 변경백령과 베르카인 왕국이 맞닿는 국경.",type:"border"},
@@ -2602,18 +2605,37 @@ function label(group,x,y,title,en,type='region',icon=null){
   g.append(S('text',{class:'map-label-ko','text-anchor':'middle',y:0},title),S('text',{class:'map-label-en','text-anchor':'middle',y:20},en));
   group.append(g);return g;
 }
+// Estate architecture stays independent from terrain, labels, and heraldry.
+const ATLAS_ESTATE_MARKERS = {
+  frost:{x:535,y:236,w:102,h:109},
+  rosenheim:{x:265,y:415,w:91,h:91},
+  aster:{x:558,y:402,w:110,h:109},
+  arden:{x:1016,y:332,w:98,h:98},
+  verkain:{x:1260,y:265,w:102,h:108},
+  marenos:{x:280,y:704,w:106,h:100},
+  blanche:{x:629,y:633,w:77,h:58},
+  valtern:{x:1000,y:709,w:102,h:91}
+};
 function initAtlas(){
   document.getElementById('atlasTerrain').setAttribute('href',archiveAsset('assets/calderion-terrain.svg'));
-  const territories=document.getElementById('atlasTerritories'),labels=document.getElementById('atlasLabels'),crests=document.getElementById('atlasCrests');
+  const territories=document.getElementById('atlasTerritories'),labels=document.getElementById('atlasLabels'),crests=document.getElementById('atlasCrests'),buildings=document.getElementById('atlasBuildings');
   for(const r of ATLAS.regions){
     const region=S('path',{d:r.path,class:'atlas-territory','data-region':r.id,style:`--territory-color:${r.color}`,tabindex:'0',role:'button','aria-label':r.name+' 영토 정보'});
     territories.append(region);bindInfo(region,r,r.id);
     const lg=label(labels,...r.label,r.name,r.en,'region');
     bindInfo(lg,r,r.id);
+    const estate=ATLAS_ESTATE_MARKERS[r.id];
+    if(estate){
+      const {x,y,w,h}=estate;
+      const name=r.seat.split(' (')[0];
+      const g=registerAtlasMarker(S('g',{class:'atlas-building','data-region':r.id,tabindex:'0',role:'button','aria-label':name+' 정보'}),x,y);
+      g.append(S('image',{href:archiveAsset('assets/archive-art/estates/'+r.id+'.webp'),x:-w/2,y:-h/2,width:w,height:h,preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'}));
+      buildings.append(g);
+      bindInfo(g,{name:r.seat,tip:r.tip},r.id);
+    }
   }
   for(const p of ATLAS.places){
-    const name=p.small?'솔레아 대하':p.name;
-    const l=label(labels,p.x,p.y,name,p.small?'Solea':p.en,p.type,p.icon);bindInfo(l,p,null);
+    const l=label(labels,p.x,p.y,p.name,p.en,p.type,p.icon);bindInfo(l,p,null);
   }
   for(const r of ATLAS.regions){
     const [x,originalY]=r.crest,size=r.id==='blanche'?122:142,y=originalY-(size-(r.id==='blanche'?102:118))/2;
