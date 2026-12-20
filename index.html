@@ -562,6 +562,27 @@ button.member-card{cursor:pointer;transition:background .2s}button.member-card:h
   .atlas-label.region .map-label-en{font-size:14px}
 }
 
+
+/* Contrast-first atlas lettering, with restrained parchment cartouches. */
+.atlas-label text{fill:#30271d;stroke:#f4ecd9;stroke-width:4px;stroke-linejoin:round;paint-order:stroke fill}
+.atlas-label .map-label-ko{font:700 21px var(--serif-ko);letter-spacing:0;stroke-width:4px}
+.atlas-label .map-label-en{font:italic 600 16px Georgia,serif;stroke-width:3.5px}
+.atlas-label.region .map-label-ko{font:700 23px var(--serif-ko);stroke-width:.7px}
+.atlas-label.region .map-label-en{font:italic 600 16px Georgia,serif;stroke-width:.65px;fill:#47351f}
+.atlas-label .atlas-name-ribbon{fill:#f0e4c9;fill-opacity:.96;stroke:#86683d;stroke-width:1.25px;stroke-linejoin:round;filter:drop-shadow(0 1.5px 1.2px #3b2a2045);pointer-events:none}
+.atlas-label .atlas-ribbon-edge{fill:none;stroke:#b79d6c;stroke-width:.7px;pointer-events:none}
+.atlas-label.region:hover .atlas-name-ribbon,.atlas-label.region:focus-visible .atlas-name-ribbon{fill:#fff0cb;stroke:#8a5e24}
+.atlas-label.river text,.atlas-label.sea text{fill:#183f51;stroke:#e9f0e7}
+.atlas-label.river .map-label-ko{font-size:21px}
+.atlas-label.sea .map-label-ko{font-size:25px;letter-spacing:.05em}
+.atlas-label.sea .map-label-en{font-size:19px}
+.atlas-label.forest text{fill:#183924;stroke:#edf0d5}
+.atlas-label.site .map-label-ko{font-size:19px}
+.atlas-label.site .map-label-en{font-size:15px}
+.atlas-label:not(.region):hover text,.atlas-label:not(.region):focus-visible text{stroke:#fff5d8;stroke-width:4.4px;fill:#392818}
+.atlas-label.region:hover text,.atlas-label.region:focus-visible text{fill:#3b2715;stroke:#fff0cb}
+.atlas-label .map-landmark-art{filter:drop-shadow(0px 2px 2px #30261955);transition:filter .18s;cursor:pointer}
+.atlas-label:hover .map-landmark-art,.atlas-label:focus-visible .map-landmark-art{filter:drop-shadow(0 0 4px #fff2c9) drop-shadow(0 2px 2px #30261955)}
 </style><style data-source="characters.css">
 /* Character leaves follow the existing leather-and-parchment archive design. */
 .character-scene[hidden]{display:none!important}
@@ -2532,16 +2553,23 @@ function bindInfo(el,item,id,open){
 }
 function label(group,x,y,title,en,type='region',icon=null){
   const g=S('g',{class:'atlas-label '+type,transform:`translate(${x} ${y})`,tabindex:'0',role:'button','aria-label':title+' 정보'});
-  const labelW=Math.max(title.length*18,en.length*6.7,75);
-  g.append(S('rect',{x:-labelW/2-6,y:-19,width:labelW+12,height:42,rx:4,fill:'transparent'}));
-  if(icon){
-    const i=S('g',{class:'map-site-icon',transform:'translate(0 -28)'});
-    if(icon==='tower'){i.append(S('path',{d:'M-8 6 L-6 -16 -3 -16 0 -23 3 -16 6 -16 8 6Z M-3 -7H3 M0 -23V-28'}));}
+  const isRegion=type==='region',koSize=isRegion?23:type==='site'?19:type==='sea'?25:21;
+  const labelW=Math.max([...title].reduce((n,c)=>n+(c===' '?koSize*.34:c==='·'?koSize*.46:koSize),0),en.length*(type==='sea'?9.2:8),75);
+  const half=labelW/2+7;
+  g.append(S('rect',{x:-half-5,y:-25,width:half*2+10,height:57,rx:4,fill:'transparent'}));
+  if(isRegion){
+    g.append(S('path',{class:'atlas-name-ribbon',d:`M${-half} -22 H${half} L${half+5} -15 ${half} 26 H${-half} L${-half-5} -15 Z`}),
+      S('path',{class:'atlas-ribbon-edge',d:`M${-half+5} -18 H${half-5} M${-half+5} 22 H${half-5}`}));
+  }
+  if(icon==='tower'||icon==='temple'){
+    const img=icon==='tower'?'map-magic-tower.webp':'map-grand-temple.webp';
+    g.append(S('image',{class:'map-landmark-art',href:'assets/archive-art/'+img,x:-49,y:-108,width:98,height:85,preserveAspectRatio:'xMidYMax meet','aria-hidden':'true'}));
+  }else if(icon){
+    const i=S('g',{class:'map-site-icon',transform:'translate(0 -31)'});
     if(icon==='castle'){i.append(S('path',{d:'M-13 6V-11H-7V-2H-2V-15H5V-2H10V-11H14V6Z M-3 6v-7h6v7'}));}
-    if(icon==='temple'){i.append(S('path',{d:'M-15 -7 0 -20 15 -7Z M-13 -5H13 M-10 -4V7 M-4 -4V7 M4 -4V7 M10 -4V7 M-15 9H15'}));}
     g.append(i);
   }
-  g.append(S('text',{class:'map-label-ko','text-anchor':'middle',y:0},title),S('text',{class:'map-label-en','text-anchor':'middle',y:18},en));
+  g.append(S('text',{class:'map-label-ko','text-anchor':'middle',y:0},title),S('text',{class:'map-label-en','text-anchor':'middle',y:20},en));
   group.append(g);return g;
 }
 function initAtlas(){
