@@ -1665,7 +1665,7 @@ html,body{background:#05080c}
 <button class="toc-entry" type="button" data-section="characters"><span class="toc-number">02</span><span class="toc-label"><strong>등장인물</strong><small>CHARACTERS</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
 <button class="toc-entry" type="button" data-section="timeline"><span class="toc-number">03</span><span class="toc-label"><strong>연표</strong><small>CHRONOLOGY</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
 </nav><p class="toc-footer">— FINIS INITIUM EST —</p><span class="page-number" data-page-key="toc"></span></section><footer class="toc-controls archive-page-controls"><div class="intro-navigation"><button class="back-to-cover" id="backToCover" type="button">‹ 표지</button><button class="back-to-cover" id="quoteNext" type="button">지도 ›</button></div></footer></div></div><p class="page-hint" id="pageHint">오른쪽으로 밀어 표지로 · 목차를 눌러 이동</p></section>
-<section id="chronicle" class="chronicle" aria-label="연표" hidden><header class="chronicle-header"><span class="chronicle-subtitle">THE OATH OF WHITE NIGHT</span><h1><img class="ink-title" src="assets/archive-art/heading-chronicle.webp" alt="CHRONICLE"></h1><p>칼데리온 연대기</p><div class="chronicle-ornament">──── ◆ ────</div></header><nav class="chronicle-filters" aria-label="연표 분류"><button type="button" class="active" data-filter="all">전체</button><button type="button" data-filter="history">역사</button><button type="button" data-filter="story">원작</button><button type="button" data-filter="event">행사</button><button type="button" data-filter="birthday">생일</button></nav><div id="chronicle-scroll" class="chronicle-scroll" tabindex="0" aria-label="연표 본문"><div id="chronicle-timeline"></div></div><footer class="chronicle-footer"><div class="chronicle-left-nav"><button id="chronicleBack" type="button">목차</button><button id="chroniclePrevious" type="button">‹ 등장인물</button></div><span class="chronicle-page-number" data-page-key="timeline"></span><button id="chronicleNext" type="button" aria-label="뒷표지로 넘어가기">뒷표지 ›</button></footer></section>
+<section id="chronicle" class="chronicle" aria-label="연표" hidden><header class="chronicle-header"><span class="chronicle-subtitle">THE OATH OF WHITE NIGHT</span><h1><img class="ink-title" src="assets/archive-art/heading-chronicle.webp" alt="CHRONICLE"></h1><p>칼데리온 연대기</p><div class="chronicle-ornament">──── ◆ ────</div></header><nav class="chronicle-filters" aria-label="연표 분류"><button type="button" data-filter="all">전체</button><button type="button" data-filter="history">역사</button><button type="button" class="active" data-filter="story">원작</button><button type="button" data-filter="event">행사</button><button type="button" data-filter="birthday">생일</button></nav><div id="chronicle-scroll" class="chronicle-scroll" tabindex="0" aria-label="연표 본문"><div id="chronicle-timeline"></div></div><footer class="chronicle-footer"><div class="chronicle-left-nav"><button id="chronicleBack" type="button">목차</button><button id="chroniclePrevious" type="button">‹ 등장인물</button></div><span class="chronicle-page-number" data-page-key="timeline"></span><button id="chronicleNext" type="button" aria-label="뒷표지로 넘어가기">뒷표지 ›</button></footer></section>
 <section id="atlasScene" class="atlas-scene" hidden aria-label="칼데리온 세계 지도">
   <header class="atlas-header"><div><p class="atlas-kicker">THE OATH OF WHITE NIGHT · WORLD ARCHIVE</p><h1><img class="ink-title" src="assets/archive-art/heading-calderion.webp" alt="CALDERION"><span>칼데리온 대륙</span></h1></div><div class="atlas-actions" aria-label="지도 확대 조절"><button id="mapZoomOut" type="button" aria-label="지도 축소">−</button><span id="mapZoom" aria-live="polite">100%</span><button id="mapZoomIn" type="button" aria-label="지도 확대">+</button><button id="mapReset" type="button">초기화</button></div></header>
   <div class="atlas-sheet">
@@ -2166,6 +2166,7 @@ const chronicleData = [
    TIMELINE RENDERING
    ============================== */
 
+let setChronicleFilter = () => {};
 function initChronicle() {
 
     const root = document.getElementById("chronicle");
@@ -2204,7 +2205,7 @@ function initChronicle() {
         return Number(match[1]) * 100 + Number(match[2]);
     }
 
-    function renderChronicle(filter = "all") {
+    function renderChronicle(filter = "story") {
 
         const entries = chronicleData
             .filter(item =>
@@ -2266,19 +2267,19 @@ function initChronicle() {
         scrollArea.scrollTop = 0;
     }
 
+    setChronicleFilter = (filter = "story") => {
+        buttons.forEach(btn => {
+            const active = btn.dataset.filter === filter;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-pressed", String(active));
+        });
+        renderChronicle(filter);
+    };
+
     buttons.forEach(button => {
-
         button.addEventListener("click", event => {
-
             event.stopPropagation();
-
-            buttons.forEach(btn =>
-                btn.classList.remove("active")
-            );
-
-            button.classList.add("active");
-
-            renderChronicle(button.dataset.filter);
+            setChronicleFilter(button.dataset.filter);
         });
     });
 
@@ -2301,7 +2302,7 @@ function initChronicle() {
         event.stopPropagation();
     }, { passive: true });
 
-    renderChronicle("all");
+    setChronicleFilter("story");
 }
 
 if (document.readyState === "loading") {
@@ -2319,6 +2320,7 @@ function showChronicle() {
   tocScene.setAttribute("aria-hidden", "true");
   document.getElementById("chronicle").hidden = false;
   currentPage = "chronicle";
+  setChronicleFilter("story");
   gestureStart = null;
   document.getElementById("chronicle-scroll").focus({preventScroll:true});
 }
