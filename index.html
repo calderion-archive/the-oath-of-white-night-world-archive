@@ -1279,6 +1279,142 @@ html,body{background:#05080c}
  .portrait-frame::before{background-size:12px 12px}
  .portrait-frame::after{background-size:7px 7px}
 }
+
+</style><style data-source="bound-folio-controls.css">
+:root{
+ --binding-navy:#172237;--binding-deep:#0d1727;--binding-silver:#a1a6b2;
+ --folio-rule:#999eaa;--folio-control-line:#cbbba0;--folio-control-ink:#45382c;
+ --folio-shadow:0 0 0 3px var(--binding-navy),0 0 0 4px var(--binding-silver),0 18px 42px #0008;
+}
+/* Match the edge of every bound sheet to the midnight-blue and silver boards. */
+.book-spread,.atlas-sheet,.character-volume,.chronicle,.atlas-detail-content{
+ border:1px solid var(--binding-silver);box-shadow:var(--folio-shadow);border-radius:3px;
+}
+.book-spread,.atlas-sheet,.character-volume,.chronicle{outline:1px solid var(--binding-deep);outline-offset:1px}
+.character-leaf::before{border-color:#7b85964a}
+.book-gutter,.character-book.is-spread::after{
+ background:linear-gradient(90deg,#17223717,#323d512e 48%,#fff8e788 50%,#323d512e 53%,#17223713);
+}
+.atlas-viewport{border-color:#747f92}
+.atlas-detail-content{box-shadow:0 0 0 3px var(--binding-navy),0 0 0 4px var(--binding-silver)}
+.house-page-number{border-color:var(--binding-silver);background-color:#f2e7d1;background-image:linear-gradient(#fffaf0a0,#fffaf0a0),var(--vellum-art);background-size:100% 100%;box-shadow:0 3px 0 var(--binding-navy),3px 0 0 var(--binding-navy),-3px 0 0 var(--binding-navy),0 4px 0 var(--binding-silver)}
+.intro-binding{background:var(--binding-navy);border-color:var(--binding-silver)}
+.physical-cover-inside{border-color:var(--binding-navy)}
+/* Four chapter titles use the same original ink-handwriting style. */
+.ink-title{display:block;max-width:100%;height:auto;object-fit:contain;pointer-events:none;user-select:none}
+.toc-right h1 .ink-title{width:auto;height:clamp(39px,6.5svh,64px);max-width:100%;mix-blend-mode:multiply}
+.directory-heading .ink-title{height:clamp(36px,6svh,57px);width:auto;max-width:92%;margin-inline:auto;mix-blend-mode:multiply}
+.chronicle-header h1 .ink-title{height:clamp(32px,5.4svh,48px);width:auto;max-width:85%;margin-inline:auto;mix-blend-mode:multiply}
+.atlas-header h1{display:flex;align-items:center;gap:10px}
+.atlas-header h1 .ink-title{height:clamp(25px,4.5svh,43px);width:auto;max-width:66%;filter:brightness(0) saturate(100%) invert(91%) sepia(12%) saturate(404%) hue-rotate(350deg) brightness(100%) contrast(85%)}
+.atlas-header h1 span{margin-left:0}
+@media(orientation:portrait),(max-width:599px){
+ .toc-right h1 .ink-title{height:clamp(34px,5.1svh,49px)}
+ .atlas-header h1{justify-content:center;gap:5px}
+ .atlas-header h1 .ink-title{height:clamp(20px,3.25svh,27px);max-width:70%}
+}
+@media(orientation:landscape) and (max-height:600px),(orientation:portrait) and (max-height:580px){
+ .toc-right h1 .ink-title{height:31px}.directory-heading .ink-title{height:27px}
+ .chronicle-header h1 .ink-title{height:26px}.atlas-header h1 .ink-title{height:22px}
+}
+/* Navigation occupies the bottom inner margin, as on the chronology page. */
+.archive-page-controls{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ color:var(--folio-control-ink);position:relative;flex:none;
+}
+.archive-page-controls button,.chronicle-footer #chronicleBack,.chronicle-footer #chroniclePrevious,.chronicle-footer #chronicleNext,.directory-return{
+ border:1px solid var(--folio-control-line);border-radius:2px;background:transparent;color:var(--folio-control-ink);
+ font-family:var(--serif-ko);font-size:11px;letter-spacing:0;white-space:nowrap;min-height:34px;padding:6px 8px;cursor:pointer;
+ box-shadow:none;line-height:1.25;
+}
+.archive-page-controls button:hover,.chronicle-footer button:hover,.directory-return:hover{
+ background:#c5b49b35;color:#2c2924;border-color:#a28d72;
+}
+.archive-page-controls button:focus-visible,.chronicle-footer button:focus-visible{outline:2px solid #7d8fa9;outline-offset:2px}
+.archive-page-controls button:disabled{opacity:.38;cursor:not-allowed}
+.folio-nav-group{display:flex;align-items:center;gap:5px;min-width:0}
+.folio-nav-group:last-child{justify-content:flex-end}
+.toc-scene .book-spread{position:relative}
+.toc-scene .toc-right{padding-bottom:clamp(54px,7.2svh,74px)}
+.toc-scene .toc-left .page-number,.toc-scene .toc-right>.page-number{bottom:17px}
+.toc-scene .toc-left.note-leaf{padding-bottom:54px}
+.toc-scene .toc-controls{
+ position:absolute;z-index:6;left:12px;right:12px;bottom:8px;top:auto;transform:none;
+ margin:0;padding:0;width:auto;max-width:none;display:block;
+}
+.toc-controls .intro-navigation{justify-content:space-between;gap:8px}
+.toc-controls .back-to-cover{margin:0;min-width:0}
+.toc-scene>.page-hint{position:absolute;top:calc(50% + var(--archive-spread-height)/2 + 13px);left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;margin:0;text-align:center}
+.atlas-footer-area{min-height:43px;position:relative;flex:none;display:flex;align-items:center;padding:4px 4px 5px}
+.atlas-footer-area .atlas-pagination{display:flex;width:100%;margin:0;gap:6px;justify-content:space-between;flex-wrap:nowrap;align-items:center}
+.atlas-footer-area .atlas-pagination button{flex:none;order:0;min-height:34px}
+.atlas-footer-area .atlas-book-footer{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;padding:0;pointer-events:none}
+.atlas-scene>.atlas-status{font-size:11px;color:#cfbd9e;line-height:1.5;text-align:center;margin:0}
+.atlas-actions button,.atlas-actions #mapZoomIn,.atlas-actions #mapZoomOut{border:1px solid var(--folio-control-line);border-radius:2px;background:#efe4cf;color:var(--folio-control-ink);min-height:34px;padding:5px 9px;box-shadow:none}
+.atlas-actions #mapZoomIn,.atlas-actions #mapZoomOut{min-width:34px;font-size:20px;line-height:1}
+.atlas-actions button:hover{background:#dfd0b8}
+.character-volume{
+ width:min(100%,520px);height:min(775px,calc(100svh - 112px));min-height:0;
+ display:flex;flex-direction:column;position:relative;overflow:hidden;
+ background-color:#ebdfc5;background-image:linear-gradient(#fffaf0a0,#fffaf0a0),var(--vellum-art);background-size:100% 100%;
+ color:var(--folio-control-ink);
+}
+.character-volume .character-book,.character-volume .character-book.is-spread{
+ --leaf-height:calc(100% - 44px);
+ width:100%;height:auto;min-height:0;flex:1 1 0;max-height:none;border:0;box-shadow:none;outline:none;border-radius:0;
+}
+.character-volume .character-leaf{min-height:0}
+.archive-turn-art .character-volume .character-book{width:100%;height:auto;flex:1 1 0;border:none;box-shadow:none}
+.character-volume .character-page-number{min-height:21px;padding:3px 0 4px}
+.character-page-controls{padding:4px 10px 7px;min-height:44px}
+.character-page-controls #characterStatus{color:var(--folio-control-ink);white-space:nowrap;font:500 13px var(--serif-en);letter-spacing:.04em}
+.character-volume .directory-return{display:none}
+.house-page-number.archive-page-controls{width:min(100%,960px);min-height:44px;padding:4px 9px 7px;display:flex;justify-content:space-between}
+.house-page-number .folio-page-number{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}
+.house-page-number .house-spacer{width:48px}
+.atlas-detail-top{justify-content:center}
+@media(orientation:landscape) and (min-width:600px){
+ .character-scene .character-volume{grid-row:2;width:100%;height:var(--archive-spread-height);margin:0;}
+ .atlas-scene>.atlas-status{grid-row:3;align-self:start;margin:10px 0 0}
+ .character-volume .character-book,.character-volume .character-book.is-spread{grid-row:auto;width:100%;height:auto;--leaf-height:calc(var(--archive-spread-height) - 44px)}
+ .character-page-controls{min-height:44px}
+}
+@media(orientation:portrait),(max-width:599px){
+ .toc-scene>.page-hint{top:calc(50% + var(--single-leaf-height)/2 + 13px)}
+ .toc-scene .toc-right{padding-bottom:52px}
+ .toc-scene .toc-left.note-leaf{padding-bottom:49px}
+ .toc-scene .toc-controls{left:7px;right:7px;bottom:7px}
+ .atlas-footer-area{min-height:42px;padding:3px 0}
+ .atlas-footer-area .atlas-pagination{position:relative;top:auto;left:auto;transform:none;width:100%;margin:0}
+ .atlas-footer-area .atlas-pagination button{min-height:34px;flex:none}
+ .atlas-footer-area .atlas-book-footer{display:flex;justify-content:center;align-items:center}
+ .atlas-footer-area .atlas-book-footer span:not(.is-current){display:none}
+ .atlas-scene>.atlas-status{position:absolute;top:calc(50% + var(--single-leaf-height)/2 + 12px);left:50%;transform:translateX(-50%);width:var(--single-leaf-width);font-size:10px}
+ .character-volume .character-book{--leaf-height:calc(min(775px,100svh - 112px) - 44px)}
+}
+@media(max-width:410px){
+ .archive-page-controls button,.chronicle-footer #chronicleBack,.chronicle-footer #chroniclePrevious,.chronicle-footer #chronicleNext{font-size:10px;padding:6px 5px;min-height:32px}
+ .character-page-controls{gap:4px;padding-inline:5px}
+ .folio-nav-group{gap:3px}
+ .character-page-controls #characterStatus{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .toc-scene .toc-right{padding-bottom:40px}
+ .toc-scene .toc-left.note-leaf{padding-bottom:35px}
+ .toc-scene .toc-controls{bottom:4px}
+ .archive-page-controls button,.chronicle-footer #chronicleBack,.chronicle-footer #chroniclePrevious,.chronicle-footer #chronicleNext{min-height:26px;padding:4px 6px;font-size:10px}
+ .atlas-footer-area,.character-page-controls{min-height:33px;padding-block:3px}
+ .atlas-footer-area .atlas-pagination button{min-height:26px}
+ .character-volume .character-book,.character-volume .character-book.is-spread{--leaf-height:calc(var(--archive-spread-height) - 33px)}
+ .toc-scene .toc-left .page-number,.toc-scene .toc-right>.page-number{bottom:9px}
+}
+@media(orientation:portrait) and (max-height:680px){
+ .toc-scene .toc-right{padding-top:11px;padding-bottom:43px}
+ .toc-scene .toc-controls{bottom:4px}
+ .toc-right .toc-description{margin:3px 0 6px}
+ .toc-right .toc-entry{padding-block:5px}
+ .toc-right .toc-footer{margin-top:5px}
+}
 </style></head><body>
 <main class="experience" id="experience">
 <section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><span class="cover-title">백야의 서약</span><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 뒷표지</p></section>
@@ -1291,34 +1427,31 @@ html,body{background:#05080c}
   </div>
   <p class="gesture-hint">왼쪽으로 밀어 앞표지 · 오른쪽으로 밀어 연표</p>
 </section>
-<section class="toc-scene" id="tocScene" aria-label="펼쳐진 책과 목차" aria-hidden="true"><div class="open-book" id="openBookSpread"><div class="book-spread"><aside class="toc-left note-leaf" aria-label="첫 번째 기록"><img class="handwritten-note" src="assets/archive-art/ink-note.webp" alt="이곳은 누군가의 소설이기 이전에, 누군가의 세계였다-" draggable="false"><span class="page-number">Ⅰ</span></aside><div class="book-gutter" aria-hidden="true"></div><section class="toc-right"><p class="toc-kicker">CONTENTS · 목차</p><h1>목차</h1><p class="toc-description">칼데리온 대륙의 기록과 그 안에 살아가는 이들의 이야기.</p><nav class="toc-list" aria-label="아카이브 목차">
+<section class="toc-scene" id="tocScene" aria-label="펼쳐진 책과 목차" aria-hidden="true"><div class="open-book" id="openBookSpread"><div class="book-spread"><aside class="toc-left note-leaf" aria-label="첫 번째 기록"><img class="handwritten-note" src="assets/archive-art/ink-note.webp" alt="이곳은 누군가의 소설이기 이전에, 누군가의 세계였다-" draggable="false"><span class="page-number">Ⅰ</span></aside><div class="book-gutter" aria-hidden="true"></div><section class="toc-right"><p class="toc-kicker">CONTENTS · 목차</p><h1><img class="ink-title" src="assets/archive-art/heading-contents.webp" alt="목차"></h1><p class="toc-description">칼데리온 대륙의 기록과 그 안에 살아가는 이들의 이야기.</p><nav class="toc-list" aria-label="아카이브 목차">
 <button class="toc-entry" type="button" data-section="map"><span class="toc-number">01</span><span class="toc-label"><strong>세계 지도</strong><small>WORLD MAP</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
 <button class="toc-entry" type="button" data-section="characters"><span class="toc-number">02</span><span class="toc-label"><strong>등장인물</strong><small>CHARACTERS</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
 <button class="toc-entry" type="button" data-section="timeline"><span class="toc-number">03</span><span class="toc-label"><strong>연표</strong><small>CHRONOLOGY</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
-</nav><p class="toc-footer">— FINIS INITIUM EST —</p><span class="page-number" data-page-key="toc"></span></section></div></div><div class="toc-controls"><p class="page-hint" id="pageHint">오른쪽으로 밀어 표지로 · 목차를 눌러 이동</p><div class="intro-navigation"><button class="back-to-cover" id="backToCover" type="button">← 표지로 돌아가기</button><button class="back-to-cover" id="quoteNext" type="button" hidden>목차 ›</button></div></div></section>
-<section id="chronicle" class="chronicle" aria-label="연표" hidden><header class="chronicle-header"><span class="chronicle-subtitle">THE OATH OF WHITE NIGHT</span><h1>CHRONICLE</h1><p>칼데리온 연대기</p><div class="chronicle-ornament">──── ◆ ────</div></header><nav class="chronicle-filters" aria-label="연표 분류"><button type="button" class="active" data-filter="all">전체</button><button type="button" data-filter="history">역사</button><button type="button" data-filter="story">원작</button><button type="button" data-filter="event">행사</button><button type="button" data-filter="birthday">생일</button></nav><div id="chronicle-scroll" class="chronicle-scroll" tabindex="0" aria-label="연표 본문"><div id="chronicle-timeline"></div></div><footer class="chronicle-footer"><div class="chronicle-left-nav"><button id="chronicleBack" type="button">목차</button><button id="chroniclePrevious" type="button">‹ 등장인물</button></div><span class="chronicle-page-number" data-page-key="timeline"></span><button id="chronicleNext" type="button" aria-label="뒷표지로 넘어가기">뒷표지 ›</button></footer></section>
+</nav><p class="toc-footer">— FINIS INITIUM EST —</p><span class="page-number" data-page-key="toc"></span></section><footer class="toc-controls archive-page-controls"><div class="intro-navigation"><button class="back-to-cover" id="backToCover" type="button">‹ 표지</button><button class="back-to-cover" id="quoteNext" type="button">지도 ›</button></div></footer></div></div><p class="page-hint" id="pageHint">오른쪽으로 밀어 표지로 · 목차를 눌러 이동</p></section>
+<section id="chronicle" class="chronicle" aria-label="연표" hidden><header class="chronicle-header"><span class="chronicle-subtitle">THE OATH OF WHITE NIGHT</span><h1><img class="ink-title" src="assets/archive-art/heading-chronicle.webp" alt="CHRONICLE"></h1><p>칼데리온 연대기</p><div class="chronicle-ornament">──── ◆ ────</div></header><nav class="chronicle-filters" aria-label="연표 분류"><button type="button" class="active" data-filter="all">전체</button><button type="button" data-filter="history">역사</button><button type="button" data-filter="story">원작</button><button type="button" data-filter="event">행사</button><button type="button" data-filter="birthday">생일</button></nav><div id="chronicle-scroll" class="chronicle-scroll" tabindex="0" aria-label="연표 본문"><div id="chronicle-timeline"></div></div><footer class="chronicle-footer"><div class="chronicle-left-nav"><button id="chronicleBack" type="button">목차</button><button id="chroniclePrevious" type="button">‹ 등장인물</button></div><span class="chronicle-page-number" data-page-key="timeline"></span><button id="chronicleNext" type="button" aria-label="뒷표지로 넘어가기">뒷표지 ›</button></footer></section>
 <section id="atlasScene" class="atlas-scene" hidden aria-label="칼데리온 세계 지도">
-  <header class="atlas-header"><div><p class="atlas-kicker">THE OATH OF WHITE NIGHT · WORLD ARCHIVE</p><h1>CALDERION <span>칼데리온 대륙</span></h1></div><div class="atlas-actions" aria-label="지도 확대 조절"><button id="mapZoomOut" type="button" aria-label="지도 축소">−</button><span id="mapZoom" aria-live="polite">100%</span><button id="mapZoomIn" type="button" aria-label="지도 확대">+</button><button id="mapReset" type="button">초기화</button></div></header>
+  <header class="atlas-header"><div><p class="atlas-kicker">THE OATH OF WHITE NIGHT · WORLD ARCHIVE</p><h1><img class="ink-title" src="assets/archive-art/heading-calderion.webp" alt="CALDERION"><span>칼데리온 대륙</span></h1></div><div class="atlas-actions" aria-label="지도 확대 조절"><button id="mapZoomOut" type="button" aria-label="지도 축소">−</button><span id="mapZoom" aria-live="polite">100%</span><button id="mapZoomIn" type="button" aria-label="지도 확대">+</button><button id="mapReset" type="button">초기화</button></div></header>
   <div class="atlas-sheet">
     <div class="atlas-viewport" id="mapViewport"><svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" aria-label="상호작용 지도"><image id="atlasTerrain" width="1440" height="1000" pointer-events="none"/><image id="atlasIllustration" x="0" y="0" width="1440" height="1000" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/parchment-atlas.webp"/><g id="atlasTerritories"></g><g id="atlasLabels"></g><g id="atlasCrests"></g></svg>
       <div class="atlas-help" id="atlasHelp" role="status"><strong id="mapInfoTitle">영토와 지명 탐색</strong><p id="mapInfoText">문장을 누르면 가문을 열람할 수 있습니다. 영토나 지명 위에 커서를 올리거나 탭하세요.</p><button id="mapInfoClose" type="button" aria-label="정보 닫기" hidden>×</button></div>
     </div>
-    <footer class="atlas-book-footer"><span data-page-key="map-left"></span><span data-page-key="map-right"></span></footer>
+    <footer class="atlas-footer-area"><nav class="atlas-pagination archive-page-controls" aria-label="책 페이지 이동"><button type="button" id="mapPrev" data-map-nav>‹ 목차</button><button type="button" id="mapNext" data-map-nav>등장인물 ›</button></nav><div class="atlas-book-footer"><span data-page-key="map-left"></span><span data-page-key="map-right"></span></div></footer>
   </div>
-  <nav class="atlas-pagination" aria-label="책 페이지 이동"><button type="button" id="mapPrev" data-map-nav>‹ 목차</button><p id="mapStatus" role="status">휠·두 손가락으로 확대 · 초기 상태에서 좌우로 페이지 이동</p><button type="button" id="mapNext" data-map-nav>등장인물 ›</button></nav>
+  <p class="atlas-status" id="mapStatus" role="status">휠·두 손가락으로 확대 · 초기 상태에서 좌우로 페이지 이동</p>
 </section>
-<section id="atlasDetail" class="atlas-detail" hidden aria-label="국가 및 가문 상세 페이지"><header class="atlas-detail-top"><button type="button" id="detailBack">‹ 지도</button><span>WORLD ARCHIVE · COAT OF ARMS</span></header><div id="detailContent" class="atlas-detail-content" tabindex="-1"></div><footer id="housePageNumber" class="house-page-number"></footer></section>
+<section id="atlasDetail" class="atlas-detail" hidden aria-label="국가 및 가문 상세 페이지"><header class="atlas-detail-top"><span>WORLD ARCHIVE · COAT OF ARMS</span></header><div id="detailContent" class="atlas-detail-content" tabindex="-1"></div><footer class="house-page-number archive-page-controls"><button type="button" id="detailBack">‹ 지도</button><span id="housePageNumber" class="folio-page-number"></span><span aria-hidden="true" class="house-spacer"></span></footer></section>
 <section id="characterScene" class="character-scene" hidden aria-label="등장인물">
-  <header class="character-toolbar">
-    <button type="button" id="characterBack">‹ 지도</button>
-    <button type="button" id="characterMainContents">목차</button>
-  </header>
+  <div class="character-volume">
   <div id="characterContent" class="character-book" aria-label="등장인물 책장" tabindex="-1"></div>
-  <nav class="character-navigation" aria-label="등장인물 책장 넘기기">
-    <button type="button" id="characterPrevious" aria-label="이전 페이지">‹ 이전</button>
+  <nav class="character-page-controls archive-page-controls" aria-label="등장인물 책장 넘기기">
+    <div class="folio-nav-group"><button type="button" id="characterMainContents">목차</button><button type="button" id="characterPrevious" aria-label="이전 페이지">‹ 이전</button></div>
     <span id="characterStatus" aria-live="polite"></span>
-    <button type="button" id="characterTimeline" aria-label="다음 페이지">다음 ›</button>
-  </nav>
+    <div class="folio-nav-group"><button type="button" id="characterBack">‹ 지도</button><button type="button" id="characterTimeline" aria-label="다음 페이지">다음 ›</button></div>
+  </nav></div>
 </section>
 <div class="section-notice" id="sectionNotice" role="status" aria-live="polite"><div class="notice-card"><p class="notice-kicker">WORLD ARCHIVE</p><h2 id="noticeTitle">준비 중</h2><p id="noticeDescription">이 항목은 다음 제작 단계에서 연결합니다.</p><button id="noticeBack" type="button">목차로 돌아가기</button></div></div><div id="physicalIntro" class="physical-intro" hidden aria-hidden="true">
   <div class="intro-volume" id="introVolume">
@@ -1373,7 +1506,7 @@ function showContents(quote=false,keepAnimating=false){
   tocScene.classList.add("is-visible");
   tocScene.setAttribute("aria-hidden","false");
   coverScene.setAttribute("aria-hidden","true");
-  quoteNext.hidden=!singleNote;
+  quoteNext.hidden=false;quoteNext.textContent=singleNote?"목차 ›":"지도 ›";
   pageHint.textContent=singleNote?"왼쪽으로 밀어 목차로 · 오른쪽으로 밀어 표지로":(introWide.matches?"오른쪽으로 밀어 표지로 · 목차를 눌러 이동":"왼쪽으로 밀어 지도로 · 오른쪽으로 밀어 이전 기록으로");
   currentPage=singleNote?"quote":"toc";
   if(!keepAnimating)isAnimating=false;
@@ -1481,7 +1614,7 @@ function turnQuote(toQuote){
 }
 openBookButton.addEventListener("click",openBook);
 backToCoverButton.addEventListener("click",closeBook);
-quoteNext.addEventListener("click",()=>turnQuote(false));
+quoteNext.addEventListener("click",()=>{if(isAnimating||archiveTurnActive())return;if(currentPage==="quote")turnQuote(false);else if(currentPage==="toc")showAtlas();});
 tocScene.querySelector(".note-leaf").addEventListener("click",()=>{if(currentPage==="quote")turnQuote(false);});
 introWide.addEventListener("change",()=>{if(currentPage==="quote"&&introWide.matches)showToc();});
 document.querySelectorAll(".toc-entry").forEach((entry) => {
@@ -2105,7 +2238,7 @@ function clampMap(){
 }
 function showAtlas(){
   if(archiveTurnActive())return;
-  const oldPaper=currentPage==='characters'?captureArchivePaper(characterScene.querySelector('.character-book')):null;
+  const oldPaper=currentPage==='characters'?captureArchivePaper(characterScene.querySelector('.character-volume')):null;
   sectionNotice.classList.remove('is-visible');
   tocScene.classList.remove('is-visible');
   tocScene.setAttribute('aria-hidden','true');
@@ -2376,7 +2509,7 @@ function createCharacterLeaf(leaf,index){
     'data-leaf':String(index),'aria-label':bookPageLabel(leaf.key)+' '+(leaf.type==='directory'?'등장인물 목차':CHARACTER_PROFILES[leaf.id].short)});
   const body=H('div',{class:'character-leaf-body'});
   if(leaf.type==='directory'){
-    if(index===0)body.append(H('h1',{class:'directory-heading'},'등장인물'));
+    if(index===0){const title=H('h1',{class:'directory-heading'});title.append(H('img',{class:'ink-title',src:'assets/archive-art/heading-characters.webp',alt:'등장인물'}));body.append(title);}
     const grid=H('div',{class:'portrait-grid '+(leaf.ids.length===4?'two-rows':'three-rows')});
     for(const id of leaf.ids){
       const button=H('button',{class:'portrait-card',type:'button','data-person':id,'aria-label':ATLAS.people[id][0]+' 상세 페이지'});
@@ -2421,7 +2554,8 @@ function renderCharacterBook(){
   characterPrevious.setAttribute('aria-label',start===0?'지도 페이지':'이전 페이지');
   characterNext.textContent=end===CHARACTER_LEAVES.length?'연표 ›':'다음 ›';
   characterNext.setAttribute('aria-label',end===CHARACTER_LEAVES.length?'연표 페이지':'다음 페이지');
-  characterBack.textContent=selectedPerson?'‹ 인물 목차':characterOrigin==='house'?'‹ 가문':characterOrigin==='toc'?'‹ 목차':'‹ 지도';
+  characterBack.textContent=selectedPerson?'인물 목차':characterOrigin==='house'?'‹ 가문':characterOrigin==='toc'?'‹ 목차':'‹ 지도';
+  characterBack.hidden=!selectedPerson&&(characterOrigin==='toc'||characterBack.textContent===characterPrevious.textContent);
 }
 function finishCharacterTurn(){
   clearTimeout(characterTurnTimer);
@@ -2463,7 +2597,7 @@ function showCharacters(id=null,origin='map'){
   tocScene.classList.remove('is-visible');tocScene.setAttribute('aria-hidden','true');
   setHidden(characterScene,false);currentPage='characters';gestureStart=null;
   goCharacterLeaf(id?CHARACTER_ORDER.indexOf(id)+CHARACTER_INDEX.length:0,{entering,animate:!entering,focus:true});
-  if(oldPaper)animateArchiveTurn(oldPaper,characterBook,1);
+  if(oldPaper)animateArchiveTurn(oldPaper,characterScene.querySelector('.character-volume'),1);
 }
 function backFromCharacters(){
   if(archiveTurnActive())return;
