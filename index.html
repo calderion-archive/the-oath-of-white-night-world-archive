@@ -1614,6 +1614,40 @@ html,body{background:#05080c}
  color:#e8e0ce;font-family:var(--archive-cover-en);font-size:clamp(7px,1.6vw,11px);letter-spacing:.12em;
  margin-top:0;text-shadow:0 1px 3px #080d16;
 }
+</style><style data-source="spine-title-and-rose-border.css">
+/* Raise the front title composition slightly, without changing the cover's ratio. */
+.cover-title-block{top:48.5%}
+/* Title lettering is a separately illustrated vertical image inside the clear
+   central leather panel of the spine, ahead of the original English subtitle. */
+.volume-spine .spine-title-art{
+ display:block;flex:none;width:80%;height:29%;object-fit:contain;
+ filter:drop-shadow(0 1px 2px #07101d90);
+ pointer-events:none;user-select:none;-webkit-user-drag:none;
+}
+.volume-spine .spine-en{
+ font-size:clamp(5px,calc(var(--volume-height)*.0145),11px);letter-spacing:.08em
+}
+/* Use the complete L-shaped artwork, not the cropped floral ornament.
+   Equal-size opposite corners wrap the frame rather than intrude on text. */
+.atlas-help,.atlas-help.is-visible{
+ --rose-corner:url("assets/archive-art/atlas-border-rose.webp");
+ --rose-size:99px;
+ padding:18px 42px 25px 35px;
+}
+.atlas-help::before,.atlas-help::after{
+ width:var(--rose-size);height:var(--rose-size);opacity:.94;
+ background-size:100% 100%;background-position:center;
+}
+.atlas-help::before{right:-2px;top:-2px;left:auto;bottom:auto;transform:none}
+.atlas-help::after{left:-2px;bottom:-2px;right:auto;top:auto;transform:rotate(180deg)}
+.atlas-help .crest-detail-hint{
+ margin-top:6px;padding-top:4px;font-size:9.5px;line-height:1.45;
+ text-align:right;word-break:keep-all;
+}
+@media(orientation:portrait),(max-width:599px){
+ .atlas-help,.atlas-help.is-visible{--rose-size:70px;padding:14px 30px 21px 27px}
+ .atlas-help .crest-detail-hint{font-size:9px;line-height:1.45}
+}
 </style></head><body>
 <main class="experience" id="experience">
 <section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><img class="cover-title-art" src="assets/archive-art/title-white-night-highlight.webp" alt="백야의 서약" draggable="false"><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 책등·뒷표지</p></section>
@@ -1660,7 +1694,7 @@ html,body{background:#05080c}
     <div class="physical-leaf" data-blank="2"><div class="physical-face physical-front"></div><div class="physical-face physical-back"></div></div>
     <div class="physical-leaf physical-cover" id="physicalCover"><div class="physical-face physical-front" id="physicalCoverFront"></div><div class="physical-face physical-back physical-cover-inside"></div></div>
   </div>
-</div><div id="volumeRotation" class="volume-rotation" hidden aria-hidden="true"><div id="rotatingVolume" class="rotating-volume"><div class="volume-face volume-front" id="rotationFront"></div><div class="volume-face volume-rear" id="rotationRear"></div><div class="volume-face volume-spine"><span class="spine-rule"></span><span class="spine-title">백야의 서약</span><span class="spine-en">WORLD ARCHIVE</span><span class="spine-rule"></span></div><div class="volume-face volume-fore-edge"></div><div class="volume-face volume-top"></div><div class="volume-face volume-bottom"></div></div></div></main><script data-source="archive-assets.js">
+</div><div id="volumeRotation" class="volume-rotation" hidden aria-hidden="true"><div id="rotatingVolume" class="rotating-volume"><div class="volume-face volume-front" id="rotationFront"></div><div class="volume-face volume-rear" id="rotationRear"></div><div class="volume-face volume-spine"><span class="spine-rule"></span><img class="spine-title-art" src="assets/archive-art/spine-title-white-night.webp" alt="백야의 서약" draggable="false"><span class="spine-en">WORLD ARCHIVE</span><span class="spine-rule"></span></div><div class="volume-face volume-fore-edge"></div><div class="volume-face volume-top"></div><div class="volume-face volume-bottom"></div></div></div></main><script data-source="archive-assets.js">
 /* Map logical asset paths to byte-identical repository images. */
 const ARCHIVE_ASSETS = {"assets/calderion-terrain.svg":"calderion-terrain.svg","assets/crests/map/arden.webp":"arden.webp","assets/crests/map/arvelos.webp":"arvelos.webp","assets/crests/map/aster.webp":"aster.webp","assets/crests/map/bathory.webp":"bathory.webp","assets/crests/map/blanche.webp":"blanche.webp","assets/crests/map/contini.webp":"contini.webp","assets/crests/map/frost.webp":"frost.webp","assets/crests/map/marenos.webp":"marenos.webp","assets/crests/map/rosenheim.webp":"rosenheim.webp","assets/crests/map/valtern.webp":"valtern.webp","assets/crests/map/verkain.webp":"verkain.webp","assets/crests/detail/arden.webp":"assets/crests/detail/arden.webp","assets/crests/detail/arvelos.webp":"assets/crests/detail/arvelos.webp","assets/crests/detail/aster.webp":"assets/crests/detail/aster.webp","assets/crests/detail/bathory.webp":"assets/crests/detail/bathory.webp","assets/crests/detail/blanche.webp":"assets/crests/detail/blanche.webp","assets/crests/detail/contini.webp":"assets/crests/detail/contini.webp","assets/crests/detail/frost.webp":"assets/crests/detail/frost.webp","assets/crests/detail/marenos.webp":"assets/crests/detail/marenos.webp","assets/crests/detail/rosenheim.webp":"assets/crests/detail/rosenheim.webp","assets/crests/detail/valtern.webp":"assets/crests/detail/valtern.webp","assets/crests/detail/verkain.webp":"assets/crests/detail/verkain.webp","assets/characters/adrian.webp":"adrian.webp","assets/characters/cailus.webp":"cailus.webp","assets/characters/edwin.webp":"edwin.webp","assets/characters/ilona.webp":"ilona.webp","assets/characters/leonel.webp":"leonel.webp","assets/characters/luciel.webp":"luciel.webp","assets/characters/perla.webp":"perla.webp","assets/characters/rosalind.webp":"rosalind.webp","assets/characters/serena.webp":"serena.webp","assets/characters/yurian.webp":"yurian.webp"};
 function archiveAsset(path){return ARCHIVE_ASSETS[path] || path;}
