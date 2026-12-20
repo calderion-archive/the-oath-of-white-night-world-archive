@@ -1483,6 +1483,85 @@ html,body{background:#05080c}
 .atlas-crest.is-preview image{
  filter:drop-shadow(0 0 7px #eaf0fe) drop-shadow(0 0 3px #839bd0) drop-shadow(0 2px 2px #1b2539);
 }
+
+</style><style data-source="ivory-rose-and-laurel.css">
+/* Ivory illuminated info card. The floral artwork is isolated in the margins,
+   never layered over the readable title, paragraph or two-tap instructions. */
+.atlas-help,.atlas-help.is-visible{
+ --rose-corner:url("assets/archive-art/atlas-rose-corner.webp");
+ isolation:isolate;color:#40372d;
+ background:linear-gradient(135deg,#fffdf5fa 0%,#f7f1e4f8 50%,#efe5d3fa 100%);
+ border:1px solid #a4a9b5;border-radius:3px;
+ box-shadow:0 5px 18px #17223765,0 0 10px #b8c9ee33,inset 0 0 0 3px #fcf9ef,inset 0 0 0 4px #b3b9c285;
+ padding:15px 53px 15px 19px;
+}
+.atlas-help::before,.atlas-help::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ border:0;border-radius:0;box-shadow:none;background-color:transparent;
+ background-image:var(--rose-corner);background-position:center;background-repeat:no-repeat;background-size:contain;
+}
+.atlas-help::before{
+ width:49px;height:49px;top:4px;right:5px;bottom:auto;left:auto;
+ transform:none;opacity:.92;
+}
+.atlas-help::after{
+ width:27px;height:27px;left:3px;bottom:4px;right:auto;top:auto;
+ transform:rotate(180deg);opacity:.47;
+}
+.atlas-help strong{
+ display:block;position:relative;color:#263650;text-shadow:none;font-weight:600;
+ border-bottom:1px solid #adb5c47a;padding:1px 0 7px;line-height:1.5;
+}
+.atlas-help p{position:relative;color:#40372e;font-size:12px;line-height:1.72;margin:7px 0 0}
+.atlas-help .crest-detail-hint{color:#526887;border-color:#9baabf5c;font-size:11px}
+#mapInfoClose{
+ z-index:2;top:5px;right:5px;color:#273650;background:#fffaf0de;border-radius:2px;
+ min-width:19px;min-height:19px;line-height:1;
+}
+@media(orientation:portrait),(max-width:599px){
+ .atlas-help,.atlas-help.is-visible{padding:12px 40px 12px 14px}
+ .atlas-help::before{width:37px;height:37px;top:4px;right:4px}
+ .atlas-help::after{width:20px;height:20px;left:2px;bottom:2px;opacity:.38}
+ .atlas-help p{font-size:11px;line-height:1.7}
+ .atlas-help .crest-detail-hint{font-size:10px;line-height:1.55}
+}
+/* Antiqued leafy bookplate engraving underneath every portrait frame. The
+   existing portraits and their gold frames remain unchanged and in front. */
+.portrait-wreath-stage{
+ --wreath-art:url("assets/archive-art/portrait-laurel.webp");
+ position:relative;isolation:isolate;display:grid;place-items:center;
+ flex:none;aspect-ratio:1;overflow:visible;
+ border:0;background:transparent;box-shadow:none;
+}
+.portrait-wreath-stage::before{
+ content:"";position:absolute;z-index:0;inset:-4% -10%;background-image:var(--wreath-art);
+ background-position:center;background-repeat:no-repeat;background-size:100% 100%;
+ opacity:.42;pointer-events:none;mix-blend-mode:multiply;
+}
+.portrait-wreath-stage>.portrait-frame{
+ z-index:1;position:absolute;left:5%;top:5%;width:90%;height:90%;margin:0;
+}
+.portrait-wreath-stage.profile-portrait::before{inset:-5% -8%;opacity:.48}
+.portrait-wreath-stage.profile-portrait>.portrait-frame{left:5%;top:5%;width:90%;height:90%}
+.portrait-card:hover .portrait-wreath-stage,.portrait-card:focus-visible .portrait-wreath-stage{
+ box-shadow:none;border:0;transform:none;
+}
+.portrait-card:hover .portrait-wreath-stage>.portrait-frame,.portrait-card:focus-visible .portrait-wreath-stage>.portrait-frame{
+ box-shadow:0 3px 12px #684d4260;transform:translateY(-2px)
+}
+/* Leave enough room at card sides for the fine, translucent fronds. */
+.directory-leaf .portrait-card{overflow:visible}
+.directory-leaf[data-leaf="0"] .portrait-card{overflow:visible}
+.directory-leaf .portrait-grid{padding-inline:4px}
+@media(orientation:portrait),(max-width:599px){
+ .portrait-wreath-stage.profile-portrait::before{inset:-4% -5%;opacity:.44}
+ .portrait-wreath-stage.directory-portrait::before{inset:-2% -6%;opacity:.30}
+ .portrait-wreath-stage.directory-portrait>.portrait-frame{left:3%;top:3%;width:94%;height:94%}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .portrait-wreath-stage.directory-portrait::before{inset:-2% -5%;opacity:.28}
+ .portrait-wreath-stage.directory-portrait>.portrait-frame{left:3%;top:3%;width:94%;height:94%}
+}
 </style></head><body>
 <main class="experience" id="experience">
 <section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><img class="cover-title-art" src="assets/archive-art/title-white-night.webp" alt="백야의 서약" draggable="false"><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 뒷표지</p></section>
@@ -1504,7 +1583,7 @@ html,body{background:#05080c}
 <section id="atlasScene" class="atlas-scene" hidden aria-label="칼데리온 세계 지도">
   <header class="atlas-header"><div><p class="atlas-kicker">THE OATH OF WHITE NIGHT · WORLD ARCHIVE</p><h1><img class="ink-title" src="assets/archive-art/heading-calderion.webp" alt="CALDERION"><span>칼데리온 대륙</span></h1></div><div class="atlas-actions" aria-label="지도 확대 조절"><button id="mapZoomOut" type="button" aria-label="지도 축소">−</button><span id="mapZoom" aria-live="polite">100%</span><button id="mapZoomIn" type="button" aria-label="지도 확대">+</button><button id="mapReset" type="button">초기화</button></div></header>
   <div class="atlas-sheet">
-    <div class="atlas-viewport" id="mapViewport"><svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" aria-label="상호작용 지도"><image id="atlasTerrain" width="1440" height="1000" pointer-events="none"/><image id="atlasIllustration" x="0" y="0" width="1440" height="1000" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/refined-atlas.webp"/><g id="atlasTerritories"></g><g id="atlasLabels"></g><g id="atlasCrests"></g></svg>
+    <div class="atlas-viewport" id="mapViewport"><svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" aria-label="상호작용 지도"><image id="atlasTerrain" width="1440" height="1000" pointer-events="none"/><image id="atlasIllustration" x="0" y="0" width="1440" height="1000" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/port-atlas.webp"/><g id="atlasTerritories"></g><g id="atlasLabels"></g><g id="atlasCrests"></g></svg>
       <div class="atlas-help" id="atlasHelp" role="status"><strong id="mapInfoTitle">영토와 지명 탐색</strong><p id="mapInfoText">문장을 누르면 가문을 열람할 수 있습니다. 영토나 지명 위에 커서를 올리거나 탭하세요.</p><p class="crest-detail-hint" id="crestDetailHint" hidden>같은 문장을 한 번 더 누르면 상세 기록을 열람합니다.</p><button id="mapInfoClose" type="button" aria-label="정보 닫기" hidden>×</button></div>
     </div>
     <footer class="atlas-footer-area"><nav class="atlas-pagination archive-page-controls" aria-label="책 페이지 이동"><button type="button" id="mapPrev" data-map-nav>‹ 목차</button><button type="button" id="mapNext" data-map-nav>등장인물 ›</button></nav><div class="atlas-book-footer"><span data-page-key="map-left"></span><span data-page-key="map-right"></span></div></footer>
@@ -2582,13 +2661,15 @@ function currentCharacterSpreadStart(index=characterLeaf){
   return characterSpread.matches?Math.floor(index/2)*2:index;
 }
 function makePortrait(id,small=false){
-  const frame=H('div',{class:'portrait-frame '+(small?'directory-portrait':'profile-portrait')});
+  const stage=H('div',{class:'portrait-wreath-stage '+(small?'directory-portrait':'profile-portrait')});
+  const frame=H('div',{class:'portrait-frame'});
   frame.append(H('img',{
     src:archiveAsset('assets/characters/'+id+'.webp'),
     alt:CHARACTER_PROFILES[id].short+' 초상화',
     width:'960',height:'960',draggable:'false',decoding:'async'
   }));
-  return frame;
+  stage.append(frame);
+  return stage;
 }
 function createCharacterLeaf(leaf,index){
   const page=H('article',{class:'character-leaf '+(leaf.type==='directory'?'directory-leaf':'profile-leaf'),
