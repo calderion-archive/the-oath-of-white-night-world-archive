@@ -1562,9 +1562,61 @@ html,body{background:#05080c}
  .portrait-wreath-stage.directory-portrait::before{inset:-2% -5%;opacity:.28}
  .portrait-wreath-stage.directory-portrait>.portrait-frame{left:3%;top:3%;width:94%;height:94%}
 }
+</style><style data-source="romantic-binding-and-hand-scroll.css">
+/* White-rose ornament is now large enough to read as an illustration,
+   with its own margin and no close button over the jewel. */
+.atlas-help,.atlas-help.is-visible{padding:16px 84px 16px 22px}
+.atlas-help::before{width:77px;height:80px;right:4px;top:4px;opacity:.96}
+.atlas-help::after{width:34px;height:35px;left:3px;bottom:3px;opacity:.43}
+@media(orientation:portrait),(max-width:599px){
+ .atlas-help,.atlas-help.is-visible{padding:13px 62px 14px 17px}
+ .atlas-help::before{width:57px;height:59px;right:4px;top:4px}
+ .atlas-help::after{width:27px;height:28px;left:2px;bottom:2px;opacity:.34}
+}
+/* The openwork metal frame is a real transparent overlay, set in front of
+   the portrait with the original soft laurel engraving still behind. */
+.portrait-wreath-stage>.portrait-frame{
+ --frame-inset:3%;
+ background:transparent;border:0;box-shadow:none;overflow:visible;
+ filter:drop-shadow(0 2px 2px #6250373e);
+}
+.portrait-wreath-stage>.portrait-frame>img{
+ top:var(--frame-inset);left:var(--frame-inset);width:calc(100% - 2*var(--frame-inset));height:calc(100% - 2*var(--frame-inset));
+ border:0;box-shadow:none;z-index:1;
+}
+.portrait-wreath-stage>.portrait-frame::before{
+ content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+ background:transparent url("assets/archive-art/romance-portrait-frame.webp") center/100% 100% no-repeat;
+}
+.portrait-wreath-stage>.portrait-frame::after{content:none}
+.portrait-card:hover .portrait-wreath-stage>.portrait-frame,.portrait-card:focus-visible .portrait-wreath-stage>.portrait-frame{
+ box-shadow:none;filter:drop-shadow(0 3px 4px #68533c56)
+}
+/* Manual, finger-tracked closed volume. The transition is off for the
+   duration of the gesture, so holding still holds the exact 3D angle. */
+.cover-scene .book-cover{cursor:grab;user-select:none;-webkit-user-select:none}
+.cover-scene .book-cover:active,.volume-rotation.is-hand-turn{cursor:grabbing}
+.volume-rotation.is-hand-turn{user-select:none;-webkit-user-select:none}
+.rotating-volume.is-settling{transition:left .46s cubic-bezier(.23,.73,.28,1),top .46s cubic-bezier(.23,.73,.28,1),transform .46s cubic-bezier(.23,.73,.28,1)}
+.rotating-volume.no-transition{transition:none}
+.volume-spine{
+ background:linear-gradient(90deg,#0005,transparent 21%,transparent 78%,#0005),url("assets/archive-art/sapphire-binding-spine.webp") center/100% 100% no-repeat,#182338;
+ border:1px solid #92949d;border-radius:2px;
+ box-shadow:inset 0 0 0 1px #0e1725,inset 3px 0 6px #0005,inset -3px 0 6px #0005;
+ gap:2.3%;justify-content:center;
+}
+.volume-spine::before,.volume-spine::after,.spine-rule{display:none}
+.spine-title{
+ color:#fff9ec;font-family:var(--archive-cover-kr);font-weight:600;line-height:1.15;
+ font-size:clamp(10px,2.9vw,18px);letter-spacing:.23em;text-shadow:0 1px 2px #08101e,0 0 3px #09152b;
+}
+.spine-en{
+ color:#e8e0ce;font-family:var(--archive-cover-en);font-size:clamp(7px,1.6vw,11px);letter-spacing:.12em;
+ margin-top:0;text-shadow:0 1px 3px #080d16;
+}
 </style></head><body>
 <main class="experience" id="experience">
-<section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><img class="cover-title-art" src="assets/archive-art/title-white-night.webp" alt="백야의 서약" draggable="false"><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 뒷표지</p></section>
+<section class="cover-scene" id="coverScene" aria-label="책 표지"><div class="book" id="book"><div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div><button class="book-cover" id="openBook" type="button" aria-label="책 펼치기"><img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp"><span class="cover-border"><span class="cover-title-block"><img class="cover-title-art" src="assets/archive-art/title-white-night-highlight.webp" alt="백야의 서약" draggable="false"><span class="cover-dlc">DLC</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-subtitle">WORLD ARCHIVE</span></span></span></button></div><p class="gesture-hint" id="gestureHint">왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 책등·뒷표지</p></section>
 <section class="cover-scene rear-cover-scene" id="rearCoverScene" hidden aria-hidden="true" aria-label="책 뒷표지">
   <div class="book rear-cover-book" id="rearCoverBook">
     <div class="book-pages" aria-hidden="true"></div><div class="book-back" aria-hidden="true"></div>
@@ -1572,7 +1624,7 @@ html,body{background:#05080c}
       <img class="cover-art" alt="" aria-hidden="true" draggable="false" src="assets/archive-art/forbidden-cover.webp">
     </button>
   </div>
-  <p class="gesture-hint">왼쪽으로 밀어 앞표지 · 오른쪽으로 밀어 연표</p>
+  <p class="gesture-hint">왼쪽으로 밀어 책등·앞표지 · 오른쪽으로 밀어 연표</p>
 </section>
 <section class="toc-scene" id="tocScene" aria-label="펼쳐진 책과 목차" aria-hidden="true"><div class="open-book" id="openBookSpread"><div class="book-spread"><aside class="toc-left note-leaf" aria-label="첫 번째 기록"><img class="handwritten-note" src="assets/archive-art/ink-note.webp" alt="이곳은 누군가의 소설이기 이전에, 누군가의 세계였다-" draggable="false"><span class="page-number">Ⅰ</span></aside><div class="book-gutter" aria-hidden="true"></div><section class="toc-right"><p class="toc-kicker">CONTENTS · 목차</p><h1><img class="ink-title" src="assets/archive-art/heading-contents.webp" alt="목차"></h1><p class="toc-description">칼데리온 대륙의 기록과 그 안에 살아가는 이들의 이야기.</p><nav class="toc-list" aria-label="아카이브 목차">
 <button class="toc-entry" type="button" data-section="map"><span class="toc-number">01</span><span class="toc-label"><strong>세계 지도</strong><small>WORLD MAP</small></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-arrow" aria-hidden="true">›</span></button>
@@ -1584,7 +1636,7 @@ html,body{background:#05080c}
   <header class="atlas-header"><div><p class="atlas-kicker">THE OATH OF WHITE NIGHT · WORLD ARCHIVE</p><h1><img class="ink-title" src="assets/archive-art/heading-calderion.webp" alt="CALDERION"><span>칼데리온 대륙</span></h1></div><div class="atlas-actions" aria-label="지도 확대 조절"><button id="mapZoomOut" type="button" aria-label="지도 축소">−</button><span id="mapZoom" aria-live="polite">100%</span><button id="mapZoomIn" type="button" aria-label="지도 확대">+</button><button id="mapReset" type="button">초기화</button></div></header>
   <div class="atlas-sheet">
     <div class="atlas-viewport" id="mapViewport"><svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" aria-label="상호작용 지도"><image id="atlasTerrain" width="1440" height="1000" pointer-events="none"/><image id="atlasIllustration" x="0" y="0" width="1440" height="1000" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/port-atlas.webp"/><g id="atlasTerritories"></g><g id="atlasLabels"></g><g id="atlasCrests"></g></svg>
-      <div class="atlas-help" id="atlasHelp" role="status"><strong id="mapInfoTitle">영토와 지명 탐색</strong><p id="mapInfoText">문장을 누르면 가문을 열람할 수 있습니다. 영토나 지명 위에 커서를 올리거나 탭하세요.</p><p class="crest-detail-hint" id="crestDetailHint" hidden>같은 문장을 한 번 더 누르면 상세 기록을 열람합니다.</p><button id="mapInfoClose" type="button" aria-label="정보 닫기" hidden>×</button></div>
+      <div class="atlas-help" id="atlasHelp" role="status"><strong id="mapInfoTitle">영토와 지명 탐색</strong><p id="mapInfoText">문장을 누르면 가문을 열람할 수 있습니다. 영토나 지명 위에 커서를 올리거나 탭하세요.</p><p class="crest-detail-hint" id="crestDetailHint" hidden>같은 문장을 한 번 더 누르면 상세 기록을 열람합니다.</p></div>
     </div>
     <footer class="atlas-footer-area"><nav class="atlas-pagination archive-page-controls" aria-label="책 페이지 이동"><button type="button" id="mapPrev" data-map-nav>‹ 목차</button><button type="button" id="mapNext" data-map-nav>등장인물 ›</button></nav><div class="atlas-book-footer"><span data-page-key="map-left"></span><span data-page-key="map-right"></span></div></footer>
   </div>
@@ -1665,7 +1717,7 @@ function showClosedCover(keepAnimating=false){
   coverScene.classList.remove("is-hidden");
   coverScene.setAttribute("aria-hidden","false");
   book.classList.remove("is-opening");
-  gestureHint.textContent="왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 뒷표지";
+  gestureHint.textContent="왼쪽으로 밀어 펼치기 · 오른쪽으로 밀어 책등·뒷표지";
   currentPage="cover";
   if(!keepAnimating)isAnimating=false;
 }
@@ -2399,7 +2451,7 @@ function hideAtlas(){
   document.querySelector('[data-section="map"]').focus({preventScroll:true});
 }
 function clearAtlasInfo(){
-  pinned=null;setActiveRegion(null);mapHelp.classList.remove('is-visible');document.getElementById('mapInfoClose').hidden=true;
+  pinned=null;setActiveRegion(null);mapHelp.classList.remove('is-visible');
   document.getElementById('crestDetailHint').hidden=true;
   document.querySelectorAll('.atlas-crest.is-preview').forEach(el=>el.classList.remove('is-preview'));
 }
@@ -2414,7 +2466,6 @@ function showInfo(item,regionId=null,pin=false,crest=false){
   setActiveRegion(regionId);
   document.getElementById('mapInfoTitle').textContent=item.name;
   document.getElementById('mapInfoText').textContent=item.tip;
-  document.getElementById('mapInfoClose').hidden=!confirmed;
   document.getElementById('crestDetailHint').hidden=!preview;
   document.querySelectorAll('.atlas-crest').forEach(el=>el.classList.toggle('is-preview',preview&&el.dataset.region===regionId));
   mapHelp.classList.add('is-visible');
@@ -2476,7 +2527,6 @@ function initAtlas(){
     g.append(S('rect',{x:-size/2-4,y:-size/2-4,width:size+8,height:size+8,rx:8,fill:'transparent'}),S('image',{href:archiveAsset('assets/crests/map/'+r.id+'.webp'),x:-size/2,y:-size/2,width:size,height:size,preserveAspectRatio:'xMidYMid meet'}));
     crests.append(g);bindInfo(g,r,r.id,()=>showHouse(r.id));
   }
-  document.getElementById('mapInfoClose').addEventListener('click',clearAtlasInfo);
   renderMapState();
 }
 function clamp(v,min,max){return Math.min(max,Math.max(min,v));}
@@ -2828,7 +2878,7 @@ function placeRotation(r,angle){
  Object.assign(rotationVolume.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',transform:'rotateY('+angle+'deg)'});
  rotationVolume.style.setProperty('--volume-width',r.width+'px');
  rotationVolume.style.setProperty('--volume-height',r.height+'px');
- rotationVolume.style.setProperty('--volume-depth',Math.max(16,r.width*.105)+'px');
+ rotationVolume.style.setProperty('--volume-depth',Math.max(20,r.width*.17)+'px');
 }
 async function rotateClosedBook(toFront){
  if(rearBusy||isAnimating||currentPage!==(toFront?'rear-cover':'cover'))return;
@@ -2884,15 +2934,98 @@ function archiveNavigate(direction){
   case 'rear-cover':if(forward)rotateClosedBook(true);else openRear();break;
  }
 }
-let archivePointer=null,archiveClickGuard=0;
+let archivePointer=null,archiveClickGuard=0,closedDrag=null;
 const archiveExperience=document.getElementById('experience');
+const clampRotation=(n,min,max)=>Math.min(max,Math.max(min,n));
+function closedDestination(fromRear){
+ // The closed book is measurable on the front even while visibility is hidden;
+ // temporarily expose the rear offstage solely to measure its resting rectangle.
+ if(fromRear)return relativeRect(book);
+ const old=rearScene.style.visibility;
+ rearScene.style.visibility='hidden';rearScene.hidden=false;
+ const rect=relativeRect(rearBook);
+ rearScene.hidden=true;rearScene.style.visibility=old;
+ return rect;
+}
+function closedDragGeometry(d,p){
+ const rect={};
+ for(const key of ['left','top','width','height'])rect[key]=d.from[key]+(d.to[key]-d.from[key])*p;
+ placeRotation(rect,d.fromRear?180*(1-p):180*p);
+}
+function beginClosedDrag(p,e){
+ const fromRear=p.page==='rear-cover',from=relativeRect(fromRear?rearBook:book);
+ if(!from.width||!from.height)return false;
+ const to=closedDestination(fromRear);
+ const distance=Math.max(86,Math.min(from.width*.91,window.innerWidth*.74));
+ closedDrag={id:p.id,fromRear,from,to,distance,startX:p.x,progress:0,lastX:p.x,lastAt:p.at,velocity:0};
+ rearBusy=true;isAnimating=true;gestureStart=null;
+ document.getElementById('rotationFront').replaceChildren(...[...openBookButton.children].map(n=>n.cloneNode(true)));
+ document.getElementById('rotationRear').replaceChildren(...[...reopenButton.children].map(n=>n.cloneNode(true)));
+ rotationVolume.classList.remove('is-settling');
+ rotationVolume.classList.add('no-transition');
+ rotationStage.classList.add('is-hand-turn');rotationStage.hidden=false;
+ closedDragGeometry(closedDrag,0);
+ try{archiveExperience.setPointerCapture(e.pointerId);}catch{}
+ return true;
+}
+function trackClosedDrag(e){
+ const d=closedDrag;
+ if(!d||d.id!==e.pointerId)return;
+ const now=performance.now(),sign=d.fromRear?-1:1;
+ if(e.clientX!==d.lastX){
+   const dt=Math.max(8,now-d.lastAt);
+   d.velocity=(e.clientX-d.lastX)*sign/dt;
+   d.lastX=e.clientX;d.lastAt=now;
+ }
+ d.progress=clampRotation((e.clientX-d.startX)*sign/d.distance,0,1);
+ closedDragGeometry(d,d.progress);
+}
+async function settleClosedDrag(cancelled=false){
+ const d=closedDrag;
+ if(!d)return;
+ closedDrag=null;archivePointer=null;archiveClickGuard=performance.now()+720;
+ // A deliberate slow drag chooses the nearer cover. A short decisive flick
+ // keeps the archive's existing swipe-to-opposite-cover behavior.
+ const recent=performance.now()-d.lastAt<120;
+ const advance=!cancelled&&(d.progress>=.5||(recent&&d.velocity>.58&&d.progress>.12))&&!(recent&&d.velocity<-.58&&d.progress<.84);
+ const destination=advance?1:0, toFront=d.fromRear?advance:!advance;
+ rotationStage.classList.remove('is-hand-turn');
+ try{
+   rotationVolume.classList.remove('no-transition');
+   rotationVolume.classList.add('is-settling');
+   rotationVolume.getBoundingClientRect();
+   closedDragGeometry(d,destination);
+   if(!introReduced.matches)await introDelay(480);
+   if(toFront){setHidden(rearScene,true);showClosedCover(true);}
+   else{displayRear();}
+   const scene=toFront?coverScene:rearScene;scene.style.transition='none';
+   await introFrame();scene.style.transition='';
+ }finally{
+   rotationVolume.classList.remove('is-settling','no-transition');
+   rotationStage.hidden=true;rearBusy=false;isAnimating=false;
+   (toFront?openBookButton:reopenButton).focus({preventScroll:true});
+ }
+}
 archiveExperience.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0)||isAnimating||rearBusy||archiveTurnActive())return;
  // The SVG already handles pinch, pan and page turning at its resting zoom.
  if(e.target.closest('#atlasSvg,input,select,textarea')||sectionNotice.classList.contains('is-visible'))return;
- archivePointer={id:e.pointerId,x:e.clientX,y:e.clientY,page:currentPage};
+ archivePointer={id:e.pointerId,x:e.clientX,y:e.clientY,page:currentPage,at:performance.now()};
 },{capture:true});
+window.addEventListener('pointermove',e=>{
+ if(closedDrag){if(closedDrag.id===e.pointerId){e.preventDefault();trackClosedDrag(e);}return;}
+ const p=archivePointer;
+ if(!p||p.id!==e.pointerId||p.page!==currentPage||isAnimating||rearBusy)return;
+ if(p.page!=='cover'&&p.page!=='rear-cover')return;
+ const dx=e.clientX-p.x,dy=e.clientY-p.y,signed=p.page==='cover'?dx:-dx;
+ if(signed<9||signed<Math.abs(dy)*1.3)return;
+ if(beginClosedDrag(p,e)){e.preventDefault();trackClosedDrag(e);}
+},{capture:true,passive:false});
 window.addEventListener('pointerup',e=>{
+ if(closedDrag?.id===e.pointerId){
+   if(e.clientX!==closedDrag.lastX)trackClosedDrag(e);
+   e.preventDefault();settleClosedDrag(false);return;
+ }
  if(!archivePointer||archivePointer.id!==e.pointerId)return;
  const p=archivePointer;archivePointer=null;
  const dx=e.clientX-p.x,dy=e.clientY-p.y;
@@ -2900,7 +3033,12 @@ window.addEventListener('pointerup',e=>{
  archiveClickGuard=performance.now()+420;
  archiveNavigate(dx<0?1:-1);
 },{capture:true});
-window.addEventListener('pointercancel',()=>{archivePointer=null;},{capture:true});
+window.addEventListener('pointercancel',e=>{
+ if(closedDrag?.id===e.pointerId){settleClosedDrag(true);return;}
+ if(archivePointer?.id===e.pointerId)archivePointer=null;
+},{capture:true});
+window.addEventListener('blur',()=>{if(closedDrag)settleClosedDrag(true);else archivePointer=null;});
+archiveExperience.addEventListener('dragstart',e=>{if(e.target.closest('.book-cover'))e.preventDefault();});
 archiveExperience.addEventListener('click',e=>{
  if(performance.now()<archiveClickGuard){e.preventDefault();e.stopImmediatePropagation();}
 },{capture:true});
