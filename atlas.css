@@ -58,6 +58,10 @@
 .member-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;border:1px solid #bba77c;background:#f1e9d8;color:#493921;padding:14px;min-height:75px;text-align:left}
 button.member-card{cursor:pointer;transition:background .2s}button.member-card:hover{background:#dfcc9e}
 .member-card strong{font-size:15px}.member-card span{font-size:12px;color:#78674c}.member-card small{font-size:11px;color:#967746}
+.member-card--portrait{flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;padding:9px 12px;min-height:75px}
+.member-card__portrait{display:block;flex:0 0 auto;width:60px;height:60px;object-fit:cover;object-position:center;border:1px solid #bba77c;box-sizing:border-box;background:#e3d5b8}
+.member-card__copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+@media(max-width:650px){.member-card__portrait{width:52px;height:52px}.member-card--portrait{gap:9px;padding:8px 12px}}
 .family-inset{display:flex;align-items:center;gap:16px;padding:13px;background:#e3d5b8;border:1px solid #bba77c;margin-top:18px}
 .family-inset img{width:100px;height:112px;object-fit:contain}
 .family-inset p{margin:5px 0;font-size:14px;line-height:1.65}

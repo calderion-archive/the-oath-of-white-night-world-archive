@@ -210,10 +210,12 @@ function showHouse(id){
  }
  root.append(H('h2',{class:'house-subtitle'},id==='sanctia'?'주요 성직자 및 직책':'가문 및 주요 인물'));
  const members=H('div',{class:'house-members'});
- for(const [name,role,personId] of r.members){
-  const card=H(personId?'button':'div',{class:'member-card',...(personId?{type:'button'}:{})});
-  card.append(H('strong',{},name),H('span',{},role));
-  if(personId){card.append(H('small',{},'인물 상세 보기'));card.addEventListener('click',()=>showCharacters(personId,'house'));}
+ for(const [name,role,personId,portrait] of r.members){
+  const card=H(personId?'button':'div',{class:'member-card'+(portrait?' member-card--portrait':''),...(personId?{type:'button'}:{})});
+  const copy=portrait?H('div',{class:'member-card__copy'}):card;
+  if(portrait){card.append(H('img',{class:'member-card__portrait',src:portrait,alt:name,loading:'lazy',width:'60',height:'60'}),copy);}
+  copy.append(H('strong',{},name),H('span',{},role));
+  if(personId){copy.append(H('small',{},'인물 상세 보기'));card.addEventListener('click',()=>showCharacters(personId,'house'));}
   members.append(card);
  }
  root.append(members);updateHousePageNumber(id);root.scrollTop=0;root.focus({preventScroll:true});

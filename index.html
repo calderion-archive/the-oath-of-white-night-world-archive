@@ -539,6 +539,10 @@ button { font: inherit; }
 .member-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;border:1px solid #bba77c;background:#f1e9d8;color:#493921;padding:14px;min-height:75px;text-align:left}
 button.member-card{cursor:pointer;transition:background .2s}button.member-card:hover{background:#dfcc9e}
 .member-card strong{font-size:15px}.member-card span{font-size:12px;color:#78674c}.member-card small{font-size:11px;color:#967746}
+.member-card--portrait{flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;padding:9px 12px;min-height:75px}
+.member-card__portrait{display:block;flex:0 0 auto;width:60px;height:60px;object-fit:cover;object-position:center;border:1px solid #bba77c;box-sizing:border-box;background:#e3d5b8}
+.member-card__copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+@media(max-width:650px){.member-card__portrait{width:52px;height:52px}.member-card--portrait{gap:9px;padding:8px 12px}}
 .family-inset{display:flex;align-items:center;gap:16px;padding:13px;background:#e3d5b8;border:1px solid #bba77c;margin-top:18px}
 .family-inset img{width:100px;height:112px;object-fit:contain}
 .family-inset p{margin:5px 0;font-size:14px;line-height:1.65}
@@ -2433,7 +2437,7 @@ const ATLAS = {
   regions: [
     {id:"frost",name:"프로스트 대공국",en:"The Grand Duchy of Frost",house:"The Grand Ducal House of Frost",color:"#253559",crest:[674,218],label:[674,294],path:"M 244 182 L 285 140 360 146 420 112 480 130 555 101 610 124 675 95 738 116 805 104 867 140 928 130 985 162 1021 206 L 960 247 902 276 850 309 756 280 693 310 611 289 550 325 478 305 410 335 341 311 272 324 220 280 238 236 212 214 Z",motto:"설원의 지배자",seat:"북부대공성 (Grand Ducal Castle of Frost)",economy:"광산업, 마력석, 모피, 군수산업",history:"아스테르 제국에서 독립하여 대공국을 형성했다.",politics:"독립 주권국. 대륙 북방 마수 방위의 최전선.",members:[["카일러스 폰 프로스트","현 북부 대공","cailus"]],tip:"대륙 북부의 독립 대공국. 설원과 광산이 펼쳐지며 마수의 남하를 막는 북방 최전선이다."},
     {id:"rosenheim",name:"로젠하임 후작령",en:"The Marquisate of Rosenheim",house:"The Marquessal House of Rosenheim",color:"#9F263B",crest:[375,416],label:[375,492],path:"M 272 324 L 341 311 410 335 478 305 550 325 512 380 534 438 495 488 515 541 476 570 400 568 343 603 274 579 230 536 193 511 217 458 184 416 216 371 220 335 Z",motto:"황금 들판의 붉은 장미",seat:"로젠하임성 (Castle of Rosenheim)",economy:"곡물, 화훼, 포도주, 수운, 상단",history:"서부의 농경지와 솔레아 대하의 교역을 기반으로 성장한 가문.",politics:"제국 서부의 경제 중심 세력. 사교계와 상업계에 영향력을 지닌다.",members:[["로젠하임 후작","현 가주"],["로젠하임 후작부인","가주 배우자"],["루트비히 폰 로젠하임","장남 · 후계자"],["로잘린드 폰 로젠하임","후작영애","rosalind"]],tip:"비옥한 서부 평야와 솔레아 대하를 기반으로 농업·상업·수운이 발달하였다."},
-    {id:"aster",name:"황도 루미나르",en:"The Empire of Aster",house:"The Imperial House of Aster",color:"#B79A4D",crest:[648,413],label:[648,493],path:"M 550 325 L 611 289 693 310 756 280 850 309 823 363 857 418 805 468 815 528 758 575 691 555 625 589 560 553 515 541 495 488 534 438 512 380 Z",motto:"천 년의 광휘",seat:"아스테르 황궁 · 황도 루미나르",economy:"중앙 행정, 금융, 상업, 마도공학",history:"대륙 중앙의 여러 영지를 통합하여 성립한 제국.",politics:"세습제국. 황실과 자치제후가 제국의 질서를 구성하며 신전과 마탑은 독립적 권위를 지닌다.",members:[["오토 폰 아스테르","황제"],["엘레오노라 폰 아스테르","황후"],["루시엘 폰 아스테르","황태자","luciel"],["콘라트 폰 아스테르","제2황자"]],tip:"아스테르 제국의 황도. 황궁과 제국 중앙 행정기관이 모여 있다."},
+    {id:"aster",name:"황도 루미나르",en:"The Empire of Aster",house:"The Imperial House of Aster",color:"#B79A4D",crest:[648,413],label:[648,493],path:"M 550 325 L 611 289 693 310 756 280 850 309 823 363 857 418 805 468 815 528 758 575 691 555 625 589 560 553 515 541 495 488 534 438 512 380 Z",motto:"천 년의 광휘",seat:"아스테르 황궁 · 황도 루미나르",economy:"중앙 행정, 금융, 상업, 마도공학",history:"대륙 중앙의 여러 영지를 통합하여 성립한 제국.",politics:"세습제국. 황실과 자치제후가 제국의 질서를 구성하며 신전과 마탑은 독립적 권위를 지닌다.",members:[["오토 폰 아스테르","황제",null,"otto.webp"],["엘레오노라 폰 아스테르","황후",null,"eleonora.webp"],["루시엘 폰 아스테르","황태자","luciel"],["콘라트 폰 아스테르","제2황자",null,"konrad.webp"]],tip:"아스테르 제국의 황도. 황궁과 제국 중앙 행정기관이 모여 있다."},
     {id:"arden",name:"아르덴 변경백령",en:"The Margraviate of Arden",house:"The Margravial House of Arden",color:"#793344",crest:[943,417],label:[943,495],path:"M 850 309 L 902 276 960 247 1021 206 1080 248 1067 300 1096 352 1070 411 1101 469 1088 520 1124 580 1073 618 1010 592 948 620 882 582 815 528 805 468 857 418 823 363 Z",motto:"산맥의 주인",seat:"아르덴 변경백성 (Castle of Arden)",economy:"철광석, 마력석, 제철업, 무기 제작",history:"제국 동부 국경의 방위를 담당해 온 무가.",politics:"동부 국경 방위권을 보유한 군사 귀족 가문.",members:[["아르덴 변경백가","원작에서는 구체적인 구성원이 언급되지 않음"]],tip:"제국 동부 산악 영지. 광산업과 국경 방위를 담당한다."},
     {id:"verkain",name:"베르카인 왕국",en:"The Kingdom of Verkain",house:"The Royal House of Báthory",color:"#C58B9E",crest:[1254,375],label:[1254,456],path:"M 1021 206 L 1085 178 1131 198 1183 162 1237 195 1291 171 1341 207 1384 250 1362 300 1390 342 1370 402 1400 448 1370 514 1391 568 1346 618 1292 592 1238 630 1175 604 1124 580 1088 520 1101 469 1070 411 1096 352 1067 300 1080 248 Z",motto:"왕관 아래 피어난 작약",seat:"베르카인 왕궁 (Royal Palace of Verkain) · 수도 비셰그리드 (Visegrád)",economy:"기마 목축, 농업, 금속공예, 육상 교역",history:"여러 귀족 세력의 연합을 기반으로 성립한 왕국.",politics:"선발형 세습군주제. 국왕과 유력 귀족의 합의가 국가 운영에 중요하다.",members:[["마티아스 바토리","국왕 · 마티아스 1세"],["베르카인 왕비","국왕 배우자"],["일로나 바토리","왕실 방계 · 외교대신","ilona"]],tip:"제국 동쪽의 독립 왕국. 수도는 비셰그리드이며, 선발형 세습군주제를 유지한다.",familyCrest:"bathory"},
     {id:"marenos",name:"마레노스 공작령",en:"The Duchy of Marenos",house:"The Ducal House of Marenos",color:"#002366",crest:[400,698],label:[400,774],path:"M 274 579 L 343 603 400 568 476 570 515 541 560 553 625 589 604 645 622 710 567 754 577 809 525 843 473 817 434 855 373 829 324 855 290 811 250 801 263 747 226 706 246 664 219 635 Z",motto:"푸른 바다의 수호자",seat:"마레노스성 (Castle of Marenos)",economy:"해상무역, 조선업, 어업, 항만업",history:"헤스페리아 해의 교역로를 개척하며 성장한 해양 귀족 가문.",politics:"제국 해군과 해양 질서를 통솔하는 군사·경제 세력.",members:[["레오넬 폰 마레노스","현 마레노스 공작","leonel"]],tip:"제국 서남부의 해상무역과 조선업, 항만 산업의 중심지."},
@@ -2803,10 +2807,12 @@ function showHouse(id){
  }
  root.append(H('h2',{class:'house-subtitle'},id==='sanctia'?'주요 성직자 및 직책':'가문 및 주요 인물'));
  const members=H('div',{class:'house-members'});
- for(const [name,role,personId] of r.members){
-  const card=H(personId?'button':'div',{class:'member-card',...(personId?{type:'button'}:{})});
-  card.append(H('strong',{},name),H('span',{},role));
-  if(personId){card.append(H('small',{},'인물 상세 보기'));card.addEventListener('click',()=>showCharacters(personId,'house'));}
+ for(const [name,role,personId,portrait] of r.members){
+  const card=H(personId?'button':'div',{class:'member-card'+(portrait?' member-card--portrait':''),...(personId?{type:'button'}:{})});
+  const copy=portrait?H('div',{class:'member-card__copy'}):card;
+  if(portrait){card.append(H('img',{class:'member-card__portrait',src:portrait,alt:name,loading:'lazy',width:'60',height:'60'}),copy);}
+  copy.append(H('strong',{},name),H('span',{},role));
+  if(personId){copy.append(H('small',{},'인물 상세 보기'));card.addEventListener('click',()=>showCharacters(personId,'house'));}
   members.append(card);
  }
  root.append(members);updateHousePageNumber(id);root.scrollTop=0;root.focus({preventScroll:true});
