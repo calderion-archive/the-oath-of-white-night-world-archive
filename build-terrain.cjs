@@ -1,8 +1,9 @@
 const fs=require('fs'), vm=require('vm');
 const A=vm.runInNewContext(fs.readFileSync(__dirname+'/atlas-data.js','utf8')+'\nATLAS');
-const main=A.regions.filter(r=>r.id!=='arvelos');
+const main=A.regions.filter(r=>r.id!=='arvelos'&&r.id!=='sanctia');
+const coastalRegions=A.regions.filter(r=>r.id==='arvelos'||r.id==='sanctia');
 const wild="M 1010 592 L 1124 580 1175 604 1238 630 1292 592 1346 618 1361 661 1312 713 1258 716 1190 751 1150 733 1097 720 1050 676 1073 618 Z";
-const land=main.map(r=>'<path d="'+r.path+'"/>').join('')+'<path d="'+wild+'"/><path d="'+A.regions.at(-1).path+'"/>';
+const land=main.map(r=>'<path d="'+r.path+'"/>').join('')+'<path d="'+wild+'"/>'+coastalRegions.map(r=>'<path d="'+r.path+'"/>').join('');
 const solea="M 716 125 C 698 172 736 204 697 235 S 636 285 657 318 C 674 355 720 383 682 420 C 649 450 594 418 557 443 S 495 478 452 460 C 411 442 373 465 329 481 S 249 464 215 480 S 142 484 105 501";
 const ernos="M 1176 625 C 1134 633 1124 665 1070 674 S 1010 649 961 675 C 907 704 877 639 828 642 S 787 663 765 635 C 745 609 716 566 686 562 S 627 588 602 633 C 575 678 540 662 494 655 S 422 632 381 654 321 683 277 671 S 197 690 138 692";
 let seed=8301;const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
@@ -19,7 +20,7 @@ const wave=(x,y)=>'<path d="M'+x+' '+y+'q12 -5 24 0t24 0 m-34 6q10 -4 20 0t20 0"
 let waves='';for(let i=0;i<92;i++){waves+=wave(rnd()*1440,rnd()*1000)}
 const canals=["M 980 679 L 1000 734 958 771 987 813","M 915 666 L 904 731 947 761 955 799","M 1000 734 L 904 731 872 774","M 479 655 L 470 709 520 742","M 379 654 L 373 703 420 735","M 373 703 L 470 709"];
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" width="1440" height="1000">
-<defs><linearGradient id="sea" x2="0.8" y2="1"><stop stop-color="#a6baba"/><stop offset=".65" stop-color="#789c9e"/><stop offset="1" stop-color="#547b82"/></linearGradient><linearGradient id="sand" x2=".2" y2="1"><stop stop-color="#e3ded0"/><stop offset=".37" stop-color="#d9d0b1"/><stop offset="1" stop-color="#c9c29e"/></linearGradient><pattern id="grid" width="76" height="76" patternUnits="userSpaceOnUse"><path d="M76 0H0V76" stroke="#705f48" opacity=".1" fill="none"/></pattern><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="8"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".075"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter><clipPath id="land">${land}</clipPath><clipPath id="seaonly"><path fill-rule="evenodd" d="M0 0H1440V1000H0Z ${main.map(r=>r.path).join(' ')} ${wild} ${A.regions.at(-1).path}"/></clipPath></defs>
+<defs><linearGradient id="sea" x2="0.8" y2="1"><stop stop-color="#a6baba"/><stop offset=".65" stop-color="#789c9e"/><stop offset="1" stop-color="#547b82"/></linearGradient><linearGradient id="sand" x2=".2" y2="1"><stop stop-color="#e3ded0"/><stop offset=".37" stop-color="#d9d0b1"/><stop offset="1" stop-color="#c9c29e"/></linearGradient><pattern id="grid" width="76" height="76" patternUnits="userSpaceOnUse"><path d="M76 0H0V76" stroke="#705f48" opacity=".1" fill="none"/></pattern><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="8"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".075"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter><clipPath id="land">${land}</clipPath><clipPath id="seaonly"><path fill-rule="evenodd" d="M0 0H1440V1000H0Z ${main.map(r=>r.path).join(' ')} ${wild} ${coastalRegions.map(r=>r.path).join(" ")}"/></clipPath></defs>
 <rect width="1440" height="1000" fill="url(#sea)"/><g clip-path="url(#seaonly)">${waves}</g>
 <g fill="#c0c4a7" stroke="#55797e" stroke-width="10" stroke-linejoin="round" opacity=".8">${land}</g><g fill="#e1d0a7" stroke="#9c9a7d" stroke-width="3" stroke-linejoin="round">${land}</g>
 <g clip-path="url(#land)"><rect width="1440" height="1000" fill="url(#sand)"/><path d="M 180 80 H 1060 L 1090 230 960 315 800 320 640 292 500 330 180 330Z" fill="#dfe1d8" opacity=".85"/>
@@ -35,4 +36,4 @@ ${hills}${fields}${m}${f}
 <g transform="translate(110 116)" stroke="#4d544b" fill="none"><circle r="54" stroke-width="1"/><circle r="43" stroke-width=".7"/><path d="M0 -69 8 -7 69 0 8 7 0 69 -8 7 -69 0 -8 -7Z" fill="#d9d1ae" stroke-width="1.5"/><path d="M0 -69 0 0 -8 -7Z M69 0 0 0 8 -7Z M0 69 0 0 8 7Z M-69 0 0 0 -8 7Z" fill="#4d544b"/><path d="M-35 -35 35 35 M35 -35 -35 35" stroke-width=".9"/><text y="-77" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#46534d" stroke="none">N</text><text y="88" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#46534d" stroke="none">S</text></g>
 <g transform="translate(105 900)" font-family="Georgia, serif" fill="#38555a"><text font-size="16" letter-spacing="2">CALDERION</text><path d="M0 15H126 M0 10v10 M63 10v10 M126 10v10" stroke="#38555a" fill="none"/><text y="37" font-size="11" letter-spacing="1">CARTOGRAPHIC ARCHIVE</text></g>
 </svg>`;
-fs.writeFileSync(__dirname+'/assets/calderion-terrain.svg',svg);
+fs.writeFileSync(__dirname+'/calderion-terrain.svg',svg);

@@ -1693,7 +1693,7 @@ html,body{background:#05080c}
 <section id="atlasScene" class="atlas-scene" hidden aria-label="칼데리온 세계 지도">
   <header class="atlas-header"><div><p class="atlas-kicker">THE OATH OF WHITE NIGHT · WORLD ARCHIVE</p><h1><img class="ink-title" src="assets/archive-art/heading-calderion.webp" alt="CALDERION"><span>칼데리온 대륙</span></h1></div><div class="atlas-actions" aria-label="지도 확대 조절"><button id="mapZoomOut" type="button" aria-label="지도 축소">−</button><span id="mapZoom" aria-live="polite">100%</span><button id="mapZoomIn" type="button" aria-label="지도 확대">+</button><button id="mapReset" type="button">초기화</button></div></header>
   <div class="atlas-sheet">
-    <div class="atlas-viewport" id="mapViewport"><svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" aria-label="상호작용 지도"><image id="atlasTerrain" width="1440" height="1000" pointer-events="none"/><image id="atlasIllustration" x="0" y="0" width="1440" height="1000" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/port-atlas.webp"/><image id="atlasNorthernDetail" x="179.15265635507734" y="70.88846880907373" width="895.7632817753866" height="245.74669187145557" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/map-northern-detail.webp"/><image id="atlasEasternHighlands" x="716.6106254203094" y="85.06616257088847" width="673.0329522528581" height="661.625708884688" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/map-eastern-highlands.webp"/><g class="atlas-cardinals" aria-label="방위: 북쪽 N, 동쪽 E, 남쪽 S, 서쪽 W" pointer-events="none"><text x="110" y="27">N</text><text x="204" y="112">E</text><text x="110" y="220">S</text><text x="26" y="112">W</text></g><g id="atlasTerritories"></g><g id="atlasBuildings"></g><g id="atlasLabels"></g><g id="atlasCrests"></g></svg>
+    <div class="atlas-viewport" id="mapViewport"><svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" aria-label="상호작용 지도"><image id="atlasTerrain" width="1440" height="1000" pointer-events="none"/><image id="atlasIllustration" x="0" y="0" width="1440" height="1000" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/port-atlas.webp"/><image id="atlasNorthernDetail" x="179.15265635507734" y="70.88846880907373" width="895.7632817753866" height="245.74669187145557" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/map-northern-detail.webp"/><image id="atlasEasternHighlands" x="716.6106254203094" y="85.06616257088847" width="673.0329522528581" height="661.625708884688" preserveAspectRatio="none" pointer-events="none" aria-hidden="true" href="assets/archive-art/map-eastern-highlands.webp"/><defs><clipPath id="sanctiaCoastClip"><path d="M 812 830 L 839 816 864 816 883 830 889 850 884 870 865 882 872 903 854 914 849 938 825 951 797 940 777 949 753 933 760 914 749 901 770 888 794 884 808 883 812 860 Z"/></clipPath></defs><g id="sanctiaCoast" pointer-events="none" aria-hidden="true"><path d="M 864 816 L 883 830 889 850 884 870 865 882 872 903 854 914 849 938 825 951 797 940 777 949 753 933 760 914 749 901 770 888 794 884 808 883 812 860 812 830" fill="none" stroke="#253e3d" stroke-width="10" stroke-linejoin="round" opacity=".52" transform="translate(1 4)"/><path d="M 812 830 L 839 816 864 816 883 830 889 850 884 870 865 882 872 903 854 914 849 938 825 951 797 940 777 949 753 933 760 914 749 901 770 888 794 884 808 883 812 860 Z" fill="#c9a66d"/><image href="assets/archive-art/port-atlas.webp" x="230" y="380" width="1440" height="1000" preserveAspectRatio="none" clip-path="url(#sanctiaCoastClip)"/><path d="M 864 816 L 883 830 889 850 884 870 865 882 872 903 854 914 849 938 825 951 797 940 777 949 753 933 760 914 749 901 770 888 794 884 808 883 812 860 812 830" fill="none" stroke="#72502e" stroke-width="5.8" stroke-linejoin="round"/><path d="M 864 816 L 883 830 889 850 884 870 865 882 872 903 854 914 849 938 825 951 797 940 777 949 753 933 760 914 749 901 770 888 794 884 808 883 812 860 812 830" fill="none" stroke="#e3bf84" stroke-width="1.9" stroke-linejoin="round" opacity=".75"/><path d="M 827 869 L 876 837" fill="none" stroke="#8b744f" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7"/></g><g class="atlas-cardinals" aria-label="방위: 북쪽 N, 동쪽 E, 남쪽 S, 서쪽 W" pointer-events="none"><text x="110" y="27">N</text><text x="204" y="112">E</text><text x="110" y="220">S</text><text x="26" y="112">W</text></g><g id="atlasTerritories"></g><g id="atlasBuildings"></g><g id="atlasLabels"></g><g id="atlasCrests"></g></svg>
       <div class="atlas-help" id="atlasHelp" role="status"><strong id="mapInfoTitle">영토와 지명 탐색</strong><p id="mapInfoText">문장을 누르면 가문을 열람할 수 있습니다. 영토나 지명 위에 커서를 올리거나 탭하세요.</p><p class="crest-detail-hint" id="crestDetailHint" hidden>같은 문장을 한 번 더 누르면 상세 기록을 열람합니다.</p></div>
     </div>
     <footer class="atlas-footer-area"><nav class="atlas-pagination archive-page-controls" aria-label="책 페이지 이동"><button type="button" id="mapPrev" data-map-nav>‹ 목차</button><button type="button" id="mapNext" data-map-nav>등장인물 ›</button></nav><div class="atlas-book-footer"><span data-page-key="map-left"></span><span data-page-key="map-right"></span></div></footer>
@@ -2439,19 +2439,20 @@ const ATLAS = {
     {id:"marenos",name:"마레노스 공작령",en:"The Duchy of Marenos",house:"The Ducal House of Marenos",color:"#002366",crest:[400,698],label:[400,774],path:"M 274 579 L 343 603 400 568 476 570 515 541 560 553 625 589 604 645 622 710 567 754 577 809 525 843 473 817 434 855 373 829 324 855 290 811 250 801 263 747 226 706 246 664 219 635 Z",motto:"푸른 바다의 수호자",seat:"마레노스성 (Castle of Marenos)",economy:"해상무역, 조선업, 어업, 항만업",history:"헤스페리아 해의 교역로를 개척하며 성장한 해양 귀족 가문.",politics:"제국 해군과 해양 질서를 통솔하는 군사·경제 세력.",members:[["레오넬 폰 마레노스","현 마레노스 공작","leonel"]],tip:"제국 서남부의 해상무역과 조선업, 항만 산업의 중심지."},
     {id:"blanche",name:"블랑셰 백작령",en:"The County of Blanche",house:"The Comital House of Blanche",color:"#8D7CA9",crest:[667,717],label:[667,780],path:"M 625 589 L 691 555 758 575 755 635 787 683 753 741 780 789 721 830 670 807 621 834 577 809 567 754 622 710 604 645 Z",motto:"남부의 향기",seat:"블랑셰 저택 (Manor of Blanche)",economy:"약초, 향료, 라벤더, 양봉",history:"약초와 향료 생산으로 이름을 알렸으나 점차 가세가 기울었다.",politics:"옛 명맥을 유지하는 몰락 귀족 가문.",members:[["블랑셰 백작","가주"],["세레나 폰 블랑셰","백작영애 · 원작 여주인공","serena"]],tip:"온화한 기후를 지닌 남부의 중소 영지. 약초와 향료를 생산한다."},
     {id:"valtern",name:"발테른 공작령",en:"The Duchy of Valtern",house:"The Ducal House of Valtern",color:"#28583F",crest:[885,710],label:[885,786],path:"M 758 575 L 815 528 882 582 948 620 1010 592 1073 618 1050 676 1097 720 1060 768 1086 812 1029 847 983 823 931 858 876 837 827 869 780 789 753 741 787 683 755 635 Z",motto:"풍요의 백록",seat:"발테른성 (Castle of Valtern)",economy:"농업, 목축업, 과수원, 수운, 관개시설",history:"황실과 혼인 관계를 맺어 온 유서 깊은 공작가.",politics:"경제 기반과 황실 방계 혈통을 지닌 제국의 명문가.",members:[["발테른 공작","현 가주"],["발테른 공작부인","가주 배우자"],["에드리안 폰 발테른","장남 · 후계자","adrian"]],tip:"에르노스 대하의 관개수로와 비옥한 평야를 기반으로 농업과 목축업이 발달하였다."},
-    {id:"arvelos",name:"아르벨로스 공화국",en:"The Republic of Arvelos",house:"The House of Contini",color:"#D5B25E",crest:[1137,878],label:[1137,945],path:"M 1015 890 L 1064 864 1109 879 1158 852 1206 864 1248 896 1288 918 1250 952 1207 940 1160 976 1114 952 1072 972 1045 935 1002 926 Z",motto:"자유와 번영",seat:"수도 아르벨로스 (Arvelos)",economy:"중계무역, 금융, 조선업, 유리공예, 해상보험",history:"아우렐리아 내해의 상업도시들이 성장하며 형성된 공화국.",politics:"귀족공화정. 도제, 대평의회, 원로원을 두며 해상교역과 금융에 영향력을 지닌다.",members:[["도제","국가원수"],["페를라 콘티니","원로원 의원 · 콘티니 가문","perla"]],tip:"아우렐리아 내해에 자리한 해상 상업 공화국. 수도는 아르벨로스이다.",familyCrest:"contini"}
+    {id:"arvelos",name:"아르벨로스 공화국",en:"The Republic of Arvelos",house:"The House of Contini",color:"#D5B25E",crest:[1137,878],label:[1137,945],path:"M 1015 890 L 1064 864 1109 879 1158 852 1206 864 1248 896 1288 918 1250 952 1207 940 1160 976 1114 952 1072 972 1045 935 1002 926 Z",motto:"자유와 번영",seat:"수도 아르벨로스 (Arvelos)",economy:"중계무역, 금융, 조선업, 유리공예, 해상보험",history:"아우렐리아 내해의 상업도시들이 성장하며 형성된 공화국.",politics:"귀족공화정. 도제, 대평의회, 원로원을 두며 해상교역과 금융에 영향력을 지닌다.",members:[["도제","국가원수"],["페를라 콘티니","원로원 의원 · 콘티니 가문","perla"]],tip:"아우렐리아 내해에 자리한 해상 상업 공화국. 수도는 아르벨로스이다.",familyCrest:"contini"},
+    {"id":"sanctia","name":"산크티아 교황령","en":"The Papal States of Sanctia","house":"The Holy See","color":"#C6A45F","crest":[819,885],"crestSize":108,"label":[798,943],"path":"M 827 869 L 876 837 L 889 850 884 870 865 882 872 903 854 914 849 938 825 951 797 940 777 949 753 933 760 914 749 901 770 888 794 884 808 883 Z","crestAsset":"assets/crests/sanctia.svg","seat":"교황청 · 성기사단 본부","economy":"영지 수입, 신전 소유 재산, 헌금·기부, 순례 관련 수입","history":"대륙 신앙의 중심지. 신전·수도원·종교교육기관·순례지가 발달하였다.","politics":"선출제 신정군주국. 교황 요한 24세가 통치하며 독자적인 영토·행정·재정·외교권을 보유한다.","members":[["요한 24세 (Joannes XXIV)","교황 · 산크티아 교황령 군주"],["추기경단","교황 선출 · 종교정책 심의 및 자문"],["성기사단장","교황 직속 성기사단의 최고책임자"],["유리안","아스테르 제국 대신관","yurian"]],"tip":"아우렐리아 내해로 돌출된 대륙 반도의 독립 신정국가. 교황청과 성기사단 본부가 자리한다.","institutions":[["교황청 (Holy See)","국경을 초월하는 신전 조직의 최고 종교기관. 교리·종교법·종교정책·고위 성직자 인사·종교 외교를 관장한다. 추기경단이 교황을 선출한다. 성직 체계는 교황·추기경·대신관·대주교·주교·신관·부제·수련 성직자로 이어진다. 각국 대신전은 위임된 관할권 내에서 자율적으로 운영되며 신성재판은 세속 사법권과 구분된다."],["성기사단 (Holy Order of Knights)","신앙 수호와 성지·순례자 보호, 구휼 및 마수 재난 대응을 담당하는 교황 직속 종교군사조직. 교황 → 성기사단장(Grand Master) → 각국 사령관(Commander) → 성기사 → 종기사의 별도 지휘계통을 둔다. 타국 영토의 군사 활동은 해당 국가와의 협약에 따르며 대신관과 사령관은 협력 관계이다."],["신전의 상징","신성력은 백금색으로 발현된다. 성직 예복은 백색 바탕에 백금색 장식과 금색 십자가를 사용한다."],["성기사단의 상징과 표어","에보니 방패 위 금색 십자 파테(Cross Pattée). 은빛 갑주, 에보니 망토 및 타바드. Non nobis, Domine, non nobis, sed nomini tuo da gloriam. — 우리에게가 아니라, 주여, 우리에게가 아니라, 당신의 이름에 영광을 돌리소서."]]}
   ],
   places:[
     {id:"north",x:455,y:152,name:"북부 산맥",en:"The Northern Mountains",tip:"대륙 북부의 거대한 산맥. 만년설과 풍부한 광물자원으로 알려져 있으며 남동쪽으로 아르덴 산맥과 이어진다.",type:"mountain"},
     {id:"solea",x:525,y:331,name:"솔레아 대하",en:"The Great River of Solea",tip:"북부 산맥에서 발원하여 황도 루미나르와 로젠하임을 지나 헤스페리아 해로 흘러든다. 북부에서는 '설원의 눈물'이라 부른다.",type:"river"},
     {id:"tower",x:816,y:349,name:"마탑 · 마법 아카데미",en:"Magic Tower & Academy",tip:"마탑과 마법 아카데미. 마법 연구와 교육의 중심지로, 마탑은 독립적인 권위를 지닌다.",type:"site",icon:"tower"},
-    {id:"temple",x:792,y:459,name:"대신전",en:"Grand Temple",tip:"대신관이 주재하는 신전의 중심지. 신전은 황실과 별개의 독립 세력이다.",type:"site",icon:"temple"},
+    {id:"temple",x:792,y:459,name:"루미나르 대신전",en:"Grand Temple of Luminar",mapName:"대신전",mapEn:"Grand Temple",tip:"아스테르 제국 신전 조직의 중심기관. 대신관 유리안이 관할하며 산크티아 교황청의 교리와 종교정책을 따르되 제국 내 행정·구휼·신성재판 및 외교를 자율적으로 수행한다.",type:"site",icon:"temple"},
     {id:"border",x:1100,y:525,name:"동부 국경",en:"Eastern Frontier",tip:"아르덴 변경백령과 베르카인 왕국이 맞닿는 국경.",type:"border"},
     {id:"arden-range",x:1033,y:260,name:"아르덴 산맥",en:"The Arden Mountains",tip:"북부 산맥에서 남동쪽으로 뻗어 검은 숲의 고지대로 이어지는 산계. 산지에는 광물 자원이 풍부하다.",type:"mountain"},
     {id:"black",x:1136,y:641,name:"검은 숲",en:"The Black Forest",tip:"아르덴 산맥에서 이어지는 울창한 고지대의 숲. 이곳에서 발원한 에르노스 대하는 발테른 평야로 흘러간다.",redaction:"■■■",type:"forest"},
     {id:"ernos",x:770,y:600,name:"에르노스 대하",en:"The Great River of Ernos",tip:"아르덴 산계에서 이어지는 검은 숲의 고지대에서 발원하여 발테른 평야와 마레노스를 거쳐 헤스페리아 해로 흐른다. 유역에는 대운하와 수로가 발달하였다.",type:"river"},
     {id:"hesperia",x:115,y:735,name:"헤스페리아 해",en:"Sea of Hesperia",tip:"칼데리온 대륙 서부와 서남부에 펼쳐진 바다. 마레노스의 주요 해상교역로가 위치한다.",type:"sea"},
-    {id:"aurelia",x:886,y:938,name:"아우렐리아 내해",en:"Inland Sea of Aurelia",tip:"아르벨로스 공화국이 자리한 내해. 주요 해상 중계무역로이다.",type:"sea"}
+    {id:"aurelia",x:1282,y:796,name:"아우렐리아 내해",en:"Inland Sea of Aurelia",tip:"아르벨로스 공화국과 산크티아 교황령 반도가 자리한 내해. 해상 중계무역과 순례로의 중심이다.",type:"sea"}
   ],
   people:{
     luciel:["루시엘 폰 아스테르","Luciel von Aster","황태자","아스테르 황실의 장남이자 공식 황위 계승자.","아스테르","사파이어"],
@@ -2463,7 +2464,7 @@ const ATLAS = {
     ilona:["일로나 바토리","Ilona Báthory","외교대신","베르카인 왕실 방계. 아스테르 상주 특명전권대사.","바토리","페리도트"],
     perla:["페를라 콘티니","Perla Contini","원로원 의원","아르벨로스 공화국 원로원에서 정책 심의와 의결을 담당한다.","콘티니","진주"],
     edwin:["에드윈 폰 크노펠","Edwin von Knopfel","마탑주","마탑의 수장이자 마법학자.","마탑","자수정"],
-    yurian:["유리안","Yurian","대신관","신전의 수장. 신성재판과 구휼을 관장한다.","신전","임페리얼 토파즈"]
+    yurian:["유리안","Yurian","아스테르 제국 대신관","루미나르 대신전 및 제국 신전 조직의 최고행정책임자.","루미나르 대신전","임페리얼 토파즈"]
   }
 };
 
@@ -2519,7 +2520,7 @@ function setActiveRegion(id){
   activeRegion=id;
   document.querySelectorAll('.atlas-territory').forEach(el=>el.classList.toggle('is-active',el.dataset.region===id));
 }
-const ATLAS_UPPER_INFO_REGIONS=new Set(['marenos','blanche','valtern','arvelos']);
+const ATLAS_UPPER_INFO_REGIONS=new Set(['marenos','blanche','valtern','arvelos','sanctia']);
 function positionAtlasInfo(item,regionId){
   const upper=ATLAS_UPPER_INFO_REGIONS.has(regionId)||item?.id==='black';
   mapHelp.classList.toggle('is-upper',upper);
@@ -2658,12 +2659,12 @@ function initAtlas(){
     }
   }
   for(const p of ATLAS.places){
-    const l=label(labels,p.x,p.y,p.name,p.en,p.type,p.icon);bindInfo(l,p,null);
+    const l=label(labels,p.x,p.y,p.mapName||p.name,p.mapEn||p.en,p.type,p.icon);bindInfo(l,p,null);
   }
   for(const r of ATLAS.regions){
-    const [x,originalY]=r.crest,size=r.id==='blanche'?122:142,y=originalY-(size-(r.id==='blanche'?102:118))/2;
+    const [x,originalY]=r.crest,size=r.crestSize||(r.id==='blanche'?122:142),y=r.crestSize?originalY:originalY-(size-(r.id==='blanche'?102:118))/2;
     const g=registerAtlasMarker(S('g',{class:'atlas-crest','data-region':r.id,transform:`translate(${x} ${y})`,tabindex:'0',role:'button','aria-label':r.name+' 문장 정보 및 상세 페이지'}),x,y,'art');
-    g.append(S('rect',{x:-size/2-4,y:-size/2-4,width:size+8,height:size+8,rx:8,fill:'transparent'}),S('image',{href:archiveAsset('assets/crests/map/'+r.id+'.webp'),x:-size/2,y:-size/2,width:size,height:size,preserveAspectRatio:'xMidYMid meet'}));
+    g.append(S('rect',{x:-size/2-4,y:-size/2-4,width:size+8,height:size+8,rx:8,fill:'transparent'}),S('image',{href:r.crestAsset||archiveAsset('assets/crests/map/'+r.id+'.webp'),x:-size/2,y:-size/2,width:size,height:size,preserveAspectRatio:'xMidYMid meet'}));
     crests.append(g);bindInfo(g,r,r.id,()=>showHouse(r.id));
   }
   renderMapState();
@@ -2774,19 +2775,27 @@ function showHouse(id){
  const r=ATLAS.regions.find(r=>r.id===id);if(!r)return;
  selectedHouse=id;setHidden(mapScene,true);setHidden(characterScene,true);setHidden(detailScene,false);currentPage='house';gestureStart=null;
  const root=document.getElementById('detailContent');root.replaceChildren();
- const familyName={aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국'}[id];
- const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:archiveAsset('assets/crests/detail/'+id+'.webp'),alt:r.name+' 문장'}));
- const intro=H('div');intro.append(H('p',{class:'english'},['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},r.en),H('p',{class:'motto'},'“'+r.motto+'”'));
+ const familyName={aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국',sanctia:'산크티아 교황령'}[id];
+ const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:r.crestAsset||archiveAsset('assets/crests/detail/'+id+'.webp'),alt:r.name+(r.id==='sanctia'?' 신전 상징':' 문장')}));
+ const intro=H('div');intro.append(H('p',{class:'english'},['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},r.en));
+ if(r.motto)intro.append(H('p',{class:'motto'},'“'+r.motto+'”'));
+ if(id==='sanctia')intro.append(H('p',{class:'motto'},'교황 요한 24세 · 독립 신정국가'));
  hero.append(intro);root.append(hero);
  const info=H('dl',{class:'house-info'});
- for(const [k,v] of [['본성·거처',r.seat],['영지·지리',r.tip],['경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],['가문 문구',r.motto]]){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
+ for(const [k,v] of [[id==='sanctia'?'주요 기관':'본성·거처',r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])]){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
  if(r.familyCrest){
   const family=H('div',{class:'family-inset'}),description=H('div');
   family.append(H('img',{src:archiveAsset('assets/crests/detail/'+r.familyCrest+'.webp'),alt:r.house+' 문장'}));
   description.append(H('strong',{},r.house),H('p',{},id==='verkain'?'바토리 왕가 · 현 왕조의 가문 문장':'콘티니 가문 · 공화국의 유력 정치·상업 가문'));
   family.append(description);root.append(family);
  }
- root.append(H('h2',{class:'house-subtitle'},'가문 및 주요 인물'));
+ if(r.institutions){
+   const section=H('section',{class:'sanctia-institutions'});
+   section.append(H('h2',{class:'house-subtitle'},'신전 조직 및 상징'));
+   const list=H('dl',{class:'house-info'});
+   for(const [title,text] of r.institutions){const item=H('div');item.append(H('dt',{},title),H('dd',{},text));list.append(item);}section.append(list);root.append(section);
+ }
+ root.append(H('h2',{class:'house-subtitle'},id==='sanctia'?'주요 성직자 및 직책':'가문 및 주요 인물'));
  const members=H('div',{class:'house-members'});
  for(const [name,role,personId] of r.members){
   const card=H(personId?'button':'div',{class:'member-card',...(personId?{type:'button'}:{})});
@@ -2810,7 +2819,7 @@ if(document.fonts&&document.fonts.ready){
    All page numbers are assigned from the same ordered manifest. */
 const CHARACTER_ORDER = ['luciel','cailus','serena','rosalind','adrian','leonel','edwin','yurian','ilona','perla'];
 const CHARACTER_INDEX = [CHARACTER_ORDER.slice(0,4), CHARACTER_ORDER.slice(4)];
-const PREFERRED_HOUSE_ORDER = ['aster','frost','arden','rosenheim','valtern','blanche','marenos','verkain','arvelos'];
+const PREFERRED_HOUSE_ORDER = ['aster','frost','arden','rosenheim','valtern','blanche','marenos','verkain','arvelos','sanctia'];
 const HOUSE_ORDER = [...PREFERRED_HOUSE_ORDER, ...ATLAS.regions.map(r=>r.id).filter(id=>!PREFERRED_HOUSE_ORDER.includes(id))];
 const BOOK_PAGE_ORDER = [
   'toc', 'map-left', 'map-right',
@@ -2843,7 +2852,7 @@ const CHARACTER_PROFILES = {
   adrian: {short:'에드리안',age:25,height:189,appearance:'백발, 녹안',personality:'온화하고 세심하며 예의를 중시한다.',description:'발테른 공작가의 장남이자 후계자. 풍요로운 남부의 명문가를 대표하는 귀족으로, 차분하고 부드러운 태도로 알려져 있다.'},
   leonel: {short:'레오넬',age:29,height:190,appearance:'짙은 청색 머리, 푸른 눈',personality:'호쾌하고 친화적이며 현장 실무에 밝다.',description:'마레노스 공작가의 현 가주. 제국 해군과 헤스페리아 해의 해양 질서를 통솔하는 젊은 공작으로, 항해와 해상 교역에 능하다.'},
   edwin: {short:'에드윈',age:29,height:186,appearance:'은빛 장발, 보랏빛 눈',personality:'지적 호기심이 강하고 논리와 연구를 중시한다.',description:'마탑주이자 마도공학 분야의 마법학자. 제국력 840년, 26세의 나이에 마탑주에 취임하여 마탑의 연구와 운영을 맡고 있다.'},
-  yurian: {short:'유리안',age:31,height:187,appearance:'금빛 장발, 금안',personality:'온화하고 신중하며 책임감이 강하다.',description:'대신전의 대신관. 강한 신성력을 지녔으며 신성재판과 구휼을 관장한다. 신년 황실 알현에서 황제에 대한 축성을 집전한다.'},
+  yurian: {short:'유리안',age:31,height:187,appearance:'금빛 장발, 금안',personality:'온화하고 통찰력 있으며 자비와 책임을 중시한다.',description:'루미나르 대신전의 대신관. 평민 출신으로 산크티아 교황청의 종교정책 아래 제국 내 신전 행정·구휼·신성재판·외교를 총괄한다. 백금색 신성력으로 축복·정화·방호·치유를 행하며 백색 예복에 백금색 장식과 금색 십자가를 착용한다. 신년 및 건국 기념 황실 축성을 집전하고 재난 시 성기사단과 협력한다.'},
   ilona: {short:'일로나',age:29,height:163,appearance:'더스티 로즈빛 머리, 올리브 녹안',personality:'사교적이고 능숙하며 협상에 밝다.',description:'베르카인 왕국의 왕실 방계 출신 외교대신. 우아하고 절제된 태도로 왕국의 외교 관계와 교섭을 담당한다.'},
   perla: {short:'페를라',age:26,height:160,appearance:'갈색 머리, 회갈색 눈',personality:'이성적이고 꼼꼼하며 원칙을 중시한다.',description:'아르벨로스 공화국의 원로원 의원. 콘티니 가문의 출신으로 원로원에서 정책의 실무적인 심의와 의결을 담당한다.'},
 };

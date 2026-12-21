@@ -76,13 +76,13 @@ function initAtlas(){
     bindInfo(lg,r,r.id);
   }
   for(const p of ATLAS.places){
-    const name=p.small?'솔레아 대하':p.name;
-    const l=label(labels,p.x,p.y,name,p.small?'Solea':p.en,p.type,p.icon);bindInfo(l,p,null);
+    const name=p.small?'솔레아 대하':p.mapName||p.name;
+    const l=label(labels,p.x,p.y,name,p.small?'Solea':p.mapEn||p.en,p.type,p.icon);bindInfo(l,p,null);
   }
   for(const r of ATLAS.regions){
-    const [x,y]=r.crest,size=r.id==='blanche'?102:118;
+    const [x,y]=r.crest,size=r.crestSize||(r.id==='blanche'?102:118);
     const g=S('g',{class:'atlas-crest',transform:`translate(${x} ${y})`,tabindex:'0',role:'button','aria-label':r.name+' 문장 상세 페이지'});
-    g.append(S('rect',{x:-size/2-4,y:-size/2-4,width:size+8,height:size+8,rx:8,fill:'transparent'}),S('image',{href:'assets/crests/map/'+r.id+'.webp',x:-size/2,y:-size/2,width:size,height:size,preserveAspectRatio:'xMidYMid meet'}));
+    g.append(S('rect',{x:-size/2-4,y:-size/2-4,width:size+8,height:size+8,rx:8,fill:'transparent'}),S('image',{href:r.crestAsset||'assets/crests/map/'+r.id+'.webp',x:-size/2,y:-size/2,width:size,height:size,preserveAspectRatio:'xMidYMid meet'}));
     crests.append(g);bindInfo(g,r,r.id,()=>showHouse(r.id));
   }
   document.getElementById('mapInfoClose').addEventListener('click',clearAtlasInfo);
@@ -182,19 +182,27 @@ function showHouse(id){
  const r=ATLAS.regions.find(r=>r.id===id);if(!r)return;
  selectedHouse=id;setHidden(mapScene,true);setHidden(characterScene,true);setHidden(detailScene,false);currentPage='house';gestureStart=null;
  const root=document.getElementById('detailContent');root.replaceChildren();
- const familyName={aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국'}[id];
- const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:'assets/crests/'+id+'.png',alt:r.name+' 문장'}));
- const intro=H('div');intro.append(H('p',{class:'english'},['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},r.en),H('p',{class:'motto'},'“'+r.motto+'”'));
+ const familyName={aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국',sanctia:'산크티아 교황령'}[id];
+ const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:r.crestAsset||'assets/crests/'+id+'.png',alt:r.name+(r.id==='sanctia'?' 신전 상징':' 문장')}));
+ const intro=H('div');intro.append(H('p',{class:'english'},['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},r.en));
+ if(r.motto)intro.append(H('p',{class:'motto'},'“'+r.motto+'”'));
+ if(id==='sanctia')intro.append(H('p',{class:'motto'},'교황 요한 24세 · 독립 신정국가'));
  hero.append(intro);root.append(hero);
  const info=H('dl',{class:'house-info'});
- for(const [k,v] of [['본성·거처',r.seat],['영지·지리',r.tip],['경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],['가문 문구',r.motto]]){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
+ for(const [k,v] of [[id==='sanctia'?'주요 기관':'본성·거처',r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])]){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
  if(r.familyCrest){
   const family=H('div',{class:'family-inset'}),description=H('div');
   family.append(H('img',{src:'assets/crests/'+r.familyCrest+'.png',alt:r.house+' 문장'}));
   description.append(H('strong',{},r.house),H('p',{},id==='verkain'?'바토리 왕가 · 현 왕조의 가문 문장':'콘티니 가문 · 공화국의 유력 정치·상업 가문'));
   family.append(description);root.append(family);
  }
- root.append(H('h2',{class:'house-subtitle'},'가문 및 주요 인물'));
+ if(r.institutions){
+   const section=H('section',{class:'sanctia-institutions'});
+   section.append(H('h2',{class:'house-subtitle'},'신전 조직 및 상징'));
+   const list=H('dl',{class:'house-info'});
+   for(const [title,text] of r.institutions){const item=H('div');item.append(H('dt',{},title),H('dd',{},text));list.append(item);}section.append(list);root.append(section);
+ }
+ root.append(H('h2',{class:'house-subtitle'},id==='sanctia'?'주요 성직자 및 직책':'가문 및 주요 인물'));
  const members=H('div',{class:'house-members'});
  for(const [name,role,personId] of r.members){
   const card=H(personId?'button':'div',{class:'member-card',...(personId?{type:'button'}:{})});
