@@ -183,18 +183,24 @@ function showHouse(id){
  selectedHouse=id;setHidden(mapScene,true);setHidden(characterScene,true);setHidden(detailScene,false);currentPage='house';gestureStart=null;
  const root=document.getElementById('detailContent');root.replaceChildren();
  const familyName={aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국',sanctia:'산크티아 교황령'}[id];
- const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:r.crestAsset||'assets/crests/'+id+'.png',alt:r.name+(r.id==='sanctia'?' 신전 상징':' 문장')}));
+ const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:r.crestAsset||'assets/crests/'+id+'.png',alt:r.name+' 문장'}));
  const intro=H('div');intro.append(H('p',{class:'english'},['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},r.en));
  if(r.motto)intro.append(H('p',{class:'motto'},'“'+r.motto+'”'));
  if(id==='sanctia')intro.append(H('p',{class:'motto'},'교황 요한 24세 · 독립 신정국가'));
  hero.append(intro);root.append(hero);
  const info=H('dl',{class:'house-info'});
- for(const [k,v] of [[id==='sanctia'?'주요 기관':'본성·거처',r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])]){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
+ for(const [k,v] of [...(r.capital?[['수도',r.capital]]:[]),[id==='sanctia'?'주요 기관':'본성·거처',r.capital?'교황청 · 성기사단 본부':r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])]){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
  if(r.familyCrest){
   const family=H('div',{class:'family-inset'}),description=H('div');
   family.append(H('img',{src:'assets/crests/'+r.familyCrest+'.png',alt:r.house+' 문장'}));
   description.append(H('strong',{},r.house),H('p',{},id==='verkain'?'바토리 왕가 · 현 왕조의 가문 문장':'콘티니 가문 · 공화국의 유력 정치·상업 가문'));
   family.append(description);root.append(family);
+ }
+ if(r.sealAsset){
+  const seal=H('div',{class:'family-inset sanctia-seal'}),description=H('div');
+  seal.append(H('img',{src:r.sealAsset,alt:'산크티아 교황령의 백금색 인장',loading:'lazy'}));
+  description.append(H('strong',{},'교황령 인장'),H('p',{},'백금색 인장 · 금색 십자가 문장과 구분되는 공식 인장.'));
+  seal.append(description);root.append(seal);
  }
  if(r.institutions){
    const section=H('section',{class:'sanctia-institutions'});
