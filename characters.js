@@ -2,11 +2,11 @@
    All page numbers are assigned from the same ordered manifest. */
 const CHARACTER_ORDER = ['luciel','cailus','serena','rosalind','adrian','leonel','edwin','yurian','ilona','perla'];
 const CHARACTER_INDEX = [CHARACTER_ORDER.slice(0,4), CHARACTER_ORDER.slice(4)];
-const PREFERRED_HOUSE_ORDER = ['aster','frost','arden','rosenheim','valtern','blanche','marenos','verkain','arvelos','sanctia'];
+const PREFERRED_HOUSE_ORDER = ['aster','frost','arden','rosenheim','valtern','blanche','marenos','verkain','arvelos','sanctia','tower'];
 const HOUSE_ORDER = [...PREFERRED_HOUSE_ORDER, ...ATLAS.regions.map(r=>r.id).filter(id=>!PREFERRED_HOUSE_ORDER.includes(id))];
 const BOOK_PAGE_ORDER = [
   'toc', 'map-left', 'map-right',
-  ...HOUSE_ORDER.filter(id=>ATLAS.regions.some(r=>r.id===id)).map(id=>'house:'+id),
+  ...HOUSE_ORDER.filter(id=>id==='tower'||ATLAS.regions.some(r=>r.id===id)).map(id=>'house:'+id),
   ...CHARACTER_INDEX.map((_,i)=>'directory:'+i),
   ...CHARACTER_ORDER.map(id=>'person:'+id), 'timeline'
 ];

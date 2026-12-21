@@ -1704,7 +1704,7 @@ html,body{background:#05080c}
   </div>
   <p class="atlas-status" id="mapStatus" role="status">휠·두 손가락으로 확대 · 초기 상태에서 좌우로 페이지 이동</p>
 </section>
-<section id="atlasDetail" class="atlas-detail" hidden aria-label="국가 및 가문 상세 페이지"><header class="atlas-detail-top"><span>WORLD ARCHIVE · COAT OF ARMS</span></header><div id="detailContent" class="atlas-detail-content" tabindex="-1"></div><footer class="house-page-number archive-page-controls"><button type="button" id="detailBack">‹ 지도</button><span id="housePageNumber" class="folio-page-number"></span><span aria-hidden="true" class="house-spacer"></span></footer></section>
+<section id="atlasDetail" class="atlas-detail" hidden aria-label="국가 및 가문 상세 페이지"><header class="atlas-detail-top"><span>WORLD ARCHIVE · COAT OF ARMS</span></header><div id="detailContent" class="atlas-detail-content" tabindex="-1"></div><footer class="house-page-number archive-page-controls"><button type="button" id="detailBack">‹ 지도</button><span id="housePageNumber" class="folio-page-number"></span><button type="button" id="detailNext" hidden>마탑 ›</button><span aria-hidden="true" id="detailSpacer" class="house-spacer"></span></footer></section>
 <section id="characterScene" class="character-scene" hidden aria-label="등장인물">
   <div class="character-volume">
   <div id="characterContent" class="character-book" aria-label="등장인물 책장" tabindex="-1"></div>
@@ -2449,7 +2449,7 @@ const ATLAS = {
   places:[
     {id:"north",x:455,y:152,name:"북부 산맥",en:"The Northern Mountains",tip:"대륙 북부의 거대한 산맥. 만년설과 풍부한 광물자원으로 알려져 있으며 남동쪽으로 아르덴 산맥과 이어진다.",type:"mountain"},
     {id:"solea",x:525,y:331,name:"솔레아 대하",en:"The Great River of Solea",tip:"북부 산맥에서 발원하여 황도 루미나르와 로젠하임을 지나 헤스페리아 해로 흘러든다. 북부에서는 '설원의 눈물'이라 부른다.",type:"river"},
-    {id:"tower",x:816,y:349,name:"마탑 · 마법 아카데미",en:"Magic Tower & Academy",tip:"마탑과 마법 아카데미. 마법 연구와 교육의 중심지로, 마탑은 독립적인 권위를 지닌다.",type:"site",icon:"tower"},
+    {id:"tower",x:816,y:349,name:"마탑 · 마법 아카데미",en:"Magic Tower & Academy",tip:"마탑과 마법 아카데미. 마법 연구와 교육의 중심지로, 마탑은 독립적인 권위를 지닌다.",type:"site",icon:"tower",detail:{"house":"Magic Tower & Academy","seat":"황도 루미나르","history":"마탑은 마법 연구를, 마법 아카데미는 마법 교육과 학술 연구를 담당한다.","politics":"마탑은 황실·제후·신전과 구분되는 독립적 권위를 지닌다.","economy":"마법 연구 · 마도공학 · 마법 교육","institutions":[["마탑 직급 체계","마탑주 → 수석 마법사 → 연구책임자 → 마법사·연구원 → 수련생"],["학문 분야","마법이론(마력학 포함), 마도공학, 원소마법, 연금술, 마수학, 결계학, 고대마법학"]],"members":[["에드윈 폰 크노펠","마탑주 · 마도공학 · 보랏빛 마력","edwin","edwin.webp","은빛 장발 · 보랏빛 눈"],["클라라 폰 하르트","수석 마법사 · 결계학 · 호박색 마력",null,"clara.webp","딥 플럼 머리 · 호박색 눈"],["펠릭스 폰 린데","연구책임자 · 마법이론(마력학) · 청록색 마력",null,"felix.webp","애쉬 베이지 브라운 머리 · 청록색 눈"],["발타자르 폰 베르크","아카데미 학장 · 고대마법학 · 청동빛 마력",null,"balthasar.webp","회백색 머리 · 짙은 갈색 눈"],["세실리아 레러","아카데미 수석 교수 · 마수학 · 회녹색 마력",null,"cecilia.webp","애쉬 브라운 머리 · 회녹색 눈"]]}},
     {id:"temple",x:792,y:459,name:"루미나르 대신전",en:"Grand Temple of Luminar",mapName:"대신전",mapEn:"Grand Temple",tip:"아스테르 제국 신전 조직의 중심기관. 대신관 유리안이 관할하며 산크티아 교황청의 교리와 종교정책을 따르되 제국 내 행정·구휼·신성재판 및 외교를 자율적으로 수행한다.",type:"site",icon:"temple"},
     {id:"border",x:1100,y:525,name:"동부 국경",en:"Eastern Frontier",tip:"아르덴 변경백령과 베르카인 왕국이 맞닿는 국경.",type:"border"},
     {id:"arden-range",x:1033,y:260,name:"아르덴 산맥",en:"The Arden Mountains",tip:"북부 산맥에서 남동쪽으로 뻗어 검은 숲의 고지대로 이어지는 산계. 산지에는 광물 자원이 풍부하다.",type:"mountain"},
@@ -2549,7 +2549,8 @@ function showInfo(item,regionId=null,pin=false,crest=false){
   const infoText=document.getElementById('mapInfoText');
   infoText.textContent=item.tip;
   if(item.redaction)infoText.append(H('span',{class:'atlas-redaction','aria-label':'검열된 기록'},item.redaction));
-  document.getElementById('crestDetailHint').hidden=!preview;
+  const hint=document.getElementById('crestDetailHint');hint.hidden=!preview;
+  hint.textContent=item.id==='tower'?'같은 마탑을 한 번 더 누르면 상세 기록을 열람합니다.':'같은 문장을 한 번 더 누르면 상세 기록을 열람합니다.';
   document.querySelectorAll('.atlas-crest').forEach(el=>el.classList.toggle('is-preview',preview&&el.dataset.region===regionId));
   mapHelp.classList.add('is-visible');
   visibleAtlasInfo={item,regionId};
@@ -2663,7 +2664,7 @@ function initAtlas(){
     }
   }
   for(const p of ATLAS.places){
-    const l=label(labels,p.x,p.y,p.mapName||p.name,p.mapEn||p.en,p.type,p.icon);bindInfo(l,p,null);
+    const l=label(labels,p.x,p.y,p.mapName||p.name,p.mapEn||p.en,p.type,p.icon);bindInfo(l,p,null,p.id==='tower'?()=>showHouse('tower'):undefined);
   }
   for(const r of ATLAS.regions){
     const [x,originalY]=r.crest,size=r.crestSize||(r.id==='blanche'?122:142),y=r.crestSize?originalY:originalY-(size-(r.id==='blanche'?102:118))/2;
@@ -2776,17 +2777,22 @@ window.addEventListener('pointercancel',e=>endPointer(e,true));
 mapSvg.addEventListener('click',()=>{if(performance.now()>=blockClickUntil)clearAtlasInfo();});
 function showHouse(id){
  if(archiveTurnActive())return;
- const r=ATLAS.regions.find(r=>r.id===id);if(!r)return;
- selectedHouse=id;setHidden(mapScene,true);setHidden(characterScene,true);setHidden(detailScene,false);currentPage='house';gestureStart=null;
+ const isTower=id==='tower';
+ const tower=isTower?ATLAS.places.find(p=>p.id==='tower'):null;
+ const r=isTower&&tower?{...tower,...tower.detail}:ATLAS.regions.find(r=>r.id===id);if(!r)return;
+ selectedHouse=id;
+ const next=document.getElementById('detailNext');next.hidden=!(id==='sanctia'||isTower);next.textContent=isTower?'등장인물 ›':'마탑 ›';document.getElementById('detailSpacer').hidden=!next.hidden;
+ document.querySelector('#atlasDetail .atlas-detail-top span').textContent=isTower?'WORLD ARCHIVE · MAGIC TOWER':'WORLD ARCHIVE · COAT OF ARMS';
+ setHidden(mapScene,true);setHidden(characterScene,true);setHidden(detailScene,false);currentPage='house';gestureStart=null;
  const root=document.getElementById('detailContent');root.replaceChildren();
- const familyName={aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국',sanctia:'산크티아 교황령'}[id];
- const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:r.crestAsset||archiveAsset('assets/crests/detail/'+id+'.webp'),alt:r.name+' 문장'}));
- const intro=H('div');intro.append(H('p',{class:'english'},['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},r.en));
+ const familyName={aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국',sanctia:'산크티아 교황령',tower:'마탑 · 마법 아카데미'}[id];
+ const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:isTower?archiveAsset('assets/archive-art/map-magic-tower.webp'):(r.crestAsset||archiveAsset('assets/crests/detail/'+id+'.webp')),alt:isTower?'마탑':r.name+' 문장'}));
+ const intro=H('div');intro.append(H('p',{class:'english'},['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},isTower?r.seat:r.en));
  if(r.motto)intro.append(H('p',{class:'motto'},'“'+r.motto+'”'));
  if(id==='sanctia')intro.append(H('p',{class:'motto'},'교황 요한 24세 · 독립 신정국가'));
  hero.append(intro);root.append(hero);
  const info=H('dl',{class:'house-info'});
- for(const [k,v] of [...(r.capital?[['수도',r.capital]]:[]),[id==='sanctia'?'주요 기관':'본성·거처',r.capital?'교황청 · 성기사단 본부':r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])]){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
+ for(const [k,v] of (isTower?[['위치',r.seat],['기관 개요',r.history],['주요 활동',r.economy],['정치적 위상',r.politics]]:[...(r.capital?[['수도',r.capital]]:[]),[id==='sanctia'?'주요 기관':'본성·거처',r.capital?'교황청 · 성기사단 본부':r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])])){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
  if(r.familyCrest){
   const family=H('div',{class:'family-inset'}),description=H('div');
   family.append(H('img',{src:archiveAsset('assets/crests/detail/'+r.familyCrest+'.webp'),alt:r.house+' 문장'}));
@@ -2801,17 +2807,18 @@ function showHouse(id){
  }
  if(r.institutions){
    const section=H('section',{class:'sanctia-institutions'});
-   section.append(H('h2',{class:'house-subtitle'},'신전 조직 및 상징'));
+   section.append(H('h2',{class:'house-subtitle'},isTower?'마탑 조직 및 전공':'신전 조직 및 상징'));
    const list=H('dl',{class:'house-info'});
    for(const [title,text] of r.institutions){const item=H('div');item.append(H('dt',{},title),H('dd',{},text));list.append(item);}section.append(list);root.append(section);
  }
- root.append(H('h2',{class:'house-subtitle'},id==='sanctia'?'주요 성직자 및 직책':'가문 및 주요 인물'));
+ root.append(H('h2',{class:'house-subtitle'},isTower?'마탑·아카데미 주요 인물':id==='sanctia'?'주요 성직자 및 직책':'가문 및 주요 인물'));
  const members=H('div',{class:'house-members'});
- for(const [name,role,personId,portrait] of r.members){
+ for(const [name,role,personId,portrait,appearance] of r.members){
   const card=H(personId?'button':'div',{class:'member-card'+(portrait?' member-card--portrait':''),...(personId?{type:'button'}:{})});
   const copy=portrait?H('div',{class:'member-card__copy'}):card;
   if(portrait){card.append(H('img',{class:'member-card__portrait',src:portrait,alt:name,loading:'lazy',width:'60',height:'60'}),copy);}
   copy.append(H('strong',{},name),H('span',{},role));
+  if(appearance)copy.append(H('small',{},appearance));
   if(personId){copy.append(H('small',{},'인물 상세 보기'));card.addEventListener('click',()=>showCharacters(personId,'house'));}
   members.append(card);
  }
@@ -2821,6 +2828,7 @@ function backFromHouse(){showAtlas();}
 window.addEventListener('resize',()=>{if(currentPage==='map')renderMapState();},{passive:true});
 atlasSingle.addEventListener('change',()=>{if(currentPage==='map')renderMapState();});
 document.getElementById('detailBack').addEventListener('click',backFromHouse);
+document.getElementById('detailNext').addEventListener('click',()=>{if(selectedHouse==='sanctia')showHouse('tower');else if(selectedHouse==='tower')showCharacters(null,'house');});
 initAtlas();
 if(document.fonts&&document.fonts.ready){
   document.fonts.ready.then(()=>{atlasRibbonsMeasured=false;if(currentPage==='map')measureAtlasRibbons();});
@@ -2831,11 +2839,11 @@ if(document.fonts&&document.fonts.ready){
    All page numbers are assigned from the same ordered manifest. */
 const CHARACTER_ORDER = ['luciel','cailus','serena','rosalind','adrian','leonel','edwin','yurian','ilona','perla'];
 const CHARACTER_INDEX = [CHARACTER_ORDER.slice(0,4), CHARACTER_ORDER.slice(4)];
-const PREFERRED_HOUSE_ORDER = ['aster','frost','arden','rosenheim','valtern','blanche','marenos','verkain','arvelos','sanctia'];
+const PREFERRED_HOUSE_ORDER = ['aster','frost','arden','rosenheim','valtern','blanche','marenos','verkain','arvelos','sanctia','tower'];
 const HOUSE_ORDER = [...PREFERRED_HOUSE_ORDER, ...ATLAS.regions.map(r=>r.id).filter(id=>!PREFERRED_HOUSE_ORDER.includes(id))];
 const BOOK_PAGE_ORDER = [
   'toc', 'map-left', 'map-right',
-  ...HOUSE_ORDER.filter(id=>ATLAS.regions.some(r=>r.id===id)).map(id=>'house:'+id),
+  ...HOUSE_ORDER.filter(id=>id==='tower'||ATLAS.regions.some(r=>r.id===id)).map(id=>'house:'+id),
   ...CHARACTER_INDEX.map((_,i)=>'directory:'+i),
   ...CHARACTER_ORDER.map(id=>'person:'+id), 'timeline'
 ];
@@ -3002,7 +3010,7 @@ function backFromCharacters(){
 function navigateCharacter(direction){
   if(currentPage!=='characters'||characterTurning||archiveTurnActive())return;
   const step=characterSpread.matches?2:1,start=currentCharacterSpreadStart(),target=start+direction*step;
-  if(target<0){finishCharacterTurn();showAtlas();return;}
+  if(target<0){finishCharacterTurn();if(characterOrigin==='house'&&characterReturnHouse==='tower')showHouse('tower');else showAtlas();return;}
   if(target>=CHARACTER_LEAVES.length){finishCharacterTurn();setHidden(characterScene,true);showChronicle();return;}
   goCharacterLeaf(target);
 }
@@ -3103,7 +3111,7 @@ function archiveNavigate(direction){
   case 'quote':if(forward)turnQuote(false);else closeBook();break;
   case 'toc':if(forward)showAtlas();else if(introWide.matches)closeBook();else turnQuote(true);break;
   case 'map':if(atlasIsInitial()){if(forward)showCharacters(null,'map');else hideAtlas();}break;
-  case 'house':if(forward)showCharacters(null,'map');else backFromHouse();break;
+  case 'house':if(forward&&selectedHouse==='sanctia')showHouse('tower');else if(!forward&&selectedHouse==='tower')showHouse('sanctia');else if(forward)showCharacters(null,selectedHouse==='tower'?'house':'map');else backFromHouse();break;
   case 'characters':navigateCharacter(direction);break;
   case 'chronicle':if(forward)showRear();else previousChronicle();break;
   case 'rear-cover':if(forward)rotateClosedBook(true);else openRear();break;

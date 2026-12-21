@@ -77,7 +77,7 @@ function initAtlas(){
   }
   for(const p of ATLAS.places){
     const name=p.small?'솔레아 대하':p.mapName||p.name;
-    const l=label(labels,p.x,p.y,name,p.small?'Solea':p.mapEn||p.en,p.type,p.icon);bindInfo(l,p,null);
+    const l=label(labels,p.x,p.y,name,p.small?'Solea':p.mapEn||p.en,p.type,p.icon);bindInfo(l,p,null,p.id==='tower'?()=>showHouse('tower'):undefined);
   }
   for(const r of ATLAS.regions){
     const [x,y]=r.crest,size=r.crestSize||(r.id==='blanche'?102:118);
@@ -179,17 +179,19 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight'){e.preventDefault();showCharacters(null,'map');}
 });
 function showHouse(id){
- const r=ATLAS.regions.find(r=>r.id===id);if(!r)return;
+ const isTower=id==='tower';
+ const tower=isTower?ATLAS.places.find(p=>p.id==='tower'):null;
+ const r=isTower&&tower?{...tower,...tower.detail}:ATLAS.regions.find(r=>r.id===id);if(!r)return;
  selectedHouse=id;setHidden(mapScene,true);setHidden(characterScene,true);setHidden(detailScene,false);currentPage='house';gestureStart=null;
  const root=document.getElementById('detailContent');root.replaceChildren();
- const familyName={aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국',sanctia:'산크티아 교황령'}[id];
- const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:r.crestAsset||'assets/crests/'+id+'.png',alt:r.name+' 문장'}));
- const intro=H('div');intro.append(H('p',{class:'english'},['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},r.en));
+ const familyName={aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국',sanctia:'산크티아 교황령',tower:'마탑 · 마법 아카데미'}[id];
+ const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:isTower?'assets/archive-art/map-magic-tower.webp':(r.crestAsset||'assets/crests/'+id+'.png'),alt:isTower?'마탑':r.name+' 문장'}));
+ const intro=H('div');intro.append(H('p',{class:'english'},['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},isTower?r.seat:r.en));
  if(r.motto)intro.append(H('p',{class:'motto'},'“'+r.motto+'”'));
  if(id==='sanctia')intro.append(H('p',{class:'motto'},'교황 요한 24세 · 독립 신정국가'));
  hero.append(intro);root.append(hero);
  const info=H('dl',{class:'house-info'});
- for(const [k,v] of [...(r.capital?[['수도',r.capital]]:[]),[id==='sanctia'?'주요 기관':'본성·거처',r.capital?'교황청 · 성기사단 본부':r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])]){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
+ for(const [k,v] of (isTower?[['위치',r.seat],['기관 개요',r.history],['주요 활동',r.economy],['정치적 위상',r.politics]]:[...(r.capital?[['수도',r.capital]]:[]),[id==='sanctia'?'주요 기관':'본성·거처',r.capital?'교황청 · 성기사단 본부':r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])])){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
  if(r.familyCrest){
   const family=H('div',{class:'family-inset'}),description=H('div');
   family.append(H('img',{src:'assets/crests/'+r.familyCrest+'.png',alt:r.house+' 문장'}));
@@ -204,17 +206,18 @@ function showHouse(id){
  }
  if(r.institutions){
    const section=H('section',{class:'sanctia-institutions'});
-   section.append(H('h2',{class:'house-subtitle'},'신전 조직 및 상징'));
+   section.append(H('h2',{class:'house-subtitle'},isTower?'마탑 조직 및 전공':'신전 조직 및 상징'));
    const list=H('dl',{class:'house-info'});
    for(const [title,text] of r.institutions){const item=H('div');item.append(H('dt',{},title),H('dd',{},text));list.append(item);}section.append(list);root.append(section);
  }
- root.append(H('h2',{class:'house-subtitle'},id==='sanctia'?'주요 성직자 및 직책':'가문 및 주요 인물'));
+ root.append(H('h2',{class:'house-subtitle'},isTower?'마탑·아카데미 주요 인물':id==='sanctia'?'주요 성직자 및 직책':'가문 및 주요 인물'));
  const members=H('div',{class:'house-members'});
- for(const [name,role,personId,portrait] of r.members){
+ for(const [name,role,personId,portrait,appearance] of r.members){
   const card=H(personId?'button':'div',{class:'member-card'+(portrait?' member-card--portrait':''),...(personId?{type:'button'}:{})});
   const copy=portrait?H('div',{class:'member-card__copy'}):card;
   if(portrait){card.append(H('img',{class:'member-card__portrait',src:portrait,alt:name,loading:'lazy',width:'60',height:'60'}),copy);}
   copy.append(H('strong',{},name),H('span',{},role));
+  if(appearance)copy.append(H('small',{},appearance));
   if(personId){copy.append(H('small',{},'인물 상세 보기'));card.addEventListener('click',()=>showCharacters(personId,'house'));}
   members.append(card);
  }
