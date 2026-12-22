@@ -542,6 +542,10 @@ button.member-card{cursor:pointer;transition:background .2s}button.member-card:h
 .member-card--portrait{flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;padding:9px 12px;min-height:75px}
 .member-card__portrait{display:block;flex:0 0 auto;width:60px;height:60px;object-fit:cover;object-position:center;border:1px solid #bba77c;box-sizing:border-box;background:#e3d5b8}
 .member-card__copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.member-card__portrait--unassigned{position:relative;overflow:hidden;background:#e9dfca;color:#9a896a}
+.member-card__portrait--unassigned::before,.member-card__portrait--unassigned::after{content:'';display:block;position:absolute;background:currentColor;opacity:.65;left:50%;transform:translateX(-50%)}
+.member-card__portrait--unassigned::before{width:30%;height:30%;top:17%;border-radius:50%}
+.member-card__portrait--unassigned::after{width:67%;height:43%;bottom:5%;border-radius:50% 50% 10% 10%}
 @media(max-width:650px){.member-card__portrait{width:52px;height:52px}.member-card--portrait{gap:9px;padding:8px 12px}}
 .family-inset{display:flex;align-items:center;gap:16px;padding:13px;background:#e3d5b8;border:1px solid #bba77c;margin-top:18px}
 .family-inset img{width:100px;height:112px;object-fit:contain}
@@ -2449,7 +2453,7 @@ const ATLAS = {
   places:[
     {id:"north",x:455,y:152,name:"북부 산맥",en:"The Northern Mountains",tip:"대륙 북부의 거대한 산맥. 만년설과 풍부한 광물자원으로 알려져 있으며 남동쪽으로 아르덴 산맥과 이어진다.",type:"mountain"},
     {id:"solea",x:525,y:331,name:"솔레아 대하",en:"The Great River of Solea",tip:"북부 산맥에서 발원하여 황도 루미나르와 로젠하임을 지나 헤스페리아 해로 흘러든다. 북부에서는 '설원의 눈물'이라 부른다.",type:"river"},
-    {id:"tower",x:816,y:349,name:"마탑 · 마법 아카데미",en:"Magic Tower & Academy",tip:"마탑과 마법 아카데미. 마법 연구와 교육의 중심지로, 마탑은 독립적인 권위를 지닌다.",type:"site",icon:"tower",detail:{"house":"Magic Tower & Academy","seat":"황도 루미나르","history":"마탑은 마법 연구를, 마법 아카데미는 마법 교육과 학술 연구를 담당한다.","politics":"마탑은 황실·제후·신전과 구분되는 독립적 권위를 지닌다.","economy":"마법 연구 · 마도공학 · 마법 교육","institutions":[["마탑 직급 체계","마탑주 → 수석 마법사 → 연구책임자 → 마법사·연구원 → 수련생"],["학문 분야","마법이론(마력학 포함), 마도공학, 원소마법, 연금술, 마수학, 결계학, 고대마법학"]],"members":[["에드윈 폰 크노펠","마탑주 · 마도공학 · 보랏빛 마력","edwin","edwin.webp","은빛 장발 · 보랏빛 눈"],["클라라 폰 하르트","수석 마법사 · 결계학 · 호박색 마력",null,"clara.webp","딥 플럼 머리 · 호박색 눈"],["펠릭스 폰 린데","연구책임자 · 마법이론(마력학) · 청록색 마력",null,"felix.webp","애쉬 베이지 브라운 머리 · 청록색 눈"],["발타자르 폰 베르크","아카데미 학장 · 고대마법학 · 청동빛 마력",null,"balthasar.webp","회백색 머리 · 짙은 갈색 눈"],["세실리아 레러","아카데미 수석 교수 · 마수학 · 회녹색 마력",null,"cecilia.webp","애쉬 브라운 머리 · 회녹색 눈"]]}},
+    {id:"tower",x:816,y:349,name:"마탑 · 마법 아카데미",en:"Magic Tower & Academy",tip:"마탑과 마법 아카데미. 마법 연구와 교육의 중심지로, 마탑은 독립적인 권위를 지닌다.",type:"site",icon:"tower",detail:{"house":"Magic Tower & Academy","seat":"황도 루미나르","history":"마탑은 마법 연구를, 마법 아카데미는 마법 교육과 학술 연구를 담당한다.","politics":"마탑은 황실·제후·신전과 구분되는 독립적 권위를 지닌다.","economy":"마법 연구 · 마도공학 · 마법 교육","institutions":[["마탑 직급 체계","마탑주 → 수석 마법사 → 연구책임자 → 마법사·연구원 → 수련생"],["학문 분야","마법이론(마력학 포함), 마도공학, 원소마법, 연금술, 마수학, 결계학, 고대마법학"]],"members":[["에드윈 폰 크노펠","마탑주 · 마도공학 · 보랏빛 마력","edwin","edwin.webp"],["클라라 폰 하르트","수석 마법사 · 결계학 · 호박색 마력",null,"clara.webp"],["펠릭스 폰 린데","연구책임자 · 마법이론(마력학) · 청록색 마력",null,"felix.webp"],["발타자르 폰 베르크","아카데미 학장 · 고대마법학 · 청동빛 마력",null,"balthasar.webp"],["세실리아 레러","아카데미 수석 교수 · 마수학 · 회녹색 마력",null,"cecilia.webp"]]}},
     {id:"temple",x:792,y:459,name:"루미나르 대신전",en:"Grand Temple of Luminar",mapName:"대신전",mapEn:"Grand Temple",tip:"아스테르 제국 신전 조직의 중심기관. 대신관 유리안이 관할하며 산크티아 교황청의 교리와 종교정책을 따르되 제국 내 행정·구휼·신성재판 및 외교를 자율적으로 수행한다.",type:"site",icon:"temple"},
     {id:"border",x:1100,y:525,name:"동부 국경",en:"Eastern Frontier",tip:"아르덴 변경백령과 베르카인 왕국이 맞닿는 국경.",type:"border"},
     {id:"arden-range",x:1033,y:260,name:"아르덴 산맥",en:"The Arden Mountains",tip:"북부 산맥에서 남동쪽으로 뻗어 검은 숲의 고지대로 이어지는 산계. 산지에는 광물 자원이 풍부하다.",type:"mountain"},
@@ -2815,9 +2819,14 @@ function showHouse(id){
  const members=H('div',{class:'house-members'});
  for(const [name,role,personId,portraitAsset,appearance] of r.members){
   const portrait=portraitAsset || (personId && ATLAS.people[personId] ? archiveAsset('assets/characters/'+personId+'.webp') : null);
-  const card=H(personId?'button':'div',{class:'member-card'+(portrait?' member-card--portrait':''),...(personId?{type:'button'}:{})});
-  const copy=portrait?H('div',{class:'member-card__copy'}):card;
-  if(portrait){card.append(H('img',{class:'member-card__portrait',src:portrait,alt:name,loading:'lazy',width:'60',height:'60'}),copy);}
+  const isCollective=['아르덴 변경백가','추기경단'].includes(name);
+  const hasPortraitFrame=Boolean(portrait)||!isCollective;
+  const card=H(personId?'button':'div',{class:'member-card'+(hasPortraitFrame?' member-card--portrait':''),...(personId?{type:'button'}:{})});
+  const copy=hasPortraitFrame?H('div',{class:'member-card__copy'}):card;
+  if(hasPortraitFrame){
+   const thumbnail=portrait?H('img',{class:'member-card__portrait',src:portrait,alt:name,loading:'lazy',width:'60',height:'60'}):H('div',{class:'member-card__portrait member-card__portrait--unassigned',role:'img','aria-label':'초상화 미등록',title:'초상화 미등록'});
+   card.append(thumbnail,copy);
+  }
   copy.append(H('strong',{},name),H('span',{},role));
   if(appearance)copy.append(H('small',{},appearance));
   if(personId){copy.append(H('small',{},'인물 상세 보기'));card.addEventListener('click',()=>showCharacters(personId,'house'));}
