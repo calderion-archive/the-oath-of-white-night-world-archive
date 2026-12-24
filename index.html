@@ -290,16 +290,18 @@ button { font: inherit; }
 }
 
 .chronicle-filters button {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
     max-width: 90px;
-    padding: 8px 3px;
+    padding: 8px 2px;
+    white-space: nowrap;
 
     border: 1px solid transparent;
     background: transparent;
     color: var(--muted);
 
     font-family: inherit;
-    font-size: 12px;
+    font-size: clamp(10px, 3vw, 12px);
     cursor: pointer;
 
     transition: 0.2s ease;
@@ -420,6 +422,10 @@ button { font: inherit; }
     background: #a58a57;
 }
 
+.chronicle-entry[data-type="academy"]::before {
+    background: #82719b;
+}
+
 .chronicle-entry[data-type="birthday"]::before {
     background: #758c88;
 }
@@ -535,6 +541,19 @@ button { font: inherit; }
 .house-info dt{font-size:12px;color:#846c48;margin:0 0 6px;letter-spacing:.04em}
 .house-info dd{margin:0;font-size:15px;line-height:1.75}
 .house-subtitle{font-size:19px;margin:22px 0 12px}
+.institution-tabs{display:flex;gap:6px;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #a68e6966}
+.institution-tabs button{flex:1;min-width:0;padding:9px 7px;color:#76603e;background:transparent;border:1px solid #bba77c;font:inherit;font-size:13px;cursor:pointer}
+.institution-tabs button[aria-pressed="true"]{color:#403528;background:#dfcc9e;font-weight:600;border-color:#987b47}
+.institution-tabs button:hover{background:#e3d5b8}
+.academy-curriculum-heading{font-size:16px;margin-top:18px}
+.academy-curriculum{width:100%;table-layout:fixed;border-collapse:collapse;margin:0 0 24px;font-size:14px;line-height:1.65;color:#403528}
+.academy-curriculum th,.academy-curriculum td{border:1px solid #bba77c;padding:9px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:keep-all}
+.academy-curriculum thead th{background:#d9c9a8;font-weight:600}
+.academy-curriculum thead th:first-child{width:17%}
+.academy-curriculum thead th:nth-child(2){width:24%}
+.academy-curriculum tbody th{background:#e3d5b8;font-weight:600}
+.academy-curriculum tbody td{background:#f1e9d8}
+@media(max-width:480px){.academy-curriculum{font-size:12px}.academy-curriculum th,.academy-curriculum td{padding:7px 5px}.academy-curriculum thead th:first-child{width:19%}.academy-curriculum thead th:nth-child(2){width:25%}}
 .house-members,.character-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .member-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;border:1px solid #bba77c;background:#f1e9d8;color:#493921;padding:14px;min-height:75px;text-align:left}
 button.member-card{cursor:pointer;transition:background .2s}button.member-card:hover{background:#dfcc9e}
@@ -1756,7 +1775,7 @@ html,body{background:#05080c}
   <footer class="world-footer archive-page-controls" aria-label="책 페이지 이동"><button type="button" id="worldPrev">‹ 목차</button><span data-page-key="world"></span><button type="button" id="worldNext">지도 ›</button></footer>
  </article>
 </section>
-<section id="chronicle" class="chronicle" aria-label="연표" hidden><header class="chronicle-header"><span class="chronicle-subtitle">THE OATH OF WHITE NIGHT</span><h1><img class="ink-title" src="assets/archive-art/heading-chronicle.webp" alt="CHRONICLE"></h1><p>칼데리온 연대기</p><div class="chronicle-ornament">──── ◆ ────</div></header><nav class="chronicle-filters" aria-label="연표 분류"><button type="button" data-filter="all">전체</button><button type="button" data-filter="history">역사</button><button type="button" class="active" data-filter="story">원작</button><button type="button" data-filter="event">황실행사</button><button type="button" data-filter="birthday">생일</button></nav><div id="chronicle-scroll" class="chronicle-scroll" tabindex="0" aria-label="연표 본문"><div id="chronicle-timeline"></div></div><footer class="chronicle-footer"><div class="chronicle-left-nav"><button id="chronicleBack" type="button">목차</button><button id="chroniclePrevious" type="button">‹ 등장인물</button></div><span class="chronicle-page-number" data-page-key="timeline"></span><button id="chronicleNext" type="button" aria-label="뒷표지로 넘어가기">뒷표지 ›</button></footer></section>
+<section id="chronicle" class="chronicle" aria-label="연표" hidden><header class="chronicle-header"><span class="chronicle-subtitle">THE OATH OF WHITE NIGHT</span><h1><img class="ink-title" src="assets/archive-art/heading-chronicle.webp" alt="CHRONICLE"></h1><p>칼데리온 연대기</p><div class="chronicle-ornament">──── ◆ ────</div></header><nav class="chronicle-filters" aria-label="연표 분류"><button type="button" data-filter="all">전체</button><button type="button" data-filter="history">역사</button><button type="button" class="active" data-filter="story">원작</button><button type="button" data-filter="event">황실행사</button><button type="button" data-filter="academy">아카데미</button><button type="button" data-filter="birthday">생일</button></nav><div id="chronicle-scroll" class="chronicle-scroll" tabindex="0" aria-label="연표 본문"><div id="chronicle-timeline"></div></div><footer class="chronicle-footer"><div class="chronicle-left-nav"><button id="chronicleBack" type="button">목차</button><button id="chroniclePrevious" type="button">‹ 등장인물</button></div><span class="chronicle-page-number" data-page-key="timeline"></span><button id="chronicleNext" type="button" aria-label="뒷표지로 넘어가기">뒷표지 ›</button></footer></section>
 <section id="atlasScene" class="atlas-scene" hidden aria-label="칼데리온 세계 지도">
   <header class="atlas-header"><div><p class="atlas-kicker">THE OATH OF WHITE NIGHT · WORLD ARCHIVE</p><h1><img class="ink-title" src="assets/archive-art/heading-calderion.webp" alt="CALDERION"><span>칼데리온 대륙</span></h1></div><div class="atlas-actions" aria-label="지도 확대 조절"><button id="mapZoomOut" type="button" aria-label="지도 축소">−</button><span id="mapZoom" aria-live="polite">100%</span><button id="mapZoomIn" type="button" aria-label="지도 확대">+</button><button id="mapReset" type="button">초기화</button></div></header>
   <div class="atlas-sheet">
@@ -2230,6 +2249,79 @@ const chronicleData = [
         desc: "제국의 건국을 기념하여 7일간 이어지는 국가적 축제."
     },
 
+    // ACADEMIC CALENDAR
+
+    {
+        year: 842,
+        date: "01.11",
+        type: "academy",
+        title: "동계학기 강의 재개",
+        desc: "건국제·주현절 휴강 종료 후 정규 강의를 재개하다."
+    },
+    {
+        year: 842,
+        date: "01.25~30",
+        type: "academy",
+        title: "동계학기 이론·실기 평가",
+        desc: "전공별 이론 및 실기 역량을 평가하다."
+    },
+    {
+        year: 842,
+        date: "01.31",
+        type: "academy",
+        title: "동계학기 종강",
+        desc: "동계학기의 정규 교육과정을 마치다."
+    },
+    {
+        year: 842,
+        date: "02.01~02월 말",
+        type: "academy",
+        title: "동계 방학",
+        desc: "정규 강의 휴강. 개별 연구 및 학술 활동은 지속 가능하다."
+    },
+    {
+        year: 842,
+        date: "03.01",
+        type: "academy",
+        title: "하계학기 개강",
+        desc: "동계 방학을 마치고 하계학기 강의를 시작하다."
+    },
+    {
+        year: 842,
+        date: "06.20~29",
+        type: "academy",
+        title: "하계학기 이론·실기 평가",
+        desc: "전공별 이론·실기 평가와 연구 성과 심사를 진행하다."
+    },
+    {
+        year: 842,
+        date: "06.30",
+        type: "academy",
+        title: "하계학기 종강 및 졸업식",
+        desc: "해당 학년도의 교육과정을 마치고 졸업식을 거행하다."
+    },
+    {
+        year: 842,
+        date: "07.01~09.30",
+        type: "academy",
+        title: "하계 방학",
+        desc: "정규 강의 휴강. 개별 연구, 학술 답사 및 현장실습 가능."
+    },
+    {
+        year: 842,
+        date: "10.01",
+        type: "academy",
+        title: "입학식 및 동계학기 개강",
+        desc: "신입생 입학식과 함께 새 학년도가 시작되다."
+    },
+    {
+        year: 842,
+        date: "12.16~익년 01.10",
+        type: "academy",
+        title: "건국제·주현절 휴강",
+        desc: "건국제(12월 21~27일)와 주현절(1월 6일)을 포함한 연말연시 휴강."
+    },
+
     // CHARACTER BIRTHDAYS
 
     {
@@ -2326,6 +2418,7 @@ function initChronicle() {
         history: "WORLD HISTORY",
         story: "ORIGINAL STORY",
         event: "ANNUAL EVENT",
+        academy: "ACADEMIC SCHEDULE",
         birthday: "BIRTHDAY"
     };
 
@@ -2333,7 +2426,8 @@ function initChronicle() {
         history: 0,
         birthday: 1,
         event: 2,
-        story: 3
+        academy: 3,
+        story: 4
     };
 
     function getDateValue(item) {
@@ -2352,7 +2446,7 @@ function initChronicle() {
 
         const entries = chronicleData
             .filter(item =>
-                filter === "all" || item.type === filter
+                filter === "all" ? (item.type === "history" || item.type === "story") : item.type === filter
             )
             .sort((a, b) =>
                 a.year - b.year ||
@@ -2374,7 +2468,9 @@ function initChronicle() {
                 yearHeading.className = "chronicle-year";
 
                 yearHeading.textContent =
-                    filter === "event" || filter === "birthday"
+                    filter === "academy"
+                        ? "ACADEMIC CALENDAR"
+                        : filter === "event" || filter === "birthday"
                         ? "ANNUAL CALENDAR"
                         : `I.Y. ${item.year}`;
 
@@ -2564,7 +2660,7 @@ const ATLAS = {
   places:[
     {id:"north",x:455,y:152,name:"북부 산맥",en:"The Northern Mountains",tip:"대륙 북부의 거대한 산맥. 만년설과 풍부한 광물자원으로 알려져 있으며 남동쪽으로 아르덴 산맥과 이어진다.",type:"mountain"},
     {id:"solea",x:525,y:331,name:"솔레아 대하",en:"The Great River of Solea",tip:"북부 산맥에서 발원하여 황도 루미나르와 로젠하임을 지나 헤스페리아 해로 흘러든다. 북부에서는 '설원의 눈물'이라 부른다.",type:"river"},
-    {id:"tower",x:816,y:349,name:"마탑 · 마법 아카데미",en:"Magic Tower & Academy",tip:"마탑과 마법 아카데미. 마법 연구와 교육의 중심지로, 마탑은 독립적인 권위를 지닌다.",type:"site",icon:"tower",detail:{"house":"Magic Tower & Academy","seat":"황도 루미나르","history":"마탑은 마법 연구를, 마법 아카데미는 마법 교육과 학술 연구를 담당한다.","politics":"마탑은 황실·제후·신전과 구분되는 독립적 권위를 지닌다.","economy":"마법 연구 · 마도공학 · 마법 교육","institutions":[["마탑 직급 체계","마탑주 → 수석 마법사 → 연구책임자 → 마법사·연구원 → 수련생"],["학문 분야","마법이론(마력학 포함), 마도공학, 원소마법, 연금술, 마수학, 결계학, 고대마법학"]],"members":[["에드윈 폰 크노펠","마탑주 · 마도공학 · 보랏빛 마력","edwin","edwin.webp"],["클라라 폰 하르트","수석 마법사 · 결계학 · 호박색 마력",null,"clara.webp"],["펠릭스 폰 린데","연구책임자 · 마법이론(마력학) · 청록색 마력",null,"felix.webp"],["발타자르 폰 베르크","아카데미 학장 · 고대마법학 · 청동빛 마력",null,"balthasar.webp"],["세실리아 레러","아카데미 수석 교수 · 마수학 · 회녹색 마력",null,"cecilia.webp"]]}},
+    {"id":"tower","x":816,"y":349,"name":"마탑 · 마법 아카데미","en":"Magic Tower & Academy","tip":"마탑과 루미나르 마법 아카데미. 마법 연구와 교육의 중심지로, 마탑은 독립적인 권위를 지닌다.","type":"site","icon":"tower","detail":{"house":"Magic Tower","seat":"황도 루미나르","history":"마탑은 마법이론과 응용 마법 연구, 마도공학 개발을 담당하는 전문 학술 연구기관이다.","politics":"마탑은 황실·제후·신전과 구분되는 독립적 권위를 지닌다.","economy":"마법 연구 · 마도공학 · 학술 교류","institutions":[["마탑 직급 체계","마탑주 → 수석 마법사 → 연구책임자 → 마법사·연구원 → 수련생"],["학문 분야","마법이론(마력학 포함), 마도공학, 원소마법, 연금술, 마수학, 결계학, 고대마법학"]],"academy":{"name":"루미나르 마법 아카데미","en":"Luminar Academy of Magic","details":[["교육 제도","정규 4년제 고등교육기관. 마법 교육과 학술 연구를 담당한다."],["입학 자격","만 20세 이상의 마력 발현자. 탁월한 마법적·학술적 재능을 지닌 자에게 조기입학 특례를 허용한다."],["입학 및 졸업","출신 국가와 신분에 관계없이 입학 가능. 정규 교육과정 이수 및 전공별 평가 통과를 요구한다."],["학사 운영","매년 10월 1일 신학년도 시작. 동계·하계 2학기제로 운영하며 방학 중에도 연구·현장실습은 지속된다."],["졸업 후 진로","마탑 연구원, 마법사, 마도공학자, 교수, 군 소속 마법사 등."],["전공 분야","마법이론(마력학 포함), 마도공학, 원소마법, 연금술, 마수학, 결계학, 고대마법학"]],"curriculum":[["1학년","공통 기초","마법이론, 마력 순환 및 제어, 기초 실습, 안전수칙"],["2학년","전공 기초","전공별 기초 이론·실습 및 관련 학문"],["3학년","전공 심화","고급 이론, 응용 실습, 연구 및 현장실습"],["4학년","전문 연구","개별 연구, 졸업 논문 또는 실기 연구 성과 발표"]],"members":[["발타자르 폰 베르크","아카데미 학장 · 고대마법학 · 청동빛 마력",null,"balthasar.webp"],["세실리아 레러","아카데미 수석 교수 · 마수학 · 회녹색 마력",null,"cecilia.webp"]]},"members":[["에드윈 폰 크노펠","마탑주 · 마도공학 · 보랏빛 마력","edwin","edwin.webp"],["클라라 폰 하르트","수석 마법사 · 결계학 · 호박색 마력",null,"clara.webp"],["펠릭스 폰 린데","연구책임자 · 마법이론(마력학) · 청록색 마력",null,"felix.webp"]]}},
     {id:"temple",x:792,y:459,name:"루미나르 대신전",en:"Grand Temple of Luminar",mapName:"대신전",mapEn:"Grand Temple",tip:"아스테르 제국 신전 조직의 중심기관. 대신관 유리안이 관할하며 산크티아 교황청의 교리와 종교정책을 따르되 제국 내 행정·구휼·신성재판 및 외교를 자율적으로 수행한다.",type:"site",icon:"temple"},
     {id:"border",x:1100,y:525,name:"동부 국경",en:"Eastern Frontier",tip:"아르덴 변경백령과 베르카인 왕국이 맞닿는 국경.",type:"border"},
     {id:"arden-range",x:1033,y:260,name:"아르덴 산맥",en:"The Arden Mountains",tip:"북부 산맥에서 남동쪽으로 뻗어 검은 숲의 고지대로 이어지는 산계. 산지에는 광물 자원이 풍부하다.",type:"mountain"},
@@ -2913,24 +3009,33 @@ function endPointer(e,cancel=false){
 window.addEventListener('pointerup',e=>endPointer(e));
 window.addEventListener('pointercancel',e=>endPointer(e,true));
 mapSvg.addEventListener('click',()=>{if(performance.now()>=blockClickUntil)clearAtlasInfo();});
-function showHouse(id){
+function showHouse(id,institutionView='tower'){
  if(archiveTurnActive())return;
  const isTower=id==='tower';
  const tower=isTower?ATLAS.places.find(p=>p.id==='tower'):null;
  const r=isTower&&tower?{...tower,...tower.detail}:ATLAS.regions.find(r=>r.id===id);if(!r)return;
+ const isAcademy=isTower&&institutionView==='academy';
  selectedHouse=id;
  const next=document.getElementById('detailNext');next.hidden=!(id==='sanctia'||isTower);next.textContent=isTower?'등장인물 ›':'마탑 ›';document.getElementById('detailSpacer').hidden=!next.hidden;
- document.querySelector('#atlasDetail .atlas-detail-top span').textContent=isTower?'WORLD ARCHIVE · MAGIC TOWER':'WORLD ARCHIVE · COAT OF ARMS';
+ document.querySelector('#atlasDetail .atlas-detail-top span').textContent=isTower?(isAcademy?'WORLD ARCHIVE · MAGIC ACADEMY':'WORLD ARCHIVE · MAGIC TOWER'):'WORLD ARCHIVE · COAT OF ARMS';
  setHidden(mapScene,true);setHidden(characterScene,true);setHidden(detailScene,false);currentPage='house';gestureStart=null;
  const root=document.getElementById('detailContent');root.replaceChildren();
- const familyName={aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국',sanctia:'산크티아 교황령',tower:'마탑 · 마법 아카데미'}[id];
- const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:isTower?archiveAsset('assets/archive-art/map-magic-tower.webp'):(r.crestAsset||archiveAsset('assets/crests/detail/'+id+'.webp')),alt:isTower?'마탑':r.name+' 문장'}));
- const intro=H('div');intro.append(H('p',{class:'english'},['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},isTower?r.seat:r.en));
+ if(isTower){
+   const tabs=H('nav',{class:'institution-tabs','aria-label':'기관 선택'});
+   for(const [view,label] of [['tower','마탑'],['academy','마법 아카데미']]){
+      const button=H('button',{type:'button','aria-pressed':String(institutionView===view)},label);
+      button.addEventListener('click',()=>showHouse(id,view));tabs.append(button);
+   }
+   root.append(tabs);
+ }
+ const familyName=isAcademy?r.academy.name:isTower?'마탑':{aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국',sanctia:'산크티아 교황령',tower:'마탑 · 마법 아카데미'}[id];
+ const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:isTower?archiveAsset(isAcademy?'assets/archive-art/map-magic-academy.webp':'assets/archive-art/map-magic-tower.webp'):(r.crestAsset||archiveAsset('assets/crests/detail/'+id+'.webp')),alt:isTower?(isAcademy?r.academy.name:'마탑'):r.name+' 문장'}));
+ const intro=H('div');intro.append(H('p',{class:'english'},isAcademy?r.academy.en:['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},isTower?r.seat:r.en));
  if(r.motto)intro.append(H('p',{class:'motto'},'“'+r.motto+'”'));
  if(id==='sanctia')intro.append(H('p',{class:'motto'},'교황 요한 24세 · 독립 신정국가'));
  hero.append(intro);root.append(hero);
  const info=H('dl',{class:'house-info'});
- for(const [k,v] of (isTower?[['위치',r.seat],['기관 개요',r.history],['주요 활동',r.economy],['정치적 위상',r.politics]]:[...(r.capital?[['수도',r.capital]]:[]),[id==='sanctia'?'주요 기관':'본성·거처',r.capital?'교황청 · 성기사단 본부':r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])])){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
+ for(const [k,v] of (isAcademy?[['위치',r.seat],...r.academy.details]:isTower?[['위치',r.seat],['기관 개요',r.history],['주요 활동',r.economy],['정치적 위상',r.politics]]:[...(r.capital?[['수도',r.capital]]:[]),[id==='sanctia'?'주요 기관':'본성·거처',r.capital?'교황청 · 성기사단 본부':r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])])){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
  if(r.familyCrest){
   const family=H('div',{class:'family-inset'}),description=H('div');
   family.append(H('img',{src:archiveAsset('assets/crests/detail/'+r.familyCrest+'.webp'),alt:r.house+' 문장'}));
@@ -2943,15 +3048,25 @@ function showHouse(id){
   description.append(H('strong',{},'교황령 인장'),H('p',{},'백금색 인장 · 금색 십자가 문장과 구분되는 공식 인장.'));
   seal.append(description);root.append(seal);
  }
- if(r.institutions){
+ if(r.institutions && !isAcademy){
    const section=H('section',{class:'sanctia-institutions'});
    section.append(H('h2',{class:'house-subtitle'},isTower?'마탑 조직 및 전공':'신전 조직 및 상징'));
    const list=H('dl',{class:'house-info'});
    for(const [title,text] of r.institutions){const item=H('div');item.append(H('dt',{},title),H('dd',{},text));list.append(item);}section.append(list);root.append(section);
  }
- root.append(H('h2',{class:'house-subtitle'},isTower?'마탑·아카데미 주요 인물':id==='sanctia'?'주요 성직자 및 직책':'가문 및 주요 인물'));
+ if(isAcademy){
+   const a=r.academy, section=H('section',{class:'academy-section'});
+   section.append(H('h2',{class:'house-subtitle academy-curriculum-heading'},'학년별 교육과정'));
+   const table=H('table',{class:'academy-curriculum','aria-label':'학년별 교육과정'});
+   const head=H('thead'),header=H('tr');
+   for(const title of ['학년','교육 단계','주요 내용'])header.append(H('th',{scope:'col'},title));
+   head.append(header);const body=H('tbody');
+   for(const [grade,stage,content] of a.curriculum){const row=H('tr');row.append(H('th',{scope:'row'},grade),H('td',{},stage),H('td',{},content));body.append(row);}
+   table.append(head,body);section.append(table);root.append(section);
+ }
+ root.append(H('h2',{class:'house-subtitle'},isAcademy?'아카데미 주요 인물':isTower?'마탑 주요 인물':id==='sanctia'?'주요 성직자 및 직책':'가문 및 주요 인물'));
  const members=H('div',{class:'house-members'});
- for(const [name,role,personId,portraitAsset,appearance] of r.members){
+ for(const [name,role,personId,portraitAsset,appearance] of (isAcademy?r.academy.members:r.members)){
   const portrait=portraitAsset || (personId && ATLAS.people[personId] ? archiveAsset('assets/characters/'+personId+'.webp') : null);
   const isCollective=['아르덴 변경백가','추기경단'].includes(name);
   const hasPortraitFrame=Boolean(portrait)||!isCollective;
@@ -3015,7 +3130,7 @@ const CHARACTER_PROFILES = {
   rosalind: {short:'로잘린드',age:21,height:168,appearance:'적발, 적안',personality:'자신감 있고 재치 있으며 사교에 능하다.',description:'로젠하임 후작가의 영애. 서부의 유력 귀족 가문 출신으로 사교계에서 두각을 드러낸다. 붉은 장미와 루비, 검은 레이스 부채가 그녀의 인상을 대표한다.'},
   adrian: {short:'에드리안',age:25,height:189,appearance:'백발, 녹안',personality:'온화하고 세심하며 예의를 중시한다.',description:'발테른 공작가의 장남이자 후계자. 풍요로운 남부의 명문가를 대표하는 귀족으로, 차분하고 부드러운 태도로 알려져 있다.'},
   leonel: {short:'레오넬',age:29,height:190,appearance:'짙은 청색 머리, 푸른 눈',personality:'호쾌하고 친화적이며 현장 실무에 밝다.',description:'마레노스 공작가의 현 가주. 제국 해군과 헤스페리아 해의 해양 질서를 통솔하는 젊은 공작으로, 항해와 해상 교역에 능하다.'},
-  edwin: {short:'에드윈',age:29,height:186,appearance:'은빛 장발, 보랏빛 눈',personality:'지적 호기심이 강하고 논리와 연구를 중시한다.',description:'마탑주이자 마도공학 분야의 마법학자. 제국력 840년, 26세의 나이에 마탑주에 취임하여 마탑의 연구와 운영을 맡고 있다.'},
+  edwin: {short:'에드윈',age:28,height:186,appearance:'은빛 장발, 보랏빛 눈',personality:'지적 호기심이 강하고 논리와 연구를 중시한다.',description:'마탑주이자 마도공학 분야의 마법학자. 18세에 루미나르 마법 아카데미에 조기입학하고 22세에 졸업했다. 탁월한 마도공학 연구 성과를 인정받아 제국력 840년, 26세의 나이에 역대 최연소 마탑주로 취임했다.'},
   yurian: {short:'유리안',age:31,height:187,appearance:'금빛 장발, 금안',personality:'온화하고 통찰력 있으며 자비와 책임을 중시한다.',description:'루미나르 대신전의 대신관. 평민 출신으로 산크티아 교황청의 종교정책 아래 제국 내 신전 행정·구휼·신성재판·외교를 총괄한다. 백금색 신성력으로 축복·정화·방호·치유를 행하며 백색 예복에 백금색 장식과 금색 십자가를 착용한다. 신년 및 건국 기념 황실 축성을 집전하고 재난 시 성기사단과 협력한다.'},
   ilona: {short:'일로나',age:29,height:163,appearance:'더스티 로즈빛 머리, 올리브 녹안',personality:'사교적이고 능숙하며 협상에 밝다.',description:'베르카인 왕국의 왕실 방계 출신 외교대신. 우아하고 절제된 태도로 왕국의 외교 관계와 교섭을 담당한다.'},
   perla: {short:'페를라',age:26,height:160,appearance:'갈색 머리, 회갈색 눈',personality:'이성적이고 꼼꼼하며 원칙을 중시한다.',description:'아르벨로스 공화국의 원로원 의원. 콘티니 가문의 출신으로 원로원에서 정책의 실무적인 심의와 의결을 담당한다.'},
