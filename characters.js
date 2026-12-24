@@ -34,7 +34,7 @@ const CHARACTER_PROFILES = {
   rosalind: {short:'로잘린드',age:21,height:168,appearance:'적발, 적안',personality:'자신감 있고 재치 있으며 사교에 능하다.',description:'로젠하임 후작가의 영애. 서부의 유력 귀족 가문 출신으로 사교계에서 두각을 드러낸다. 붉은 장미와 루비, 검은 레이스 부채가 그녀의 인상을 대표한다.'},
   adrian: {short:'에드리안',age:25,height:189,appearance:'백발, 녹안',personality:'온화하고 세심하며 예의를 중시한다.',description:'발테른 공작가의 장남이자 후계자. 풍요로운 남부의 명문가를 대표하는 귀족으로, 차분하고 부드러운 태도로 알려져 있다.'},
   leonel: {short:'레오넬',age:29,height:190,appearance:'짙은 청색 머리, 푸른 눈',personality:'호쾌하고 친화적이며 현장 실무에 밝다.',description:'마레노스 공작가의 현 가주. 제국 해군과 헤스페리아 해의 해양 질서를 통솔하는 젊은 공작으로, 항해와 해상 교역에 능하다.'},
-  edwin: {short:'에드윈',age:29,height:186,appearance:'은빛 장발, 보랏빛 눈',personality:'지적 호기심이 강하고 논리와 연구를 중시한다.',description:'마탑주이자 마도공학 분야의 마법학자. 제국력 840년, 26세의 나이에 마탑주에 취임하여 마탑의 연구와 운영을 맡고 있다.'},
+  edwin: {short:'에드윈',age:28,height:186,appearance:'은빛 장발, 보랏빛 눈',personality:'지적 호기심이 강하고 논리와 연구를 중시한다.',description:'마탑주이자 마도공학 분야의 마법학자. 18세에 루미나르 마법 아카데미에 조기입학하고 22세에 졸업했다. 탁월한 마도공학 연구 성과를 인정받아 제국력 840년, 26세의 나이에 역대 최연소 마탑주로 취임했다.'},
   yurian: {short:'유리안',age:31,height:187,appearance:'금빛 장발, 금안',personality:'온화하고 통찰력 있으며 자비와 책임을 중시한다.',description:'루미나르 대신전의 대신관. 평민 출신으로 산크티아 교황청의 종교정책 아래 제국 내 신전 행정·구휼·신성재판·외교를 총괄한다. 백금색 신성력으로 축복·정화·방호·치유를 행하며 백색 예복에 백금색 장식과 금색 십자가를 착용한다. 신년 및 건국 기념 황실 축성을 집전하고 재난 시 성기사단과 협력한다.'},
   ilona: {short:'일로나',age:29,height:163,appearance:'더스티 로즈빛 머리, 올리브 녹안',personality:'사교적이고 능숙하며 협상에 밝다.',description:'베르카인 왕국의 왕실 방계 출신 외교대신. 우아하고 절제된 태도로 왕국의 외교 관계와 교섭을 담당한다.'},
   perla: {short:'페를라',age:26,height:160,appearance:'갈색 머리, 회갈색 눈',personality:'이성적이고 꼼꼼하며 원칙을 중시한다.',description:'아르벨로스 공화국의 원로원 의원. 콘티니 가문의 출신으로 원로원에서 정책의 실무적인 심의와 의결을 담당한다.'},
