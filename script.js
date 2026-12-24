@@ -422,6 +422,79 @@ const chronicleData = [
         desc: "제국의 건국을 기념하여 7일간 이어지는 국가적 축제."
     },
 
+    // ACADEMIC CALENDAR
+
+    {
+        year: 842,
+        date: "01.11",
+        type: "academy",
+        title: "동계학기 강의 재개",
+        desc: "건국제·주현절 휴강 종료 후 정규 강의를 재개하다."
+    },
+    {
+        year: 842,
+        date: "01.25~30",
+        type: "academy",
+        title: "동계학기 이론·실기 평가",
+        desc: "전공별 이론 및 실기 역량을 평가하다."
+    },
+    {
+        year: 842,
+        date: "01.31",
+        type: "academy",
+        title: "동계학기 종강",
+        desc: "동계학기의 정규 교육과정을 마치다."
+    },
+    {
+        year: 842,
+        date: "02.01~02월 말",
+        type: "academy",
+        title: "동계 방학",
+        desc: "정규 강의 휴강. 개별 연구 및 학술 활동은 지속 가능하다."
+    },
+    {
+        year: 842,
+        date: "03.01",
+        type: "academy",
+        title: "하계학기 개강",
+        desc: "동계 방학을 마치고 하계학기 강의를 시작하다."
+    },
+    {
+        year: 842,
+        date: "06.20~29",
+        type: "academy",
+        title: "하계학기 이론·실기 평가",
+        desc: "전공별 이론·실기 평가와 연구 성과 심사를 진행하다."
+    },
+    {
+        year: 842,
+        date: "06.30",
+        type: "academy",
+        title: "하계학기 종강 및 졸업식",
+        desc: "해당 학년도의 교육과정을 마치고 졸업식을 거행하다."
+    },
+    {
+        year: 842,
+        date: "07.01~09.30",
+        type: "academy",
+        title: "하계 방학",
+        desc: "정규 강의 휴강. 개별 연구, 학술 답사 및 현장실습 가능."
+    },
+    {
+        year: 842,
+        date: "10.01",
+        type: "academy",
+        title: "입학식 및 동계학기 개강",
+        desc: "신입생 입학식과 함께 새 학년도가 시작되다."
+    },
+    {
+        year: 842,
+        date: "12.16~익년 01.10",
+        type: "academy",
+        title: "건국제·주현절 휴강",
+        desc: "건국제(12월 21~27일)와 주현절(1월 6일)을 포함한 연말연시 휴강."
+    },
+
     // CHARACTER BIRTHDAYS
 
     {
@@ -517,6 +590,7 @@ function initChronicle() {
         history: "WORLD HISTORY",
         story: "ORIGINAL STORY",
         event: "ANNUAL EVENT",
+        academy: "ACADEMIC SCHEDULE",
         birthday: "BIRTHDAY"
     };
 
@@ -524,7 +598,8 @@ function initChronicle() {
         history: 0,
         birthday: 1,
         event: 2,
-        story: 3
+        academy: 3,
+        story: 4
     };
 
     function getDateValue(item) {
@@ -543,7 +618,7 @@ function initChronicle() {
 
         const entries = chronicleData
             .filter(item =>
-                filter === "all" || item.type === filter
+                filter === "all" ? (item.type === "history" || item.type === "story") : item.type === filter
             )
             .sort((a, b) =>
                 a.year - b.year ||
@@ -565,7 +640,9 @@ function initChronicle() {
                 yearHeading.className = "chronicle-year";
 
                 yearHeading.textContent =
-                    filter === "event" || filter === "birthday"
+                    filter === "academy"
+                        ? "ACADEMIC CALENDAR"
+                        : filter === "event" || filter === "birthday"
                         ? "ANNUAL CALENDAR"
                         : `I.Y. ${item.year}`;
 
