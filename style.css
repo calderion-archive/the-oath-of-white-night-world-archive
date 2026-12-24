@@ -288,16 +288,18 @@ button { font: inherit; }
 }
 
 .chronicle-filters button {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
     max-width: 90px;
-    padding: 8px 3px;
+    padding: 8px 2px;
+    white-space: nowrap;
 
     border: 1px solid transparent;
     background: transparent;
     color: var(--muted);
 
     font-family: inherit;
-    font-size: 12px;
+    font-size: clamp(10px, 3vw, 12px);
     cursor: pointer;
 
     transition: 0.2s ease;
@@ -416,6 +418,10 @@ button { font: inherit; }
 
 .chronicle-entry[data-type="event"]::before {
     background: #a58a57;
+}
+
+.chronicle-entry[data-type="academy"]::before {
+    background: #82719b;
 }
 
 .chronicle-entry[data-type="birthday"]::before {
