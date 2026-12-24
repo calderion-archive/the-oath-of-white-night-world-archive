@@ -1332,6 +1332,22 @@ html,body{background:#05080c}
  .portrait-frame::after{background-size:7px 7px}
 }
 
+
+/* Original-novel roles sit between the portrait and the character name on the first directory. */
+.directory-leaf[data-leaf="0"] .portrait-card.has-story-role{
+ --story-role-size:max(8px,calc(var(--portrait-caption)*.66));
+ --story-role-gap:clamp(6px,2.6cqh,12px);
+ --story-name-gap:clamp(2px,.85cqh,4px);
+ gap:0;
+}
+.directory-leaf[data-leaf="0"] .portrait-card.has-story-role .directory-portrait{
+ width:min(100%,max(24px,calc(100cqh - var(--portrait-caption)*1.3 - var(--story-role-size)*1.3 - var(--story-role-gap) - var(--story-name-gap) - 5px)));
+}
+.directory-leaf[data-leaf="0"] .directory-story-role{
+ display:block;flex:none;margin:var(--story-role-gap) 0 var(--story-name-gap);
+ font-size:var(--story-role-size);line-height:1.3;font-weight:500;
+ color:#7b6545;letter-spacing:.055em;white-space:nowrap;
+}
 </style><style data-source="bound-folio-controls.css">
 :root{
  --binding-navy:#172237;--binding-deep:#0d1727;--binding-silver:#a1a6b2;
@@ -3142,6 +3158,7 @@ if(document.fonts&&document.fonts.ready){
    All page numbers are assigned from the same ordered manifest. */
 const CHARACTER_ORDER = ['luciel','cailus','serena','rosalind','adrian','leonel','edwin','yurian','ilona','perla'];
 const CHARACTER_INDEX = [CHARACTER_ORDER.slice(0,4), CHARACTER_ORDER.slice(4)];
+const ORIGINAL_STORY_ROLES = {luciel:'서브남주',cailus:'남주인공',serena:'여주인공',rosalind:'악녀'};
 const PREFERRED_HOUSE_ORDER = ['aster','frost','arden','rosenheim','valtern','blanche','marenos','verkain','arvelos','sanctia','temple','tower'];
 const HOUSE_ORDER = [...PREFERRED_HOUSE_ORDER, ...ATLAS.regions.map(r=>r.id).filter(id=>!PREFERRED_HOUSE_ORDER.includes(id))];
 const BOOK_PAGE_ORDER = [
@@ -3170,7 +3187,7 @@ function updateHousePageNumber(id){
 const CHARACTER_PROFILES = {
   luciel: {short:'루시엘',age:24,height:188,appearance:'백금발, 맑은 벽안',personality:'여유롭고 예의 바르며 판단력이 빠르다.',description:'아스테르 제국의 황태자이자 공식 황위 계승자. 오토 황제와 엘레오노라 폰 마레노스 황후의 장남이다. 황실의 공무와 외교에 참여하며 황위 계승자로서 제후 및 각국과의 관계 형성에 관여한다.'},
   cailus: {short:'카일러스',age:27,height:192,appearance:'흑발, 회흑안',personality:'무뚝뚝하고 현실적이며 결단력과 책임감이 강하다.',description:'프로스트 대공국의 현 군주이자 북방 방위의 최고지휘관. 검은빛 검기를 자유롭게 운용하는 희귀한 오러 마스터이다. 자국민과 병사의 안전, 독립 주권을 중시하며 아스테르 제국과 대등한 외교·방위 협력 관계를 유지한다.'},
-  serena: {short:'세레나',age:20,height:164,appearance:'금발, 연보랏빛 눈',personality:'다정하고 올곧으며 어려움 속에서도 당차다.',description:'쇠락한 명문 블랑셰 백작가의 영애이자 『백야의 서약』의 여주인공. 제국력 841년 치유마법을 개화하고 남부 영지에서 소규모 구휼 활동에 참여하였다. 독립 치유마법 능력자로, 황궁 봄 대연회에서 데뷔탕트를 치른다.'},
+  serena: {short:'세레나',age:20,height:164,appearance:'금발, 연보랏빛 눈',personality:'다정하고 올곧으며 어려움 속에서도 당차다.',description:'쇠락한 명문 블랑셰 백작가의 영애이자 『백야의 서약』의 여주인공. 19세에 치유마법을 개화하고 남부 영지에서 소규모 구휼 활동에 참여하였다. 독립 치유마법 능력자로, 황궁 봄 대연회에서 데뷔탕트를 치른다.'},
   rosalind: {short:'로잘린드',age:21,height:168,appearance:'적발, 적안',personality:'자신감 있고 재치 있으며 사교에 능하다.',description:'로젠하임 후작가의 영애. 서부의 유력 귀족 가문 출신으로 사교계에서 두각을 드러낸다. 붉은 장미와 루비, 검은 레이스 부채가 그녀의 인상을 대표한다.'},
   adrian: {short:'에드리안',age:25,height:189,appearance:'백발, 녹안',personality:'온화하고 세심하며 예의를 중시한다.',description:'발테른 공작가의 장남이자 정식 후계자. 황실 방계 3대손으로, 남부의 광대한 농업 생산력과 에르노스 대하 수운을 기반으로 성장한 명문가의 후계자 업무와 정치적 활동을 수행한다.'},
   leonel: {short:'레오넬',age:29,height:190,appearance:'짙은 청색 머리, 푸른 눈',personality:'호쾌하고 친화적이며 현장 실무에 밝다.',description:'마레노스 공작가의 현 가주이자 제국 해군 제독. 제독으로서 제국 해군을 지휘하며 해상 방위와 교역로 보호를 담당한다. 고모 엘레오노라 폰 마레노스가 현 황후로, 황실 외척 가문의 공작이자 독자적인 영지 통치권을 가진 제후이다.'},
@@ -3216,7 +3233,10 @@ function createCharacterLeaf(leaf,index){
     const grid=H('div',{class:'portrait-grid '+(leaf.ids.length===4?'two-rows':'three-rows')});
     for(const id of leaf.ids){
       const button=H('button',{class:'portrait-card',type:'button','data-person':id,'aria-label':ATLAS.people[id][0]+' 상세 페이지'});
-      button.append(makePortrait(id,true),H('span',{},CHARACTER_PROFILES[id].short));
+      button.append(makePortrait(id,true));
+      const storyRole=index===0?ORIGINAL_STORY_ROLES[id]:null;
+      if(storyRole){button.classList.add('has-story-role');button.append(H('small',{class:'directory-story-role'},storyRole));}
+      button.append(H('span',{class:'directory-character-name'},CHARACTER_PROFILES[id].short));
       button.addEventListener('click',()=>showCharacters(id,'directory'));
       grid.append(button);
     }
