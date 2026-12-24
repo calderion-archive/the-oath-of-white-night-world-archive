@@ -1999,11 +1999,46 @@ const chronicleData = [
     // WORLD HISTORY
 
     {
+        year: null,
+        date: "연대 미상",
+        type: "history",
+        title: "초대 교황 성 베드로",
+        desc: "성 베드로(Petrus)가 초기 신앙 공동체와 교단 조직의 기틀을 마련한 인물로 전해지다."
+    },
+    {
+        year: -200,
+        date: "약 200년 전",
+        type: "history",
+        title: "교황청 성립",
+        desc: "각지의 신전 조직을 아우르는 중앙 종교기관이 성립하고 교리·성직 체계·종교법이 발전하다."
+    },
+    {
+        year: -80,
+        date: "약 80년 전",
+        type: "history",
+        title: "산크티아 교황령 성립",
+        desc: "아우렐리아 반도의 교황청 관할 영토가 독립 신정국가로 성립하다."
+    },
+    {
         year: 1,
         date: "",
         type: "history",
         title: "아스테르 제국 건국 및 초대 황제 즉위",
         desc: "아우구스트 폰 아스테르가 제국을 건국하고 교황이 집전한 대관식에서 축성을 받아 초대 황제로 즉위하다."
+    },
+    {
+        year: 284,
+        date: "",
+        type: "history",
+        title: "마탑 창립",
+        desc: "초대 마탑주 테오도르 폰 아이헨이 독립적인 마법 연구기관을 설립하다."
+    },
+    {
+        year: 456,
+        date: "",
+        type: "history",
+        title: "루미나르 마법 아카데미 창립",
+        desc: "초대 학장 힐데가르트 슈타인이 체계적인 전문 마법 교육기관을 설립하다."
     },
     {
         year: 705,
@@ -2449,7 +2484,7 @@ function initChronicle() {
                 filter === "all" ? (item.type === "history" || item.type === "story") : item.type === filter
             )
             .sort((a, b) =>
-                a.year - b.year ||
+                (a.year ?? Number.NEGATIVE_INFINITY) - (b.year ?? Number.NEGATIVE_INFINITY) ||
                 getDateValue(a) - getDateValue(b) ||
                 typeOrder[a.type] - typeOrder[b.type]
             );
@@ -2460,9 +2495,10 @@ function initChronicle() {
 
         entries.forEach(item => {
 
-            if (currentYear !== item.year) {
+            const yearGroup = item.year === null || item.year < 1 ? "pre-imperial" : item.year;
+            if (currentYear !== yearGroup) {
 
-                currentYear = item.year;
+                currentYear = yearGroup;
 
                 const yearHeading = document.createElement("h2");
                 yearHeading.className = "chronicle-year";
@@ -2472,7 +2508,7 @@ function initChronicle() {
                         ? "ACADEMIC CALENDAR"
                         : filter === "event" || filter === "birthday"
                         ? "ANNUAL CALENDAR"
-                        : `I.Y. ${item.year}`;
+                        : yearGroup === "pre-imperial" ? "제국 건국 이전" : `I.Y. ${item.year}`;
 
                 timeline.appendChild(yearHeading);
             }
