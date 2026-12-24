@@ -680,7 +680,7 @@ function initChronicle() {
                         ? "ACADEMIC CALENDAR"
                         : filter === "event" || filter === "birthday"
                         ? "ANNUAL CALENDAR"
-                        : yearGroup === "pre-imperial" ? "제국 건국 이전" : `I.Y. ${item.year}`;
+                        : yearGroup === "pre-imperial" ? "PRE-IMPERIAL ERA" : `I.Y. ${item.year}`;
 
                 timeline.appendChild(yearHeading);
             }
