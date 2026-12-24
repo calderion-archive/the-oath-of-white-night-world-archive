@@ -1760,15 +1760,16 @@ html,body{background:#05080c}
    <div class="world-grid">
     <section><h2>대륙 주요 국가</h2><ul class="world-country-list">
      <li><img src="aster.webp" alt="" loading="lazy"><div><strong>아스테르 제국</strong><p>황도 루미나르. 황실과 자치제후가 제국 질서를 이루며 마탑과 신전은 독립적 권위를 지닌다.</p></div></li>
-     <li><img src="frost.webp" alt="" loading="lazy"><div><strong>프로스트 대공국</strong><p>북방의 독립 주권국. 광산업과 마수 방위의 최전선으로 알려져 있다.</p></div></li>
+     <li><img src="frost.webp" alt="" loading="lazy"><div><strong>프로스트 대공국</strong><p>북방 마수 방위의 최전선인 독립 주권국. 아스테르 제국과 오랜 전략적 협력 관계를 유지한다.</p></div></li>
      <li><img src="verkain.webp" alt="" loading="lazy"><div><strong>베르카인 왕국</strong><p>동부의 선발형 세습군주국. 왕실과 유력 귀족의 합의를 중시한다.</p></div></li>
      <li><img src="arvelos.webp" alt="" loading="lazy"><div><strong>아르벨로스 공화국</strong><p>아우렐리아 내해의 귀족공화국. 해상교역과 금융이 발달하였다.</p></div></li>
      <li><img src="sanctia.webp" alt="" loading="lazy"><div><strong>산크티아 교황령</strong><p>독립 신정군주국. 교황청과 성기사단 본부가 자리한다.</p></div></li>
     </ul></section>
-    <section><h2>마력과 신성력</h2>
-     <div class="world-power"><h3>마력 <small>Mana</small></h3><p>자연과 생명체에 내재하는 에너지로, 마법과 마도구를 통해 일상생활에 활용된다. 관련 기관으로 마탑과 마법 아카데미가 존재한다.</p></div>
-     <div class="world-power"><h3>신성력 <small>Divine Power</small></h3><p>공명을 통해 발현되는 백금색의 힘. 신학적으로 야훼에게서 비롯된다고 해석하나 학술적으로 근원은 미해결이다. 관련 기관으로 신전과 성기사단이 존재한다.</p></div>
-     <p class="world-power-note">마력과 신성력은 서로 다른 힘이며, 어느 한쪽이 우월하지 않다.</p>
+    <section><h2>마력 · 신성력 · 검기</h2>
+     <div class="world-power"><h3>마력 <small>Mana</small></h3><p>자연과 생명체에 내재하며 세계를 순환하는 에너지. 감지·축적·변환·제어를 통해 원소·강화·치유·결계 등 다양한 마법과 마도구에 활용된다. 개개인의 마력량과 감응력·제어력은 다르며 구체적인 개화 조건은 미규명 상태이다. 마탑과 마법 아카데미에서 전문 연구와 교육을 담당한다.</p></div>
+     <div class="world-power"><h3>신성력 <small>Divine Power</small></h3><p>공명을 통해 백금색으로 발현되는 에너지. 신학적으로 야훼에게 근원한다고 해석하나 학술적 근원은 미해결이다. 치유·정화·축복·방호 등에 활용되며 성기사단은 무예와 신성력을 결합하여 신체와 무기를 강화한다.</p></div>
+     <div class="world-power"><h3>검기 <small>Aura</small></h3><p>검술이 일정 경지에 도달한 검사에게서 발현되는 마력과 유사한 에너지. 검신을 감싸 절삭력·위력·내구력을 강화한다. 색상과 제어력은 개인별로 다르며 발현 원리와 마력과의 관계는 미규명 상태이다. 검기를 자유롭게 운용하는 최고 경지의 오러 마스터는 각국에서 손에 꼽을 만큼 희귀하다. 프로스트의 카일러스와 아스테르 황실근위대 제1기사단 소속 극소수 인물이 이 경지에 도달했다.</p></div>
+     <p class="world-power-note">마력과 신성력은 발현 원리가 구별되며 직접적인 상호 변환이 불가능하다. 치유는 두 힘 모두로 구현할 수 있다.</p>
     </section>
    </div>
   </div>
@@ -2689,22 +2690,22 @@ window.addEventListener('resize',clearArchiveTurn,{passive:true});
 </script><script data-source="atlas-data.js">
 const ATLAS = {
   regions: [
-    {id:"frost",name:"프로스트 대공국",en:"The Grand Duchy of Frost",house:"The Grand Ducal House of Frost",color:"#253559",crest:[674,218],label:[674,294],path:"M 244 182 L 285 140 360 146 420 112 480 130 555 101 610 124 675 95 738 116 805 104 867 140 928 130 985 162 1021 206 L 960 247 902 276 850 309 756 280 693 310 611 289 550 325 478 305 410 335 341 311 272 324 220 280 238 236 212 214 Z",motto:"설원의 지배자",seat:"북부대공성 (Grand Ducal Castle of Frost)",economy:"광산업, 마력석, 모피, 군수산업",history:"아스테르 제국에서 독립하여 대공국을 형성했다.",politics:"독립 주권국. 대륙 북방 마수 방위의 최전선.",members:[["카일러스 폰 프로스트","현 북부 대공","cailus"]],tip:"대륙 북부의 독립 대공국. 설원과 광산이 펼쳐지며 마수의 남하를 막는 북방 최전선이다."},
-    {id:"rosenheim",name:"로젠하임 후작령",en:"The Marquisate of Rosenheim",house:"The Marquessal House of Rosenheim",color:"#9F263B",crest:[375,416],label:[375,492],path:"M 272 324 L 341 311 410 335 478 305 550 325 512 380 534 438 495 488 515 541 476 570 400 568 343 603 274 579 230 536 193 511 217 458 184 416 216 371 220 335 Z",motto:"황금 들판의 붉은 장미",seat:"로젠하임성 (Castle of Rosenheim)",economy:"곡물, 화훼, 포도주, 수운, 상단",history:"서부의 농경지와 솔레아 대하의 교역을 기반으로 성장한 가문.",politics:"제국 서부의 경제 중심 세력. 사교계와 상업계에 영향력을 지닌다.",members:[["로젠하임 후작","현 가주",null,"rosenheim_marquess.webp"],["로젠하임 후작부인","가주 배우자",null,"rosenheim_marchioness.webp"],["루트비히 폰 로젠하임","장남 · 후계자 · 25세 · 야망",null,"ludwig.webp"],["로잘린드 폰 로젠하임","후작영애","rosalind"]],tip:"비옥한 서부 평야와 솔레아 대하를 기반으로 농업·상업·수운이 발달하였다."},
-    {id:"aster",name:"황도 루미나르",en:"The Empire of Aster",house:"The Imperial House of Aster",color:"#B79A4D",crest:[648,413],label:[648,493],path:"M 550 325 L 611 289 693 310 756 280 850 309 823 363 857 418 805 468 815 528 758 575 691 555 625 589 560 553 515 541 495 488 534 438 512 380 Z",motto:"천 년의 광휘",seat:"아스테르 황궁 · 황도 루미나르",economy:"중앙 행정, 금융, 상업, 마도공학",history:"대륙 중앙의 여러 영지를 통합하여 성립한 제국.",politics:"세습제국. 황실과 자치제후가 제국의 질서를 구성하며 신전과 마탑은 독립적 권위를 지닌다.",members:[["오토 폰 아스테르","황제",null,"otto.webp"],["엘레오노라 폰 아스테르","황후",null,"eleonora.webp"],["루시엘 폰 아스테르","황태자","luciel"],["콘라트 폰 아스테르","제2황자",null,"konrad.webp"]],tip:"아스테르 제국의 황도. 황궁과 제국 중앙 행정기관이 모여 있다."},
+    {id:"frost",name:"프로스트 대공국",en:"The Grand Duchy of Frost",house:"The Grand Ducal House of Frost",color:"#253559",crest:[674,218],label:[674,294],path:"M 244 182 L 285 140 360 146 420 112 480 130 555 101 610 124 675 95 738 116 805 104 867 140 928 130 985 162 1021 206 L 960 247 902 276 850 309 756 280 693 310 611 289 550 325 478 305 410 335 341 311 272 324 220 280 238 236 212 214 Z",motto:"설원의 지배자",capital:"빈터하임 (Winterheim)",seat:"북부대공성 (Grand Ducal Castle of Frost)",economy:"철·은·마력석 채굴, 제철·금속 가공, 모피. 곡물과 필수 물자 수입.",history:"북방 방위를 위해 독자적인 군사·재정·행정권을 확대해 온 북부 공작령이 제국력 536년 독립 대공국으로 성립하였다.",politics:"세습군주제 주권국. 대공과 주요 성주가 성주회의에서 국가 정책을 협의·합의하며 대공은 군사 최고지휘권을 가진다. 아스테르와 약 300년간 공동 방위·교역의 협력 관계를 유지한다.",members:[["카일러스 폰 프로스트","현 북부 대공 · 오러 마스터","cailus"]],tip:"대륙 북부의 독립 대공국. 설원과 광산이 펼쳐지며 마수의 남하를 막는 북방 최전선이다."},
+    {id:"rosenheim",name:"로젠하임 후작령",en:"The Marquisate of Rosenheim",house:"The Marquessal House of Rosenheim",color:"#9F263B",crest:[375,416],label:[375,492],path:"M 272 324 L 341 311 410 335 478 305 550 325 512 380 534 438 495 488 515 541 476 570 400 568 343 603 274 579 230 536 193 511 217 458 184 416 216 371 220 335 Z",motto:"황금 들판의 붉은 장미",seat:"로젠하임성 (Castle of Rosenheim)",economy:"곡물, 화훼, 포도주, 수운, 상단",history:"서부의 농경지와 솔레아 대하의 교역을 기반으로 성장한 가문.",politics:"제국 서부의 경제 중심 세력. 사교계와 상업계에 영향력을 지닌다.",members:[["로젠하임 후작","현 가주",null,"rosenheim_marquess.webp"],["로젠하임 후작부인","가주 배우자",null,"rosenheim_marchioness.webp"],["루트비히 폰 로젠하임","장남 · 후계자 · 25세",null,"ludwig.webp"],["로잘린드 폰 로젠하임","후작영애","rosalind"]],tip:"비옥한 서부 평야와 솔레아 대하를 기반으로 농업·상업·수운이 발달하였다."},
+    {id:"aster",name:"황도 루미나르",en:"The Empire of Aster",house:"The Imperial House of Aster",color:"#B79A4D",crest:[648,413],label:[648,493],path:"M 550 325 L 611 289 693 310 756 280 850 309 823 363 857 418 805 468 815 528 758 575 691 555 625 589 560 553 515 541 495 488 534 438 512 380 Z",motto:"천 년의 광휘",seat:"아스테르 황궁 · 황도 루미나르",economy:"중앙 행정, 금융, 상업, 마도공학",history:"대륙 중앙의 여러 영지를 통합하여 성립한 제국.",politics:"세습제국. 황실과 자치제후가 제국의 질서를 구성하며 신전과 마탑은 독립적 권위를 지닌다.",members:[["오토 폰 아스테르","황제",null,"otto.webp"],["엘레오노라 폰 마레노스","황후 · 마레노스 공작가 출신",null,"eleonora.webp"],["루시엘 폰 아스테르","황태자","luciel"],["콘라트 폰 아스테르","제2황자",null,"konrad.webp"]],tip:"아스테르 제국의 황도. 황궁과 제국 중앙 행정기관이 모여 있다."},
     {id:"arden",name:"아르덴 변경백령",en:"The Margraviate of Arden",house:"The Margravial House of Arden",color:"#793344",crest:[943,417],label:[943,495],path:"M 850 309 L 902 276 960 247 1021 206 1080 248 1067 300 1096 352 1070 411 1101 469 1088 520 1124 580 1073 618 1010 592 948 620 882 582 815 528 805 468 857 418 823 363 Z",motto:"산맥의 주인",seat:"아르덴 변경백성 (Castle of Arden)",economy:"철광석, 마력석, 제철업, 무기 제작",history:"제국 동부 국경의 방위를 담당해 온 무가.",politics:"동부 국경 방위권을 보유한 군사 귀족 가문.",members:[["아르덴 변경백가","원작에서는 구체적인 구성원이 언급되지 않음"]],tip:"제국 동부 산악 영지. 광산업과 국경 방위를 담당한다."},
     {id:"verkain",name:"베르카인 왕국",en:"The Kingdom of Verkain",house:"The Royal House of Báthory",color:"#C58B9E",crest:[1254,375],label:[1254,456],path:"M 1021 206 L 1085 178 1131 198 1183 162 1237 195 1291 171 1341 207 1384 250 1362 300 1390 342 1370 402 1400 448 1370 514 1391 568 1346 618 1292 592 1238 630 1175 604 1124 580 1088 520 1101 469 1070 411 1096 352 1067 300 1080 248 Z",motto:"왕관 아래 피어난 작약",seat:"베르카인 왕궁 (Royal Palace of Verkain) · 수도 비셰그리드 (Visegrád)",economy:"기마 목축, 농업, 금속공예, 육상 교역",history:"여러 귀족 세력의 연합을 기반으로 성립한 왕국.",politics:"선발형 세습군주제. 군주와 유력 귀족의 합의가 국가 운영에 중요하다.",members:[["마리어 바토리","여왕 · 마리어 1세",null,"maria_i.webp"],["베르카인 국서","여왕 배우자"],["일로나 바토리","왕실 방계 · 외교대신","ilona"]],tip:"제국 동쪽의 독립 왕국. 수도는 비셰그리드이며, 선발형 세습군주제를 유지한다.",familyCrest:"bathory"},
-    {id:"marenos",name:"마레노스 공작령",en:"The Duchy of Marenos",house:"The Ducal House of Marenos",color:"#002366",crest:[400,698],label:[400,774],path:"M 274 579 L 343 603 400 568 476 570 515 541 560 553 625 589 604 645 622 710 567 754 577 809 525 843 473 817 434 855 373 829 324 855 290 811 250 801 263 747 226 706 246 664 219 635 Z",motto:"푸른 바다의 수호자",seat:"마레노스성 (Castle of Marenos)",economy:"해상무역, 조선업, 어업, 항만업",history:"헤스페리아 해의 교역로를 개척하며 성장한 해양 귀족 가문.",politics:"제국 해군과 해양 질서를 통솔하는 군사·경제 세력.",members:[["레오넬 폰 마레노스","현 마레노스 공작","leonel"]],tip:"제국 서남부의 해상무역과 조선업, 항만 산업의 중심지."},
-    {id:"blanche",name:"블랑셰 백작령",en:"The County of Blanche",house:"The Comital House of Blanche",color:"#8D7CA9",crest:[667,717],label:[667,780],path:"M 625 589 L 691 555 758 575 755 635 787 683 753 741 780 789 721 830 670 807 621 834 577 809 567 754 622 710 604 645 Z",motto:"남부의 향기",seat:"블랑셰 저택 (Manor of Blanche)",economy:"약초, 향료, 라벤더, 양봉",history:"약초와 향료 생산으로 이름을 알렸으나 점차 가세가 기울었다.",politics:"옛 명맥을 유지하는 몰락 귀족 가문.",members:[["블랑셰 백작","가주",null,"blanche_count.webp"],["블랑셰 백작부인","가주 배우자",null,"blanche_countess.webp"],["휴고 폰 블랑셰","장남 · 후계자 · 24세 · 온화",null,"hugo.webp"],["세레나 폰 블랑셰","백작영애 · 원작 여주인공","serena"]],tip:"온화한 기후를 지닌 남부의 중소 영지. 약초와 향료를 생산한다."},
-    {id:"valtern",name:"발테른 공작령",en:"The Duchy of Valtern",house:"The Ducal House of Valtern",color:"#28583F",crest:[885,710],label:[885,786],path:"M 758 575 L 815 528 882 582 948 620 1010 592 1073 618 1050 676 1097 720 1060 768 1086 812 1029 847 983 823 931 858 876 837 827 869 780 789 753 741 787 683 755 635 Z",motto:"풍요의 백록",seat:"발테른성 (Castle of Valtern)",economy:"농업, 목축업, 과수원, 수운, 관개시설",history:"황실과 혼인 관계를 맺어 온 유서 깊은 공작가.",politics:"경제 기반과 황실 방계 혈통을 지닌 제국의 명문가.",members:[["발테른 공작","현 가주",null,"valtern_duke.webp"],["발테른 공작부인","가주 배우자",null,"valtern_duchess.webp"],["에드리안 폰 발테른","장남 · 후계자","adrian"]],tip:"에르노스 대하의 관개수로와 비옥한 평야를 기반으로 농업과 목축업이 발달하였다."},
+    {id:"marenos",name:"마레노스 공작령",en:"The Duchy of Marenos",house:"The Ducal House of Marenos",color:"#002366",crest:[400,698],label:[400,774],path:"M 274 579 L 343 603 400 568 476 570 515 541 560 553 625 589 604 645 622 710 567 754 577 809 525 843 473 817 434 855 373 829 324 855 290 811 250 801 263 747 226 706 246 664 219 635 Z",motto:"푸른 바다의 수호자",seat:"마레노스성 (Castle of Marenos)",economy:"해상무역, 조선업, 어업, 항만업",history:"헤스페리아 해의 교역로를 개척하며 성장하였다. 발테른과 에르노스 대운하를 확충하였으며, 제국력 811년 엘레오노라의 황태자비 혼인으로 황실 외척이 되었다.",politics:"해상무역·항만을 기반으로 한 자치제후 가문. 현 공작 레오넬은 제국 해군 제독으로 해상 방위와 교역로 보호를 담당한다.",members:[["레오넬 폰 마레노스","현 공작 · 제국 해군 제독","leonel"],["엘레오노라 폰 마레노스","현 황후 · 레오넬의 고모",null,"eleonora.webp"]],tip:"제국 서남부의 해상무역과 조선업, 항만 산업의 중심지."},
+    {id:"blanche",name:"블랑셰 백작령",en:"The County of Blanche",house:"The Comital House of Blanche",color:"#8D7CA9",crest:[667,717],label:[667,780],path:"M 625 589 L 691 555 758 575 755 635 787 683 753 741 780 789 721 830 670 807 621 834 577 809 567 754 622 710 604 645 Z",motto:"남부의 향기",seat:"블랑셰 저택 (Manor of Blanche)",economy:"약초, 향료, 라벤더, 양봉",history:"약초와 향료 생산으로 이름을 알린 유서 깊은 가문. 에르노스 대하의 수운과 대운하 발달에 따른 교역로 변화로 이전 세대부터 가세가 기울었다.",politics:"경제적 쇠퇴에도 정통 귀족 혈통과 백작령 통치권을 유지한다.",members:[["블랑셰 백작","가주",null,"blanche_count.webp"],["블랑셰 백작부인","가주 배우자",null,"blanche_countess.webp"],["휴고 폰 블랑셰","장남 · 후계자 · 24세",null,"hugo.webp"],["세레나 폰 블랑셰","백작영애 · 원작 여주인공","serena"]],tip:"온화한 기후를 지닌 남부의 중소 영지. 약초와 향료를 생산한다."},
+    {id:"valtern",name:"발테른 공작령",en:"The Duchy of Valtern",house:"The Ducal House of Valtern",color:"#28583F",crest:[885,710],label:[885,786],path:"M 758 575 L 815 528 882 582 948 620 1010 592 1073 618 1050 676 1097 720 1060 768 1086 812 1029 847 983 823 931 858 876 837 827 869 780 789 753 741 787 683 755 635 Z",motto:"풍요의 백록",seat:"발테른성 (Castle of Valtern)",economy:"농업, 목축업, 과수원, 수운, 관개시설",history:"제국력 765년 하인리히 황제의 형제가 발테른 영지를 하사받아 창설한 황실 방계 공작가. 마레노스와 에르노스 대운하를 공동 확충하였다.",politics:"광대한 농업 생산력과 수운, 황실 방계 혈통을 기반으로 경제적·정치적 영향력을 지닌 제국의 자치제후 가문.",members:[["발테른 공작","현 가주",null,"valtern_duke.webp"],["발테른 공작부인","가주 배우자",null,"valtern_duchess.webp"],["에드리안 폰 발테른","장남 · 후계자 · 황실 방계 3대손","adrian"]],tip:"에르노스 대하의 관개수로와 비옥한 평야를 기반으로 농업과 목축업이 발달하였다."},
     {id:"arvelos",name:"아르벨로스 공화국",en:"The Republic of Arvelos",house:"The House of Contini",color:"#D5B25E",crest:[1137,878],label:[1137,945],path:"M 1015 890 L 1064 864 1109 879 1158 852 1206 864 1248 896 1288 918 1250 952 1207 940 1160 976 1114 952 1072 972 1045 935 1002 926 Z",motto:"자유와 번영",seat:"수도 아르벨로스 (Arvelos)",economy:"중계무역, 금융, 조선업, 유리공예, 해상보험",history:"아우렐리아 내해의 상업도시들이 성장하며 형성된 공화국.",politics:"귀족공화정. 도제, 대평의회, 원로원을 두며 해상교역과 금융에 영향력을 지닌다.",members:[["도제","국가원수"],["페를라 콘티니","원로원 의원 · 콘티니 가문","perla"]],tip:"아우렐리아 내해에 자리한 해상 상업 공화국. 수도는 아르벨로스이다.",familyCrest:"contini"},
-    {"id":"sanctia","name":"산크티아 교황령","en":"The Papal States of Sanctia","house":"The Holy See","color":"#C6A45F","crest":[819,885],"crestSize":108,"label":[798,943],"path":"M 827 869 L 876 837 L 889 850 884 870 865 882 872 903 854 914 849 938 825 951 797 940 777 949 753 933 760 914 749 901 770 888 794 884 808 883 Z","crestAsset":"sanctia.webp","sealAsset":"sanctia_seal.webp","capital":"산크티아 (Sanctia)","seat":"교황청 · 성기사단 본부 · 수도 산크티아 (Sanctia)","economy":"영지 수입, 신전 소유 재산, 헌금·기부, 순례 관련 수입","history":"대륙 신앙의 중심지. 신전·수도원·종교교육기관·순례지가 발달하였다.","politics":"선출제 신정군주국. 교황 요한 24세가 통치하며 독자적인 영토·행정·재정·외교권을 보유한다.","members":[["요한 24세 (Joannes XXIV)","교황 · 산크티아 교황령 군주",null,"pope_joannes_xxiv.webp"],["추기경단","교황 선출 · 종교정책 심의 및 자문"],["가브리엘 (Gabriel)","성기사단장 (Grand Master) · 28세 · 교황 직속 성기사단의 최고책임자",null,"gabriel.webp","은발 · 청안"],["유리안","아스테르 제국 대신관","yurian"]],"tip":"아우렐리아 내해로 돌출된 대륙 반도의 독립 신정국가. 수도 산크티아에 교황청과 성기사단 본부가 자리한다.","institutions":[["교황청 (Holy See)","국경을 초월하는 신전 조직의 최고 종교기관. 교리·종교법·종교정책·고위 성직자 인사·종교 외교를 관장한다. 추기경단이 교황을 선출한다. 성직 체계는 교황·추기경·대신관·대주교·주교·신관·부제·수련 성직자로 이어진다. 각국 대신전은 위임된 관할권 내에서 자율적으로 운영되며 신성재판은 세속 사법권과 구분된다."],["성기사단 (Holy Order of Knights)","신앙 수호와 성지·순례자 보호, 구휼 및 마수 재난 대응을 담당하는 교황 직속 종교군사조직. 교황 → 성기사단장(Grand Master) → 각국 사령관(Commander) → 성기사 → 종기사의 별도 지휘계통을 둔다. 타국 영토의 군사 활동은 해당 국가와의 협약에 따르며 대신관과 사령관은 협력 관계이다."],["신전의 상징","교황령 문장은 교황의 성직 예복에서 유래한 백색 방패 위 금색 십자가. 공식 인장은 백금색이다. 신성력은 백금색으로 발현되며 성직 예복은 백색 바탕에 백금색 장식과 금색 십자가를 사용한다."],["성기사단의 상징과 표어","에보니 방패 위 금색 십자 파테(Cross Pattée). 은빛 갑주, 에보니 망토 및 타바드. Non nobis, Domine, non nobis, sed nomini tuo da gloriam. — 우리에게가 아니라, 주여, 우리에게가 아니라, 당신의 이름에 영광을 돌리소서."]]}
+    {"id":"sanctia","name":"산크티아 교황령","en":"The Papal States of Sanctia","house":"The Holy See","color":"#C6A45F","crest":[819,885],"crestSize":108,"label":[798,943],"path":"M 827 869 L 876 837 L 889 850 884 870 865 882 872 903 854 914 849 938 825 951 797 940 777 949 753 933 760 914 749 901 770 888 794 884 808 883 Z","crestAsset":"sanctia.webp","sealAsset":"sanctia_seal.webp","capital":"산크티아 (Sanctia)","seat":"교황청 · 성기사단 본부 · 수도 산크티아 (Sanctia)","economy":"영지 수입, 신전 소유 재산, 헌금·기부, 순례 관련 수입","history":"대륙 신앙의 중심지. 신전·수도원·종교교육기관·순례지가 발달하였다.","politics":"선출제 신정군주국. 교황 요한 24세가 통치하며 독자적인 영토·행정·재정·외교권을 보유한다.","members":[["요한 24세 (Joannes XXIV)","교황 · 산크티아 교황령 군주",null,"pope_joannes_xxiv.webp"],["추기경단","교황 선출 · 종교정책 심의 및 자문"],["가브리엘 (Gabriel)","성기사단장 (Grand Master) · 28세 · 교황 직속 성기사단의 최고책임자",null,"gabriel.webp","은발 · 청안"]],"tip":"아우렐리아 내해로 돌출된 대륙 반도의 독립 신정국가. 수도 산크티아에 교황청과 성기사단 본부가 자리한다.","institutions":[["교황청 (Holy See)","국경을 초월하는 신전 조직의 최고 종교기관. 교리·종교법·종교정책·고위 성직자 인사·종교 외교를 관장한다. 추기경단이 교황을 선출한다. 성직 체계는 교황·추기경·대신관·대주교·주교·신관·부제·수련 성직자로 이어진다. 각국 대신전은 위임된 관할권 내에서 자율적으로 운영되며 신성재판은 세속 사법권과 구분된다."],["성기사단 (Holy Order of Knights)","신앙 수호와 성지·순례자 보호, 구휼 및 마수 재난 대응을 담당하는 교황 직속 종교군사조직. 교황 → 성기사단장(Grand Master) → 각국 사령관(Commander) → 성기사 → 종기사의 별도 지휘계통을 둔다. 타국 영토의 군사 활동은 해당 국가와의 협약에 따르며 대신관과 사령관은 협력 관계이다."],["신전의 상징","교황령 문장은 교황의 성직 예복에서 유래한 백색 방패 위 금색 십자가. 공식 인장은 백금색이다. 신성력은 백금색으로 발현되며 성직 예복은 백색 바탕에 백금색 장식과 금색 십자가를 사용한다."],["성기사단의 상징과 표어","에보니 방패 위 금색 십자 파테(Cross Pattée). 은빛 갑주, 에보니 망토 및 타바드. Non nobis, Domine, non nobis, sed nomini tuo da gloriam. — 우리에게가 아니라, 주여, 우리에게가 아니라, 당신의 이름에 영광을 돌리소서."]]}
   ],
   places:[
     {id:"north",x:455,y:152,name:"북부 산맥",en:"The Northern Mountains",tip:"대륙 북부의 거대한 산맥. 만년설과 풍부한 광물자원으로 알려져 있으며 남동쪽으로 아르덴 산맥과 이어진다.",type:"mountain"},
     {id:"solea",x:525,y:331,name:"솔레아 대하",en:"The Great River of Solea",tip:"북부 산맥에서 발원하여 황도 루미나르와 로젠하임을 지나 헤스페리아 해로 흘러든다. 북부에서는 '설원의 눈물'이라 부른다.",type:"river"},
     {"id":"tower","x":816,"y":349,"name":"마탑 · 마법 아카데미","en":"Magic Tower & Academy","tip":"마탑과 루미나르 마법 아카데미. 마법 연구와 교육의 중심지로, 마탑은 독립적인 권위를 지닌다.","type":"site","icon":"tower","detail":{"house":"Magic Tower","seat":"황도 루미나르","history":"마탑은 마법이론과 응용 마법 연구, 마도공학 개발을 담당하는 전문 학술 연구기관이다.","politics":"마탑은 황실·제후·신전과 구분되는 독립적 권위를 지닌다.","economy":"마법 연구 · 마도공학 · 학술 교류","institutions":[["마탑 직급 체계","마탑주 → 수석 마법사 → 연구책임자 → 마법사·연구원 → 수련생"],["학문 분야","마법이론(마력학 포함), 마도공학, 원소마법, 연금술, 마수학, 결계학, 고대마법학"]],"academy":{"name":"루미나르 마법 아카데미","en":"Luminar Academy of Magic","details":[["교육 제도","정규 4년제 고등교육기관. 마법 교육과 학술 연구를 담당한다."],["입학 자격","만 20세 이상의 마력 발현자. 탁월한 마법적·학술적 재능을 지닌 자에게 조기입학 특례를 허용한다."],["입학 및 졸업","출신 국가와 신분에 관계없이 입학 가능. 정규 교육과정 이수 및 전공별 평가 통과를 요구한다."],["학사 운영","매년 10월 1일 신학년도 시작. 동계·하계 2학기제로 운영하며 방학 중에도 연구·현장실습은 지속된다."],["졸업 후 진로","마탑 연구원, 마법사, 마도공학자, 교수, 군 소속 마법사 등."],["전공 분야","마법이론(마력학 포함), 마도공학, 원소마법, 연금술, 마수학, 결계학, 고대마법학"]],"curriculum":[["1학년","공통 기초","마법이론, 마력 순환 및 제어, 기초 실습, 안전수칙"],["2학년","전공 기초","전공별 기초 이론·실습 및 관련 학문"],["3학년","전공 심화","고급 이론, 응용 실습, 연구 및 현장실습"],["4학년","전문 연구","개별 연구, 졸업 논문 또는 실기 연구 성과 발표"]],"members":[["발타자르 폰 베르크","아카데미 학장 · 고대마법학 · 청동빛 마력",null,"balthasar.webp"],["세실리아 레러","아카데미 수석 교수 · 마수학 · 회녹색 마력",null,"cecilia.webp"]]},"members":[["에드윈 폰 크노펠","마탑주 · 마도공학 · 보랏빛 마력","edwin","edwin.webp"],["클라라 폰 하르트","수석 마법사 · 결계학 · 호박색 마력",null,"clara.webp"],["펠릭스 폰 린데","연구책임자 · 마법이론(마력학) · 청록색 마력",null,"felix.webp"]]}},
-    {id:"temple",x:792,y:459,name:"루미나르 대신전",en:"Grand Temple of Luminar",mapName:"대신전",mapEn:"Grand Temple",tip:"아스테르 제국 신전 조직의 중심기관. 대신관 유리안이 관할하며 산크티아 교황청의 교리와 종교정책을 따르되 제국 내 행정·구휼·신성재판 및 외교를 자율적으로 수행한다.",type:"site",icon:"temple"},
+    {id:"temple",x:792,y:459,name:"루미나르 대신전",en:"Grand Temple of Luminar",mapName:"대신전",mapEn:"Grand Temple",tip:"아스테르 제국 신전 조직의 중심기관. 대신관 유리안이 관할하며 산크티아 교황청의 교리와 종교정책을 따르되 제국 내 행정·구휼·신성재판 및 외교를 자율적으로 수행한다.",type:"site",icon:"temple",detail:{house:"Grand Temple of Luminar",seat:"황도 루미나르",history:"아스테르 제국 신전 조직의 중심기관이자 예배·구휼·성직 교육의 거점.",economy:"종교 의례, 신전 행정, 구휼, 신성재판 및 종교 외교",politics:"산크티아 교황청의 교리·종교정책과 위임된 관할권에 따라 대신관이 제국 내 신전 조직을 자율적으로 관할한다.",institutions:[["대신관 (High Priest)","제국 신전 행정·구휼·신성재판·종교 외교를 총괄한다. 황실 신년 및 건국 기념 축성을 집전한다."],["성기사단과의 관계","성기사단은 교황 직속의 별도 군사 지휘계통을 가지며, 대신관과 각국 사령관은 구휼·재난 대응 등에서 협력한다."]],members:[["유리안","아스테르 제국 대신관","yurian"]]}},
     {id:"border",x:1100,y:525,name:"동부 국경",en:"Eastern Frontier",tip:"아르덴 변경백령과 베르카인 왕국이 맞닿는 국경.",type:"border"},
     {id:"arden-range",x:1033,y:260,name:"아르덴 산맥",en:"The Arden Mountains",tip:"북부 산맥에서 남동쪽으로 뻗어 검은 숲의 고지대로 이어지는 산계. 산지에는 광물 자원이 풍부하다.",type:"mountain"},
     {id:"black",x:1136,y:641,name:"검은 숲",en:"The Black Forest",tip:"아르덴 산맥에서 이어지는 울창한 고지대의 숲. 이곳에서 발원한 에르노스 대하는 발테른 평야로 흘러간다.",redaction:"■■■",type:"forest"},
@@ -2714,11 +2715,11 @@ const ATLAS = {
   ],
   people:{
     luciel:["루시엘 폰 아스테르","Luciel von Aster","황태자","아스테르 황실의 장남이자 공식 황위 계승자.","아스테르","사파이어"],
-    cailus:["카일러스 폰 프로스트","Cailus von Frost","북부 대공","독립 대공국 프로스트의 군주. 북부 방위의 중심에 서 있다.","프로스트","흑요석"],
+    cailus:["카일러스 폰 프로스트","Cailus von Frost","북부 대공","독립 대공국 프로스트의 군주이자 검은빛 검기를 사용하는 오러 마스터.","프로스트","흑요석"],
     rosalind:["로잘린드 폰 로젠하임","Rosalind von Rosenheim","후작영애","로젠하임 후작가의 영애.","로젠하임","루비"],
     adrian:["에드리안 폰 발테른","Adrian von Valtern","공작가 후계자","황실 방계의 명문 발테른 공작가 장남이자 후계자.","발테른","에메랄드"],
-    serena:["세레나 폰 블랑셰","Serena von Blanche","백작영애","몰락한 백작가의 영애이자 치유 능력을 지닌 원작의 여주인공.","블랑셰","오팔"],
-    leonel:["레오넬 폰 마레노스","Leonel von Marenos","마레노스 공작","제국 해군과 해양 질서를 통솔하는 젊은 공작.","마레노스","아쿠아마린"],
+    serena:["세레나 폰 블랑셰","Serena von Blanche","백작영애","쇠락한 명문 백작가의 영애이자 독립 치유마법 능력자.","블랑셰","오팔"],
+    leonel:["레오넬 폰 마레노스","Leonel von Marenos","마레노스 공작 · 제국 해군 제독","마레노스 공작이자 제국 해군 제독. 현 황후의 조카.","마레노스","아쿠아마린"],
     ilona:["일로나 바토리","Ilona Báthory","외교대신","베르카인 왕실 방계. 아스테르 상주 특명전권대사.","바토리","페리도트"],
     perla:["페를라 콘티니","Perla Contini","원로원 의원","아르벨로스 공화국 원로원에서 정책 심의와 의결을 담당한다.","콘티니","진주"],
     edwin:["에드윈 폰 크노펠","Edwin von Knopfel","마탑주","마탑의 수장이자 마법학자.","마탑","자수정"],
@@ -2803,12 +2804,12 @@ function setActiveRegion(id){
 }
 const ATLAS_UPPER_INFO_REGIONS=new Set(['marenos','blanche','valtern','arvelos','sanctia']);
 function positionAtlasInfo(item,regionId){
-  const upper=ATLAS_UPPER_INFO_REGIONS.has(regionId)||item?.id==='black';
+  const upper=ATLAS_UPPER_INFO_REGIONS.has(regionId)||['black','aurelia'].includes(item?.id);
   mapHelp.classList.toggle('is-upper',upper);
   mapHelp.classList.remove('is-upper-right');
   if(!upper||atlasSingle.matches||!mapHelp.classList.contains('is-visible'))return;
   // On a panned/zoomed desktop view, choose the opposite top corner if needed.
-  const marker=regionId?document.querySelector('.atlas-crest[data-region="'+regionId+'"]'):document.querySelector('.atlas-label[aria-label="검은 숲 정보"]');
+  const marker=regionId?document.querySelector('.atlas-crest[data-region="'+regionId+'"]'):document.querySelector('.atlas-label[aria-label="'+(item?.mapName||item?.name)+' 정보"]');
   if(!marker)return;
   const target=marker.getBoundingClientRect(),card=mapHelp.getBoundingClientRect(),viewport=mapSvg.getBoundingClientRect();
   const overlaps=(l,r,t,b)=>target.left<r&&target.right>l&&target.top<b&&target.bottom>t;
@@ -2827,7 +2828,7 @@ function showInfo(item,regionId=null,pin=false,crest=false){
   infoText.textContent=item.tip;
   if(item.redaction)infoText.append(H('span',{class:'atlas-redaction','aria-label':'검열된 기록'},item.redaction));
   const hint=document.getElementById('crestDetailHint');hint.hidden=!preview;
-  hint.textContent=item.id==='tower'?'같은 마탑을 한 번 더 누르면 상세 기록을 열람합니다.':'같은 문장을 한 번 더 누르면 상세 기록을 열람합니다.';
+  hint.textContent=item.id==='tower'?'같은 마탑을 한 번 더 누르면 상세 기록을 열람합니다.':item.id==='temple'?'같은 대신전을 한 번 더 누르면 상세 기록을 열람합니다.':'같은 문장을 한 번 더 누르면 상세 기록을 열람합니다.';
   document.querySelectorAll('.atlas-crest').forEach(el=>el.classList.toggle('is-preview',preview&&el.dataset.region===regionId));
   mapHelp.classList.add('is-visible');
   visibleAtlasInfo={item,regionId};
@@ -2941,7 +2942,7 @@ function initAtlas(){
     }
   }
   for(const p of ATLAS.places){
-    const l=label(labels,p.x,p.y,p.mapName||p.name,p.mapEn||p.en,p.type,p.icon);bindInfo(l,p,null,p.id==='tower'?()=>showHouse('tower'):undefined);
+    const l=label(labels,p.x,p.y,p.mapName||p.name,p.mapEn||p.en,p.type,p.icon);bindInfo(l,p,null,p.detail?()=>showHouse(p.id):undefined);
   }
   for(const r of ATLAS.regions){
     const [x,originalY]=r.crest,size=r.crestSize||(r.id==='blanche'?122:142),y=r.crestSize?originalY:originalY-(size-(r.id==='blanche'?102:118))/2;
@@ -3054,13 +3055,13 @@ window.addEventListener('pointercancel',e=>endPointer(e,true));
 mapSvg.addEventListener('click',()=>{if(performance.now()>=blockClickUntil)clearAtlasInfo();});
 function showHouse(id,institutionView='tower'){
  if(archiveTurnActive())return;
- const isTower=id==='tower';
- const tower=isTower?ATLAS.places.find(p=>p.id==='tower'):null;
- const r=isTower&&tower?{...tower,...tower.detail}:ATLAS.regions.find(r=>r.id===id);if(!r)return;
+ const isTower=id==='tower',isTemple=id==='temple',isInstitution=isTower||isTemple;
+ const site=isInstitution?ATLAS.places.find(p=>p.id===id):null;
+ const r=site&&site.detail?{...site,...site.detail}:ATLAS.regions.find(r=>r.id===id);if(!r)return;
  const isAcademy=isTower&&institutionView==='academy';
  selectedHouse=id;
- const next=document.getElementById('detailNext');next.hidden=!(id==='sanctia'||isTower);next.textContent=isTower?'등장인물 ›':'마탑 ›';document.getElementById('detailSpacer').hidden=!next.hidden;
- document.querySelector('#atlasDetail .atlas-detail-top span').textContent=isTower?(isAcademy?'WORLD ARCHIVE · MAGIC ACADEMY':'WORLD ARCHIVE · MAGIC TOWER'):'WORLD ARCHIVE · COAT OF ARMS';
+ const next=document.getElementById('detailNext');next.hidden=!(id==='sanctia'||isInstitution);next.textContent=id==='sanctia'?'대신전 ›':isTemple?'마탑 ›':'등장인물 ›';document.getElementById('detailSpacer').hidden=!next.hidden;
+ document.querySelector('#atlasDetail .atlas-detail-top span').textContent=isTower?(isAcademy?'WORLD ARCHIVE · MAGIC ACADEMY':'WORLD ARCHIVE · MAGIC TOWER'):isTemple?'WORLD ARCHIVE · GRAND TEMPLE':'WORLD ARCHIVE · COAT OF ARMS';
  setHidden(mapScene,true);setHidden(characterScene,true);setHidden(detailScene,false);currentPage='house';gestureStart=null;
  const root=document.getElementById('detailContent');root.replaceChildren();
  if(isTower){
@@ -3071,14 +3072,14 @@ function showHouse(id,institutionView='tower'){
    }
    root.append(tabs);
  }
- const familyName=isAcademy?r.academy.name:isTower?'마탑':{aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국',sanctia:'산크티아 교황령',tower:'마탑 · 마법 아카데미'}[id];
- const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:isTower?archiveAsset(isAcademy?'assets/archive-art/map-magic-academy.webp':'assets/archive-art/map-magic-tower.webp'):(r.crestAsset||archiveAsset('assets/crests/detail/'+id+'.webp')),alt:isTower?(isAcademy?r.academy.name:'마탑'):r.name+' 문장'}));
- const intro=H('div');intro.append(H('p',{class:'english'},isAcademy?r.academy.en:['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},isTower?r.seat:r.en));
+ const familyName=isAcademy?r.academy.name:isTower?'마탑':isTemple?r.name:{aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국',sanctia:'산크티아 교황령',tower:'마탑 · 마법 아카데미'}[id];
+ const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:isInstitution?archiveAsset(isTemple?'assets/archive-art/map-grand-temple.webp':isAcademy?'assets/archive-art/map-magic-academy.webp':'assets/archive-art/map-magic-tower.webp'):(r.crestAsset||archiveAsset('assets/crests/detail/'+id+'.webp')),alt:isInstitution?(isTemple?r.name:isAcademy?r.academy.name:'마탑'):r.name+' 문장'}));
+ const intro=H('div');intro.append(H('p',{class:'english'},isAcademy?r.academy.en:['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},isInstitution?r.seat:r.en));
  if(r.motto)intro.append(H('p',{class:'motto'},'“'+r.motto+'”'));
  if(id==='sanctia')intro.append(H('p',{class:'motto'},'교황 요한 24세 · 독립 신정국가'));
  hero.append(intro);root.append(hero);
  const info=H('dl',{class:'house-info'});
- for(const [k,v] of (isAcademy?[['위치',r.seat],...r.academy.details]:isTower?[['위치',r.seat],['기관 개요',r.history],['주요 활동',r.economy],['정치적 위상',r.politics]]:[...(r.capital?[['수도',r.capital]]:[]),[id==='sanctia'?'주요 기관':'본성·거처',r.capital?'교황청 · 성기사단 본부':r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])])){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
+ for(const [k,v] of (isAcademy?[['위치',r.seat],...r.academy.details]:isInstitution?[['위치',r.seat],['기관 개요',r.history],['주요 활동',r.economy],['제도적 지위',r.politics]]:[...(r.capital?[['수도',r.capital]]:[]),[id==='sanctia'?'주요 기관':'본성·거처',id==='sanctia'?'교황청 · 성기사단 본부':r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])])){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
  if(r.familyCrest){
   const family=H('div',{class:'family-inset'}),description=H('div');
   family.append(H('img',{src:archiveAsset('assets/crests/detail/'+r.familyCrest+'.webp'),alt:r.house+' 문장'}));
@@ -3093,7 +3094,7 @@ function showHouse(id,institutionView='tower'){
  }
  if(r.institutions && !isAcademy){
    const section=H('section',{class:'sanctia-institutions'});
-   section.append(H('h2',{class:'house-subtitle'},isTower?'마탑 조직 및 전공':'신전 조직 및 상징'));
+   section.append(H('h2',{class:'house-subtitle'},isTower?'마탑 조직 및 전공':isTemple?'대신전 조직 및 역할':'신전 조직 및 상징'));
    const list=H('dl',{class:'house-info'});
    for(const [title,text] of r.institutions){const item=H('div');item.append(H('dt',{},title),H('dd',{},text));list.append(item);}section.append(list);root.append(section);
  }
@@ -3107,7 +3108,7 @@ function showHouse(id,institutionView='tower'){
    for(const [grade,stage,content] of a.curriculum){const row=H('tr');row.append(H('th',{scope:'row'},grade),H('td',{},stage),H('td',{},content));body.append(row);}
    table.append(head,body);section.append(table);root.append(section);
  }
- root.append(H('h2',{class:'house-subtitle'},isAcademy?'아카데미 주요 인물':isTower?'마탑 주요 인물':id==='sanctia'?'주요 성직자 및 직책':'가문 및 주요 인물'));
+ root.append(H('h2',{class:'house-subtitle'},isAcademy?'아카데미 주요 인물':isTower?'마탑 주요 인물':'주요인물'));
  const members=H('div',{class:'house-members'});
  for(const [name,role,personId,portraitAsset,appearance] of (isAcademy?r.academy.members:r.members)){
   const portrait=portraitAsset || (personId && ATLAS.people[personId] ? archiveAsset('assets/characters/'+personId+'.webp') : null);
@@ -3130,7 +3131,7 @@ function backFromHouse(){showAtlas();}
 window.addEventListener('resize',()=>{if(currentPage==='map')renderMapState();},{passive:true});
 atlasSingle.addEventListener('change',()=>{if(currentPage==='map')renderMapState();});
 document.getElementById('detailBack').addEventListener('click',backFromHouse);
-document.getElementById('detailNext').addEventListener('click',()=>{if(selectedHouse==='sanctia')showHouse('tower');else if(selectedHouse==='tower')showCharacters(null,'house');});
+document.getElementById('detailNext').addEventListener('click',()=>{if(selectedHouse==='sanctia')showHouse('temple');else if(selectedHouse==='temple')showHouse('tower');else if(selectedHouse==='tower')showCharacters(null,'house');});
 initAtlas();
 if(document.fonts&&document.fonts.ready){
   document.fonts.ready.then(()=>{atlasRibbonsMeasured=false;if(currentPage==='map')measureAtlasRibbons();});
@@ -3141,11 +3142,11 @@ if(document.fonts&&document.fonts.ready){
    All page numbers are assigned from the same ordered manifest. */
 const CHARACTER_ORDER = ['luciel','cailus','serena','rosalind','adrian','leonel','edwin','yurian','ilona','perla'];
 const CHARACTER_INDEX = [CHARACTER_ORDER.slice(0,4), CHARACTER_ORDER.slice(4)];
-const PREFERRED_HOUSE_ORDER = ['aster','frost','arden','rosenheim','valtern','blanche','marenos','verkain','arvelos','sanctia','tower'];
+const PREFERRED_HOUSE_ORDER = ['aster','frost','arden','rosenheim','valtern','blanche','marenos','verkain','arvelos','sanctia','temple','tower'];
 const HOUSE_ORDER = [...PREFERRED_HOUSE_ORDER, ...ATLAS.regions.map(r=>r.id).filter(id=>!PREFERRED_HOUSE_ORDER.includes(id))];
 const BOOK_PAGE_ORDER = [
   'toc', 'world', 'map-left', 'map-right',
-  ...HOUSE_ORDER.filter(id=>id==='tower'||ATLAS.regions.some(r=>r.id===id)).map(id=>'house:'+id),
+  ...HOUSE_ORDER.filter(id=>['tower','temple'].includes(id)||ATLAS.regions.some(r=>r.id===id)).map(id=>'house:'+id),
   ...CHARACTER_INDEX.map((_,i)=>'directory:'+i),
   ...CHARACTER_ORDER.map(id=>'person:'+id), 'timeline'
 ];
@@ -3167,16 +3168,16 @@ function updateHousePageNumber(id){
 /* Additional PUBLIC character details. Heights and unconfirmed ages are editable
    suggestions, not hidden lore. No meta knowledge or changed-world plot. */
 const CHARACTER_PROFILES = {
-  luciel: {short:'루시엘',age:24,height:188,appearance:'백금발, 맑은 벽안',personality:'여유롭고 예의 바르며 판단력이 빠르다.',description:'아스테르 제국의 황태자. 오토 황제와 엘레오노라 황후의 장남으로, 공식적인 황위 계승자이다. 격식 있는 태도와 뛰어난 화술로 황실의 품위를 지킨다.'},
-  cailus: {short:'카일러스',age:27,height:192,appearance:'흑발, 회흑안',personality:'과묵하고 현실적이며 결단력이 뛰어나다.',description:'프로스트 대공국의 군주. 북방의 마수로부터 대륙을 지키는 최전선의 지휘관으로, 검술에 능하고 설원의 지배자라 불리는 대공가를 이끈다.'},
-  serena: {short:'세레나',age:20,height:164,appearance:'금발, 연보랏빛 눈',personality:'다정하고 올곧으며 어려움 속에서도 당차다.',description:'몰락한 블랑셰 백작가의 영애이자 『백야의 서약』의 여주인공. 황궁 봄 대연회에서 데뷔탕트를 치르며 희귀한 치유 능력을 지닌 인물로 등장한다.'},
+  luciel: {short:'루시엘',age:24,height:188,appearance:'백금발, 맑은 벽안',personality:'여유롭고 예의 바르며 판단력이 빠르다.',description:'아스테르 제국의 황태자이자 공식 황위 계승자. 오토 황제와 엘레오노라 폰 마레노스 황후의 장남이다. 황실의 공무와 외교에 참여하며 황위 계승자로서 제후 및 각국과의 관계 형성에 관여한다.'},
+  cailus: {short:'카일러스',age:27,height:192,appearance:'흑발, 회흑안',personality:'무뚝뚝하고 현실적이며 결단력과 책임감이 강하다.',description:'프로스트 대공국의 현 군주이자 북방 방위의 최고지휘관. 검은빛 검기를 자유롭게 운용하는 희귀한 오러 마스터이다. 자국민과 병사의 안전, 독립 주권을 중시하며 아스테르 제국과 대등한 외교·방위 협력 관계를 유지한다.'},
+  serena: {short:'세레나',age:20,height:164,appearance:'금발, 연보랏빛 눈',personality:'다정하고 올곧으며 어려움 속에서도 당차다.',description:'쇠락한 명문 블랑셰 백작가의 영애이자 『백야의 서약』의 여주인공. 제국력 841년 치유마법을 개화하고 남부 영지에서 소규모 구휼 활동에 참여하였다. 독립 치유마법 능력자로, 황궁 봄 대연회에서 데뷔탕트를 치른다.'},
   rosalind: {short:'로잘린드',age:21,height:168,appearance:'적발, 적안',personality:'자신감 있고 재치 있으며 사교에 능하다.',description:'로젠하임 후작가의 영애. 서부의 유력 귀족 가문 출신으로 사교계에서 두각을 드러낸다. 붉은 장미와 루비, 검은 레이스 부채가 그녀의 인상을 대표한다.'},
-  adrian: {short:'에드리안',age:25,height:189,appearance:'백발, 녹안',personality:'온화하고 세심하며 예의를 중시한다.',description:'발테른 공작가의 장남이자 후계자. 풍요로운 남부의 명문가를 대표하는 귀족으로, 차분하고 부드러운 태도로 알려져 있다.'},
-  leonel: {short:'레오넬',age:29,height:190,appearance:'짙은 청색 머리, 푸른 눈',personality:'호쾌하고 친화적이며 현장 실무에 밝다.',description:'마레노스 공작가의 현 가주. 제국 해군과 헤스페리아 해의 해양 질서를 통솔하는 젊은 공작으로, 항해와 해상 교역에 능하다.'},
-  edwin: {short:'에드윈',age:28,height:186,appearance:'은빛 장발, 보랏빛 눈',personality:'지적 호기심이 강하고 논리와 연구를 중시한다.',description:'마탑주이자 마도공학 분야의 마법학자. 18세에 루미나르 마법 아카데미에 조기입학하고 22세에 졸업했다. 탁월한 마도공학 연구 성과를 인정받아 제국력 840년, 26세의 나이에 역대 최연소 마탑주로 취임했다.'},
-  yurian: {short:'유리안',age:31,height:187,appearance:'금빛 장발, 금안',personality:'온화하고 통찰력 있으며 자비와 책임을 중시한다.',description:'루미나르 대신전의 대신관. 평민 출신으로 산크티아 교황청의 종교정책 아래 제국 내 신전 행정·구휼·신성재판·외교를 총괄한다. 백금색 신성력으로 축복·정화·방호·치유를 행하며 백색 예복에 백금색 장식과 금색 십자가를 착용한다. 신년 및 건국 기념 황실 축성을 집전하고 재난 시 성기사단과 협력한다.'},
-  ilona: {short:'일로나',age:29,height:163,appearance:'더스티 로즈빛 머리, 올리브 녹안',personality:'사교적이고 능숙하며 협상에 밝다.',description:'베르카인 왕국의 왕실 방계 출신 외교대신. 우아하고 절제된 태도로 왕국의 외교 관계와 교섭을 담당한다.'},
-  perla: {short:'페를라',age:26,height:160,appearance:'갈색 머리, 회갈색 눈',personality:'이성적이고 꼼꼼하며 원칙을 중시한다.',description:'아르벨로스 공화국의 원로원 의원. 콘티니 가문의 출신으로 원로원에서 정책의 실무적인 심의와 의결을 담당한다.'},
+  adrian: {short:'에드리안',age:25,height:189,appearance:'백발, 녹안',personality:'온화하고 세심하며 예의를 중시한다.',description:'발테른 공작가의 장남이자 정식 후계자. 황실 방계 3대손으로, 남부의 광대한 농업 생산력과 에르노스 대하 수운을 기반으로 성장한 명문가의 후계자 업무와 정치적 활동을 수행한다.'},
+  leonel: {short:'레오넬',age:29,height:190,appearance:'짙은 청색 머리, 푸른 눈',personality:'호쾌하고 친화적이며 현장 실무에 밝다.',description:'마레노스 공작가의 현 가주이자 제국 해군 제독. 제독으로서 제국 해군을 지휘하며 해상 방위와 교역로 보호를 담당한다. 고모 엘레오노라 폰 마레노스가 현 황후로, 황실 외척 가문의 공작이자 독자적인 영지 통치권을 가진 제후이다.'},
+  edwin: {short:'에드윈',age:28,height:186,appearance:'은빛 장발, 보랏빛 눈',personality:'지적 호기심이 강하고 논리와 연구를 중시한다.',description:'보랏빛 마력을 지닌 마탑주이자 마도공학 분야의 마법학자. 18세에 루미나르 마법 아카데미에 조기입학하고 22세에 졸업했다. 탁월한 마도공학 연구 성과를 인정받아 제국력 840년, 26세의 나이에 역대 최연소 마탑주로 취임했다.'},
+  yurian: {short:'유리안',age:31,height:187,appearance:'금빛 장발, 금안',personality:'온화하고 통찰력 있으며 자비와 책임을 중시한다.',description:'루미나르 대신전의 대신관. 평민 출신으로 산크티아 교황청의 종교정책 아래 제국 내 신전 행정·구휼·신성재판·외교를 총괄한다. 백금색 신성력으로 축복·정화·방호·치유를 행한다. 신년 및 건국 기념 황실 축성을 집전하며, 독립된 군사 지휘계통을 지닌 성기사단과 재난 대응에서 협력한다.'},
+  ilona: {short:'일로나',age:29,height:163,appearance:'더스티 로즈빛 머리, 올리브 녹안',personality:'사교적이고 능숙하며 협상에 밝다.',description:'베르카인 왕국의 왕실 방계 출신 외교대신이자 아스테르 제국 상주 특명전권대사. 왕국의 독자적인 외교 관계와 교섭을 담당한다.'},
+  perla: {short:'페를라',age:26,height:160,appearance:'갈색 머리, 회갈색 눈',personality:'이성적이고 꼼꼼하며 원칙을 중시한다.',description:'아르벨로스 공화국의 원로원 의원. 콘티니 가문 출신으로 대평의회 아래 원로원에서 정책의 심의·의결과 실무를 담당한다.'},
 };
 const CHARACTER_LEAVES = [
   ...CHARACTER_INDEX.map((ids,i)=>({key:'directory:'+i,ids,type:'directory'})),
@@ -3414,7 +3415,7 @@ function archiveNavigate(direction){
   case 'toc':if(forward)showWorld();else if(introWide.matches)closeBook();else turnQuote(true);break;
   case 'world':if(forward)showAtlas();else hideWorld();break;
   case 'map':if(atlasIsInitial()){if(forward)showCharacters(null,'map');else hideAtlas();}break;
-  case 'house':if(forward&&selectedHouse==='sanctia')showHouse('tower');else if(!forward&&selectedHouse==='tower')showHouse('sanctia');else if(forward)showCharacters(null,selectedHouse==='tower'?'house':'map');else backFromHouse();break;
+  case 'house':if(forward&&selectedHouse==='sanctia')showHouse('temple');else if(forward&&selectedHouse==='temple')showHouse('tower');else if(!forward&&selectedHouse==='tower')showHouse('temple');else if(!forward&&selectedHouse==='temple')showHouse('sanctia');else if(forward)showCharacters(null,selectedHouse==='tower'?'house':'map');else backFromHouse();break;
   case 'characters':navigateCharacter(direction);break;
   case 'chronicle':if(forward)showRear();else previousChronicle();break;
   case 'rear-cover':if(forward)rotateClosedBook(true);else openRear();break;
