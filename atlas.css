@@ -54,6 +54,19 @@
 .house-info dt{font-size:12px;color:#846c48;margin:0 0 6px;letter-spacing:.04em}
 .house-info dd{margin:0;font-size:15px;line-height:1.75}
 .house-subtitle{font-size:19px;margin:22px 0 12px}
+.institution-tabs{display:flex;gap:6px;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #a68e6966}
+.institution-tabs button{flex:1;min-width:0;padding:9px 7px;color:#76603e;background:transparent;border:1px solid #bba77c;font:inherit;font-size:13px;cursor:pointer}
+.institution-tabs button[aria-pressed="true"]{color:#403528;background:#dfcc9e;font-weight:600;border-color:#987b47}
+.institution-tabs button:hover{background:#e3d5b8}
+.academy-curriculum-heading{font-size:16px;margin-top:18px}
+.academy-curriculum{width:100%;table-layout:fixed;border-collapse:collapse;margin:0 0 24px;font-size:14px;line-height:1.65;color:#403528}
+.academy-curriculum th,.academy-curriculum td{border:1px solid #bba77c;padding:9px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:keep-all}
+.academy-curriculum thead th{background:#d9c9a8;font-weight:600}
+.academy-curriculum thead th:first-child{width:17%}
+.academy-curriculum thead th:nth-child(2){width:24%}
+.academy-curriculum tbody th{background:#e3d5b8;font-weight:600}
+.academy-curriculum tbody td{background:#f1e9d8}
+@media(max-width:480px){.academy-curriculum{font-size:12px}.academy-curriculum th,.academy-curriculum td{padding:7px 5px}.academy-curriculum thead th:first-child{width:19%}.academy-curriculum thead th:nth-child(2){width:25%}}
 .house-members,.character-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .member-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;border:1px solid #bba77c;background:#f1e9d8;color:#493921;padding:14px;min-height:75px;text-align:left}
 button.member-card{cursor:pointer;transition:background .2s}button.member-card:hover{background:#dfcc9e}
