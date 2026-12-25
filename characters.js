@@ -29,14 +29,14 @@ function updateHousePageNumber(id){
 /* Additional PUBLIC character details. Heights and unconfirmed ages are editable
    suggestions, not hidden lore. No meta knowledge or changed-world plot. */
 const CHARACTER_PROFILES = {
-  luciel: {short:'루시엘',age:24,height:188,appearance:'백금발, 맑은 벽안',personality:'여유롭고 예의 바르며 판단력이 빠르다.',description:'아스테르 제국의 황태자이자 공식 황위 계승자. 오토 황제와 엘레오노라 폰 마레노스 황후의 장남이다. 황실의 공무와 외교에 참여하며 황위 계승자로서 제후 및 각국과의 관계 형성에 관여한다.'},
-  cailus: {short:'카일러스',age:27,height:192,appearance:'흑발, 회흑안',personality:'무뚝뚝하고 현실적이며 결단력과 책임감이 강하다.',description:'프로스트 대공국의 현 군주이자 북방 방위의 최고지휘관. 검은빛 검기를 자유롭게 운용하는 희귀한 오러 마스터이다. 자국민과 병사의 안전, 독립 주권을 중시하며 아스테르 제국과 대등한 외교·방위 협력 관계를 유지한다.'},
-  serena: {short:'세레나',age:20,height:164,appearance:'금발, 연보랏빛 눈',personality:'다정하고 올곧으며 어려움 속에서도 당차다.',description:'쇠락한 명문 블랑셰 백작가의 영애이자 『백야의 서약』의 여주인공. 19세에 치유마법을 개화하고 남부 영지에서 소규모 구휼 활동에 참여하였다. 독립 치유마법 능력자로, 황궁 봄 대연회에서 데뷔탕트를 치른다.'},
+  luciel: {short:'루시엘',rank:'오러 엑스퍼트 (Aura Expert)',age:24,height:188,appearance:'백금발, 맑은 벽안',personality:'여유롭고 예의 바르며 판단력이 빠르다.',description:'아스테르 제국의 황태자이자 공식 황위 계승자. 오토 황제와 엘레오노라 폰 마레노스 황후의 장남이다. 황실의 공무와 외교에 참여하며 황위 계승자로서 제후 및 각국과의 관계 형성에 관여한다.'},
+  cailus: {short:'카일러스',rank:'오러 마스터 (Aura Master)',age:27,height:192,appearance:'흑발, 회흑안',personality:'무뚝뚝하고 현실적이며 결단력과 책임감이 강하다.',description:'프로스트 대공국의 현 군주이자 북방 방위의 최고지휘관. 검은빛 검기를 자유롭게 운용하는 희귀한 오러 마스터이다. 자국민과 병사의 안전, 독립 주권을 중시하며 아스테르 제국과 대등한 외교·방위 협력 관계를 유지한다.'},
+  serena: {short:'세레나',rank:'서클 미측정 · 치유마법 특화',age:20,height:164,appearance:'금발, 연보랏빛 눈',personality:'다정하고 올곧으며 어려움 속에서도 당차다.',description:'쇠락한 명문 블랑셰 백작가의 영애이자 『백야의 서약』의 여주인공. 19세에 치유마법을 개화하고 남부 영지에서 소규모 구휼 활동에 참여하였다. 독립 치유마법 능력자로, 황궁 봄 대연회에서 데뷔탕트를 치른다.'},
   rosalind: {short:'로잘린드',age:21,height:168,appearance:'적발, 적안',personality:'자신감 있고 재치 있으며 사교에 능하다.',description:'로젠하임 후작가의 영애. 서부의 유력 귀족 가문 출신으로 사교계에서 두각을 드러낸다. 붉은 장미와 루비, 검은 레이스 부채가 그녀의 인상을 대표한다.'},
   adrian: {short:'에드리안',age:25,height:189,appearance:'백발, 녹안',personality:'온화하고 세심하며 예의를 중시한다.',description:'발테른 공작가의 장남이자 정식 후계자. 황실 방계 3대손으로, 남부의 광대한 농업 생산력과 에르노스 대하 수운을 기반으로 성장한 명문가의 후계자 업무와 정치적 활동을 수행한다.'},
-  leonel: {short:'레오넬',age:29,height:190,appearance:'짙은 청색 머리, 푸른 눈',personality:'호쾌하고 친화적이며 현장 실무에 밝다.',description:'마레노스 공작가의 현 가주이자 제국 해군 제독. 제독으로서 제국 해군을 지휘하며 해상 방위와 교역로 보호를 담당한다. 고모 엘레오노라 폰 마레노스가 현 황후로, 황실 외척 가문의 공작이자 독자적인 영지 통치권을 가진 제후이다.'},
-  edwin: {short:'에드윈',age:28,height:186,appearance:'은빛 장발, 보랏빛 눈',personality:'지적 호기심이 강하고 논리와 연구를 중시한다.',description:'보랏빛 마력을 지닌 마탑주이자 마도공학 분야의 마법학자. 18세에 루미나르 마법 아카데미에 조기입학하고 22세에 졸업했다. 탁월한 마도공학 연구 성과를 인정받아 제국력 840년, 26세의 나이에 역대 최연소 마탑주로 취임했다.'},
-  yurian: {short:'유리안',age:31,height:187,appearance:'금빛 장발, 금안',personality:'온화하고 통찰력 있으며 자비와 책임을 중시한다.',description:'루미나르 대신전의 대신관. 평민 출신으로 산크티아 교황청의 종교정책 아래 제국 내 신전 행정·구휼·신성재판·외교를 총괄한다. 백금색 신성력으로 축복·정화·방호·치유를 행한다. 신년 및 건국 기념 황실 축성을 집전하며, 독립된 군사 지휘계통을 지닌 성기사단과 재난 대응에서 협력한다.'},
+  leonel: {short:'레오넬',rank:'오러 엑스퍼트 (Aura Expert)',age:29,height:190,appearance:'짙은 청색 머리, 푸른 눈',personality:'호쾌하고 친화적이며 현장 실무에 밝다.',description:'마레노스 공작가의 현 가주이자 제국 해군 제독. 제독으로서 제국 해군을 지휘하며 해상 방위와 교역로 보호를 담당한다. 고모 엘레오노라 폰 마레노스가 현 황후로, 황실 외척 가문의 공작이자 독자적인 영지 통치권을 가진 제후이다.'},
+  edwin: {short:'에드윈',rank:'7서클',age:28,height:186,appearance:'은빛 장발, 보랏빛 눈',personality:'지적 호기심이 강하고 논리와 연구를 중시한다.',description:'보랏빛 마력을 지닌 마탑주이자 마도공학 분야의 마법학자. 18세에 루미나르 마법 아카데미에 조기입학하고 22세에 졸업했다. 탁월한 마도공학 연구 성과를 인정받아 제국력 840년, 26세의 나이에 역대 최연소 마탑주로 취임했다.'},
+  yurian: {short:'유리안',rank:'은총 (Grace)',age:31,height:187,appearance:'금빛 장발, 금안',personality:'온화하고 통찰력 있으며 자비와 책임을 중시한다.',description:'루미나르 대신전의 대신관. 평민 출신으로 산크티아 교황청의 종교정책 아래 제국 내 신전 행정·구휼·신성재판·외교를 총괄한다. 백금색 신성력으로 축복·정화·방호·치유를 행한다. 신년 및 건국 기념 황실 축성을 집전하며, 독립된 군사 지휘계통을 지닌 성기사단과 재난 대응에서 협력한다.'},
   ilona: {short:'일로나',age:29,height:163,appearance:'더스티 로즈빛 머리, 올리브 녹안',personality:'사교적이고 능숙하며 협상에 밝다.',description:'베르카인 왕국의 왕실 방계 출신 외교대신이자 아스테르 제국 상주 특명전권대사. 왕국의 독자적인 외교 관계와 교섭을 담당한다.'},
   perla: {short:'페를라',age:26,height:160,appearance:'갈색 머리, 회갈색 눈',personality:'이성적이고 꼼꼼하며 원칙을 중시한다.',description:'아르벨로스 공화국의 원로원 의원. 콘티니 가문 출신으로 대평의회 아래 원로원에서 정책의 심의·의결과 실무를 담당한다.'},
 };
@@ -93,9 +93,9 @@ function createCharacterLeaf(leaf,index){
     body.append(heading);
     const facts=H('dl',{class:'character-facts'});
     const birthday=chronicleData.find(item=>item.type==='birthday' && item.title===p.short+'의 생일');
-    const entries=[['나이',p.age+'세'],['키',p.height+'cm'],['생일',birthday?birthday.date.replace('.', '월 ')+'일':'—'],['상징',person[5]],['외관',p.appearance],['성격',p.personality]];
+    const entries=[['나이',p.age+'세'],['키',p.height+'cm'],['생일',birthday?birthday.date.replace('.', '월 ')+'일':'—'],['상징',person[5]],...(p.rank?[['경지',p.rank]]:[]),['외관',p.appearance],['성격',p.personality]];
     for(const [key,value] of entries){
-      const item=H('div',{class:(key==='외관'||key==='성격')?'fact-wide':''});
+      const item=H('div',{class:(key==='외관'||key==='성격'||key==='경지')?'fact-wide':''});
       item.append(H('dt',{},key),H('dd',{},value));facts.append(item);
     }
     body.append(facts,H('p',{class:'character-description'},p.description));

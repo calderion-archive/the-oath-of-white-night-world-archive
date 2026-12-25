@@ -395,7 +395,18 @@ function showHouse(id,institutionView='tower'){
   if(personId){copy.append(H('small',{},'인물 상세 보기'));card.addEventListener('click',()=>showCharacters(personId,'house'));}
   members.append(card);
  }
- root.append(members);updateHousePageNumber(id);root.scrollTop=0;root.focus({preventScroll:true});
+ root.append(members);
+ if(isTower&&!isAcademy&&r.historicalMembers?.length){
+  root.append(H('h2',{class:'house-subtitle'},'역사적 인물'));
+  const historical=H('div',{class:'house-members'});
+  for(const [name,description] of r.historicalMembers){
+   const card=H('div',{class:'member-card'});
+   card.append(H('strong',{},name),H('span',{},description));
+   historical.append(card);
+  }
+  root.append(historical);
+ }
+ updateHousePageNumber(id);root.scrollTop=0;root.focus({preventScroll:true});
 }
 function backFromHouse(){showAtlas();}
 window.addEventListener('resize',()=>{if(currentPage==='map')renderMapState();},{passive:true});
