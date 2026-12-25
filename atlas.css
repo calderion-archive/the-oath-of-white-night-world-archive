@@ -101,3 +101,7 @@ button.member-card{cursor:pointer;transition:background .2s}button.member-card:h
   .atlas-label.region .map-label-ko{font-size:19px}
   .atlas-label.region .map-label-en{font-size:14px}
 }
+/* Landscape plates use the original image proportions and the existing vellum palette. */
+.atlas-detail-illustration{margin:0 0 clamp(18px,3vw,28px);padding:0;min-width:0}
+.atlas-detail-illustration img{display:block;width:100%;height:auto;border:1px solid #aa9065;box-shadow:0 2px 7px #503a2726}
+.atlas-detail-illustration figcaption{margin:6px 0 0;color:#76603e;font-size:clamp(11px,1.6vw,13px);text-align:center;line-height:1.5}

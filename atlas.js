@@ -323,6 +323,28 @@ function endPointer(e,cancel=false){
 window.addEventListener('pointerup',e=>endPointer(e));
 window.addEventListener('pointercancel',e=>endPointer(e,true));
 mapSvg.addEventListener('click',()=>{if(performance.now()>=blockClickUntil)clearAtlasInfo();});
+// Location illustrations are separate from heraldry and map markers.
+const ATLAS_DETAIL_ART = {
+  "aster": "아스테르 황궁",
+  "frost": "프로스트 북부대공성",
+  "arden": "아르덴 변경백성",
+  "rosenheim": "로젠하임 황도 저택의 장미정원",
+  "valtern": "발테른 황도 저택",
+  "blanche": "블랑셰 황도 저택",
+  "marenos": "마레노스 공작성",
+  "verkain": "베르카인 왕궁",
+  "arvelos": "아르벨로스 원로원 의사당",
+  "sanctia": "산크티아 교황청",
+  "temple": "루미나르 대신전",
+  "tower": "마탑",
+  "academy": "루미나르 마법 아카데미"
+};
+function atlasDetailIllustration(id){
+ const caption=ATLAS_DETAIL_ART[id];if(!caption)return null;
+ const figure=H('figure',{class:'atlas-detail-illustration'});
+ figure.append(H('img',{src:archiveAsset('assets/locations/'+id+'.webp'),alt:caption,width:'1200',height:'675',decoding:'async'}),H('figcaption',{},caption));
+ return figure;
+}
 function showHouse(id,institutionView='tower'){
  if(archiveTurnActive())return;
  const isTower=id==='tower',isTemple=id==='temple',isInstitution=isTower||isTemple;
@@ -342,6 +364,7 @@ function showHouse(id,institutionView='tower'){
    }
    root.append(tabs);
  }
+ const illustration=atlasDetailIllustration(isAcademy?'academy':id);if(illustration)root.append(illustration);
  const familyName=isAcademy?r.academy.name:isTower?'마탑':isTemple?r.name:{aster:'아스테르 황가',frost:'프로스트 대공가',rosenheim:'로젠하임 후작가',arden:'아르덴 변경백가',valtern:'발테른 공작가',blanche:'블랑셰 백작가',marenos:'마레노스 공작가',verkain:'베르카인 왕국',arvelos:'아르벨로스 공화국',sanctia:'산크티아 교황령',tower:'마탑 · 마법 아카데미'}[id];
  const hero=H('div',{class:'house-hero'});hero.append(H('img',{src:isInstitution?archiveAsset(isTemple?'assets/archive-art/map-grand-temple.webp':isAcademy?'assets/archive-art/map-magic-academy.webp':'assets/archive-art/map-magic-tower.webp'):(r.crestAsset||archiveAsset('assets/crests/detail/'+id+'.webp')),alt:isInstitution?(isTemple?r.name:isAcademy?r.academy.name:'마탑'):r.name+' 문장'}));
  const intro=H('div');intro.append(H('p',{class:'english'},isAcademy?r.academy.en:['verkain','arvelos'].includes(id)?r.en:r.house),H('h1',{},familyName),H('p',{class:'territory-name'},isInstitution?r.seat:r.en));
