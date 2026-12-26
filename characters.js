@@ -40,7 +40,7 @@ const CHARACTER_PROFILES = {
   ilona: {short:'일로나',age:29,height:163,appearance:'더스티 로즈빛 머리, 올리브 녹안',personality:'사교적이고 능숙하며 협상에 밝다.',description:'베르카인 왕실의 방계 출신으로, 외교대신이자 아스테르에 머무는 특명전권대사이다. 뛰어난 사교 감각과 협상 수완으로 두 나라를 오가는 외교의 가교 역할을 하며 왕국의 이익을 지키기 위해 교섭에 나선다.'},
   perla: {short:'페를라',age:26,height:160,appearance:'갈색 머리, 회갈색 눈',personality:'이성적이고 꼼꼼하며 원칙을 중시한다.',description:'해상 상업으로 번영한 아르벨로스의 명문 콘티니 가문 출신. 젊은 원로원 의원으로서 대평의회 아래서 나라의 여러 현안을 살피며 동료 의원들과 논의하고 결정에 참여한다. 원칙과 이성을 중시하는 태도가 깊은 인상을 남긴다.'},
   maria: {short:'마리어 1세',age:50,accession:'제국력 821년',portrait:'maria_i.webp',description:'베르카인의 왕관을 쓰고 21년간 왕국을 이끌어 온 여왕. 821년, 스물아홉의 나이에 즉위했다. ‘위대한 마리어(Maria the Magnificent)’, ‘작약의 여왕(The Peony Queen)’으로 불리며, 페르난도 2세와의 혼인으로 인접 독립 공국과 왕조연합을 이루었다. 아스테르와 우호를 지키면서 베르카인만의 외교와 교역망을 넓히고 학술과 예술, 궁정 문화를 후원한다. 신식 체스의 강력한 퀸은 그녀에게서 영감을 얻었다는 일화가 전해진다.'},
-  konrad: {short:'콘라트',rank:'3서클',age:22,birthday:'4월 28일',portrait:'konrad.webp',appearance:'푸른 머리, 옅은 회색 눈',description:'오토 황제와 엘레오노라 황후의 차남이자 루시엘의 동생. 현재 루미나르 마법 아카데미 2학년으로, 청람색 마력을 지닌 원소마법 전공생이다. 생일에는 공식 연회 대신 황실 가족과 아카데미 친구들과 함께 조용히 시간을 보낸다.'},
+  konrad: {short:'콘라트',rank:'3서클',age:22,birthday:'4월 28일',portrait:'konrad.webp',appearance:'푸른 머리, 옅은 회색 눈',description:'오토 황제와 엘레오노라 황후의 차남이자 루시엘의 동생. 현재 루미나르 마법 아카데미 2학년으로, 청람색 마력을 지닌 원소마법 전공생이다. 황궁에서는 제2황자이지만, 아카데미에서는 여느 학생처럼 밀려드는 과제와 시험에 치여 지낸다.'},
   gabriel: {short:'가브리엘',rank:'은총급 신성력 보유 (Grace)',age:28,portrait:'gabriel.webp',appearance:'은발, 청안',description:'교황을 섬기는 성기사단을 이끄는 기사단장이다. 은총급 신성력을 지녔으며, 특히 전투와 무기 강화에 뛰어나다. 성기사들과 함께 신앙과 성지, 순례자들을 지키며 마수로 인한 재난이 닥치면 각국의 신전과 협력해 피해를 입은 이들을 돕는다.'},
 };
 const CHARACTER_LEAVES = [
