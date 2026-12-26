@@ -1770,6 +1770,8 @@ html,body{background:#05080c}
 .world-system-table tbody th{background:#e8dfcc99;font-weight:600;color:#344a68}
 .world-system-table tbody td{background:#fffaf044}
 .world-ranks-table th:first-child{width:32%}
+.world-rank-asset{display:block;width:100%;max-width:640px;height:auto;margin:10px auto 15px}
+.world-rank-text{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
 .world-compare-table th:first-child{width:24%}
 .world-compare-table th:nth-child(2){width:35%}
 .world-system .world-power-note{font-size:clamp(12px,1.45vw,13px)!important;line-height:1.7;padding:10px 12px;border-left:2px solid #b29a6d;background:#e8dfcc80}
@@ -1846,12 +1848,13 @@ html,body{background:#05080c}
     <section class="world-system-section">
       <h3>검기 <small>Aura</small></h3>
       <p>검술을 수련하여 일정 경지에 이른 검사에게 발현되는, 마력과 닮은 힘이다. 검신을 감싼 검기는 검을 더욱 날카롭고 견고하게 만들며 공격의 위력을 높인다. 신체와 무기를 강화하는 데에도 쓰인다. 검술에 대한 숙련과 신체 단련, 집중력은 검기를 일깨우고 자유롭게 다루는 데 중요한 요소이다.</p>
-      <h4>검기의 경지</h4>
-      <table class="world-system-table world-ranks-table" aria-label="검기의 경지"><thead><tr><th scope="col">경지</th><th scope="col">운용 능력</th></tr></thead><tbody><tr><th scope="row">오러 입문자
-Aura Initiate</th><td>검기의 최초 발현 및 일시적 집중.</td></tr><tr><th scope="row">오러 유저
-Aura User</th><td>의식적인 발현과 신체·무기 강화.</td></tr><tr><th scope="row">오러 엑스퍼트
-Aura Expert</th><td>검신 전체에 안정적인 검기 형성, 가시화 및 정밀 제어.</td></tr><tr><th scope="row">오러 마스터
-Aura Master</th><td>밀도·범위·출력을 자유롭게 조절하고 검신 외부로 방출 가능.</td></tr></tbody></table>
+      <h4 class="world-rank-text">검기의 경지</h4>
+      <img class="world-rank-asset" src="assets/archive-art/rank-aura.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1280" height="1132">
+      <table class="world-system-table world-ranks-table world-rank-text" aria-label="검기의 경지"><thead><tr><th scope="col">경지</th><th scope="col">운용 능력</th></tr></thead><tbody><tr><th scope="row">오러 마스터
+Aura Master</th><td>밀도·범위·출력을 자유롭게 조절하고 검신 외부로 방출 가능.</td></tr><tr><th scope="row">오러 엑스퍼트
+Aura Expert</th><td>검신 전체에 안정적인 검기 형성, 가시화 및 정밀 제어.</td></tr><tr><th scope="row">오러 유저
+Aura User</th><td>의식적인 발현과 신체·무기 강화.</td></tr><tr><th scope="row">오러 입문자
+Aura Initiate</th><td>검기의 최초 발현 및 일시적 집중.</td></tr></tbody></table>
       <p>검기의 빛깔과 형태, 위력은 물론 이를 다루는 기량도 검사마다 다르다. 빛깔만으로 경지를 헤아릴 수는 없다. 오러 마스터는 검기의 가장 높은 경지로, 각 나라에서도 손에 꼽을 만큼 드물다. 프로스트의 대공 카일러스와 아스테르 황실근위대 제1기사단의 극소수 기사들이 이 경지에 도달했다.</p>
     </section>
     <section class="world-system-section">
@@ -1862,7 +1865,8 @@ Aura Master</th><td>밀도·범위·출력을 자유롭게 조절하고 검신 �
       <p>개화한 이들이 마법을 익히는 길은 다양하다. 특정한 마법을 직관적으로 발현하는 이도 있고, 스스로 수련하거나 현장에서 경험을 쌓는 이도 있다. 마법 아카데미에 지원하여 입학 심사를 거쳐 전문적인 학문을 배우기도 하지만, 아카데미를 졸업해야만 훌륭한 마법사가 되는 것은 아니다. 마법을 다루는 실력과 학술적 전문성, 학력은 서로 별개이다.</p>
       <h4>마법사의 경지 — 서클</h4>
       <p>마탑에서는 마법의 숙련도를 서클로 나눈다. 마력을 얼마나 능숙하게 다루고 술식을 이해하는지, 복잡한 마법을 얼마나 안정적으로 구현하는지를 살핀다. 많은 마력이나 강력한 공격만으로 높은 서클에 이르는 것은 아니며, 아무리 높은 경지의 마법사라도 모든 분야에 능통한 것은 아니다.</p>
-      <table class="world-system-table world-ranks-table" aria-label="마법의 서클"><thead><tr><th scope="col">서클</th><th scope="col">운용 능력</th></tr></thead><tbody><tr><th scope="row">1서클</th><td>마력 감응 및 기초 술식 구현.</td></tr><tr><th scope="row">2서클</th><td>단순한 마법의 안정적 구현.</td></tr><tr><th scope="row">3서클</th><td>독립적인 마법 운용 및 일반 실무 수행.</td></tr><tr><th scope="row">4서클</th><td>복합 술식 구현 및 전문 분야 응용.</td></tr><tr><th scope="row">5서클</th><td>고난도 술식, 정밀 제어 및 기존 술식 개량.</td></tr><tr><th scope="row">6서클</th><td>복합 마법 체계 설계 및 독자적 고위 술식 창안.</td></tr><tr><th scope="row">7서클</th><td>최고난도 술식 구현 및 기존 마법 체계 확장.</td></tr></tbody></table>
+      <img class="world-rank-asset" src="assets/archive-art/rank-mana.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1280" height="1652">
+      <table class="world-system-table world-ranks-table world-rank-text" aria-label="마법의 서클"><thead><tr><th scope="col">서클</th><th scope="col">운용 능력</th></tr></thead><tbody><tr><th scope="row">7서클</th><td>최고난도 술식 구현 및 기존 마법 체계 확장.</td></tr><tr><th scope="row">6서클</th><td>복합 마법 체계 설계 및 독자적 고위 술식 창안.</td></tr><tr><th scope="row">5서클</th><td>고난도 술식, 정밀 제어 및 기존 술식 개량.</td></tr><tr><th scope="row">4서클</th><td>복합 술식 구현 및 전문 분야 응용.</td></tr><tr><th scope="row">3서클</th><td>독립적인 마법 운용 및 일반 실무 수행.</td></tr><tr><th scope="row">2서클</th><td>단순한 마법의 안정적 구현.</td></tr><tr><th scope="row">1서클</th><td>마력 감응 및 기초 술식 구현.</td></tr></tbody></table>
       <h4>서클 측정 <small>Circle Assessment</small></h4>
       <p>자신의 경지가 궁금한 마법사는 마법 아카데미에서 마탑의 공통 기준에 따른 서클 측정을 받고 그 결과를 증명서로 발급받을 수 있다. 아카데미의 학생이나 졸업생이 아니더라도 신청할 수 있으며, 수련 후 다시 측정받는 것도 가능하다.</p>
       <dl class="world-assessment">
@@ -1877,11 +1881,12 @@ Aura Master</th><td>밀도·범위·출력을 자유롭게 조절하고 검신 �
       <p>일반 마력과는 다른 백금빛 공명의 힘이다. 신전에서는 이를 야훼에게서 비롯된 힘이라 여긴다. 신성력을 받아들이고 공명하며 다루는 능력은 사람마다 다르고, 수련을 통해 더욱 발전시킬 수 있다. 신앙과 기도, 종교 의례와 성물은 신성력을 다루는 데 도움을 준다. 그러나 신성력의 크기가 곧 선량함이나 신앙심의 깊이, 신의 총애를 나타내지는 않는다.</p>
       <h4>신성력의 등급</h4>
       <p>신전에서는 신성력을 얼마나 능숙하게 발현하고 다루는지에 따라 네 가지 등급으로 나눈다.</p>
-      <table class="world-system-table world-ranks-table" aria-label="신성력의 등급"><thead><tr><th scope="col">등급</th><th scope="col">운용 능력</th></tr></thead><tbody><tr><th scope="row">각성급
-Awakening</th><td>신성력의 최초 발현.</td></tr><tr><th scope="row">현현급
-Manifestation</th><td>의식적인 발현 및 기초 운용.</td></tr><tr><th scope="row">공명급
-Resonance</th><td>안정적이고 정밀한 운용 및 전문 분야 응용.</td></tr><tr><th scope="row">은총급
-Grace</th><td>고도의 출력·제어력을 바탕으로 복합적이고 고난도인 현상 구현.</td></tr></tbody></table>
+      <img class="world-rank-asset" src="assets/archive-art/rank-divine.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1280" height="1132">
+      <table class="world-system-table world-ranks-table world-rank-text" aria-label="신성력의 등급"><thead><tr><th scope="col">등급</th><th scope="col">운용 능력</th></tr></thead><tbody><tr><th scope="row">은총급
+Grace</th><td>고도의 출력·제어력을 바탕으로 복합적이고 고난도인 현상 구현.</td></tr><tr><th scope="row">공명급
+Resonance</th><td>안정적이고 정밀한 운용 및 전문 분야 응용.</td></tr><tr><th scope="row">현현급
+Manifestation</th><td>의식적인 발현 및 기초 운용.</td></tr><tr><th scope="row">각성급
+Awakening</th><td>신성력의 최초 발현.</td></tr></tbody></table>
       <p>은총급은 신전에서 정한 가장 높은 경지의 이름이다. 성직자들은 주로 치유와 정화, 축성, 방호를 수련하고, 성기사들은 신성력으로 신체와 무기를 강화하여 전투에 활용한다. 신성력을 지녔다고 반드시 신전에 몸담는 것은 아니며, 신성력을 발현하지 못해도 성직의 길을 걸을 수 있다.</p>
     </section>
     <section class="world-system-section">
@@ -3359,7 +3364,7 @@ const CHARACTER_PROFILES = {
   yurian: {short:'유리안',rank:'은총급 신성력 보유 (Grace)',age:31,height:187,appearance:'금빛 장발, 금안',personality:'온화하고 통찰력 있으며 자비와 책임을 중시한다.',description:'평민 출신으로 루미나르 대신전의 대신관이 된 인물. 제국 각지의 신전과 성직자들을 살피며 구휼, 신성재판, 종교 외교를 맡고 있다. 백금색 신성력은 축성·정화·방호에 뛰어나며 축복과 치유에도 쓰인다. 매년 황제의 신년 및 건국 기념 축성을 집전하고, 재난이 닥치면 성기사단과 힘을 모은다.'},
   ilona: {short:'일로나',age:29,height:163,appearance:'더스티 로즈빛 머리, 올리브 녹안',personality:'사교적이고 능숙하며 협상에 밝다.',description:'베르카인 왕실의 방계 출신으로, 외교대신이자 아스테르에 머무는 특명전권대사이다. 뛰어난 사교 감각과 협상 수완으로 두 나라를 오가는 외교의 가교 역할을 하며 왕국의 이익을 지키기 위해 교섭에 나선다.'},
   perla: {short:'페를라',age:26,height:160,appearance:'갈색 머리, 회갈색 눈',personality:'이성적이고 꼼꼼하며 원칙을 중시한다.',description:'해상 상업으로 번영한 아르벨로스의 명문 콘티니 가문 출신. 젊은 원로원 의원으로서 대평의회 아래서 나라의 여러 현안을 살피며 동료 의원들과 논의하고 결정에 참여한다. 원칙과 이성을 중시하는 태도가 깊은 인상을 남긴다.'},
-  maria: {short:'마리어 1세',age:50,accession:'제국력 821년',portrait:'maria_i.webp',description:'베르카인의 왕관을 쓰고 21년간 왕국을 이끌어 온 여왕. 821년, 스물아홉의 나이에 즉위했다. ‘위대한 마리어(Maria the Magnificent)’, ‘작약의 여왕(The Peony Queen)’으로 불리며, 페르난도 2세와의 혼인으로 인접 독립 공국과 왕조연합을 이루었다. 아스테르와 우호를 지키면서 베르카인만의 외교와 교역망을 넓히고 학술과 예술, 궁정 문화를 후원한다. 신식 체스의 강력한 퀸은 그녀에게서 영감을 얻었다는 일화가 전해진다.'},
+  maria: {short:'마리어 1세',age:50,accession:'제국력 821년',portrait:'maria_i.webp',description:'‘위대한 마리어(Maria the Magnificent)’, ‘작약의 여왕(The Peony Queen)’이라 불리는 베르카인의 국왕. 821년, 스물아홉에 왕관을 쓴 이래 탁월한 판단력과 외교 수완으로 왕국의 번영을 이끌어 왔다. 아스테르와의 우호를 지키면서 베르카인만의 교역망을 넓혔으며, 학술과 예술을 아낌없이 후원하여 왕국의 궁정 문화를 꽃피웠다. 대륙에 널리 퍼진 신식 체스의 강력한 퀸은 그녀의 통치에서 영감을 얻었다는 일화가 전해진다.'},
   konrad: {short:'콘라트',rank:'3서클',age:22,birthday:'4월 28일',portrait:'konrad.webp',appearance:'푸른 머리, 옅은 회색 눈',description:'오토 황제와 엘레오노라 황후의 차남이자 루시엘의 동생. 현재 루미나르 마법 아카데미 2학년으로, 청람색 마력을 지닌 원소마법 전공생이다. 황궁에서는 제2황자이지만, 아카데미에서는 여느 학생처럼 밀려드는 과제와 시험에 치여 지낸다.'},
   gabriel: {short:'가브리엘',rank:'은총급 신성력 보유 (Grace)',age:28,portrait:'gabriel.webp',appearance:'은발, 청안',description:'교황을 섬기는 성기사단을 이끄는 기사단장이다. 은총급 신성력을 지녔으며, 특히 전투와 무기 강화에 뛰어나다. 성기사들과 함께 신앙과 성지, 순례자들을 지키며 마수로 인한 재난이 닥치면 각국의 신전과 협력해 피해를 입은 이들을 돕는다.'},
 };
