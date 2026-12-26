@@ -1730,7 +1730,8 @@ html,body{background:#05080c}
 .world-heading p{font:600 11px var(--serif-en);letter-spacing:.16em;margin:4px 0 0;color:#847153}
 .world-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b7a789 transparent;padding:4px 4px 12px 0;touch-action:pan-y}
 .world-scroll h2{font-size:clamp(17px,2.4vw,21px);font-weight:600;color:#344a68;margin:14px 0 8px}
-.world-scroll p{font-size:clamp(13px,1.65vw,15px);line-height:1.75;margin:0;color:#40372e;word-break:keep-all;overflow-wrap:anywhere}
+.world-scroll{--world-reading-size:clamp(13px,1.65vw,15px);--world-reading-leading:1.75}
+.world-scroll p{font-size:var(--world-reading-size);line-height:var(--world-reading-leading);margin:0;color:#40372e;word-break:keep-all;overflow-wrap:anywhere}
 .world-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
 .world-country-list{list-style:none;margin:0;padding:0}
 .world-country-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #bba98d66}
@@ -1764,16 +1765,48 @@ html,body{background:#05080c}
 .world-system h4{font-size:clamp(14px,1.9vw,17px);margin:18px 0 7px;color:#4b5361;font-weight:700}
 .world-system h3 small,.world-system h4 small{font:600 .72em var(--serif-en);color:#7b694d;margin-left:5px}
 .world-system p+p{margin-top:8px}
-.world-system-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:10px 0 12px;font-size:clamp(12px,1.55vw,14px);line-height:1.6;color:#40372e}
-.world-system-table th,.world-system-table td{padding:8px 10px;border:1px solid #bba98d;text-align:left;vertical-align:top;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
-.world-system-table thead th{background:#ded2b9;color:#344a68;font-weight:700}
-.world-system-table tbody th{background:#e8dfcc99;font-weight:600;color:#344a68}
-.world-system-table tbody td{background:#fffaf044}
-.world-ranks-table th:first-child{width:32%}
-.world-rank-asset{display:block;width:100%;max-width:640px;height:auto;margin:10px auto 15px}
-.world-rank-text{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
-.world-compare-table th:first-child{width:24%}
+.world-rank-card{
+ position:relative;isolation:isolate;overflow:hidden;min-width:0;margin:12px 0 15px;
+ padding:clamp(16px,2.8vw,26px) clamp(14px,3.4vw,28px) clamp(22px,3.5vw,30px);
+ color:#40372e;background:linear-gradient(135deg,#fffdf5 0%,#f7f1e4 50%,#efe5d3 100%);
+ border:1px solid #a4a9b5;border-radius:3px;
+ box-shadow:inset 0 0 0 3px #fcf9ef,inset 0 0 0 4px #b3b9c285;
+ --rank-rose-size:clamp(72px,11vw,99px);
+}
+.world-rank-card::before,.world-rank-card::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:var(--rank-rose-size);height:var(--rank-rose-size);
+ background:url("assets/archive-art/atlas-border-rose.webp") center/contain no-repeat;opacity:.94;
+}
+.world-rank-card::before{right:-2px;top:-2px}
+.world-rank-card::after{left:-2px;bottom:-2px;transform:rotate(180deg)}
+.world-system .world-rank-card .world-rank-card-title{
+ margin:0 0 10px;padding:0 calc(var(--rank-rose-size) * .64) 8px 0;
+ font-size:clamp(14px,1.9vw,17px);font-weight:600;line-height:1.5;
+ color:#263650;border-bottom:1px solid #adb5c47a;letter-spacing:normal;font-stretch:normal;
+}
+.world-rank-card-title small{
+ display:block;margin:2px 0 0!important;color:#526887!important;
+ font-size:.78em!important;font-weight:500!important;letter-spacing:normal;
+}
+.world-system-table{
+ width:100%;table-layout:fixed;border-collapse:collapse;margin:0;
+ font-family:inherit;font-size:var(--world-reading-size);line-height:var(--world-reading-leading);
+ font-stretch:normal;letter-spacing:normal;color:#40372e;
+}
+.world-system-table th,.world-system-table td{
+ padding:8px 10px;border:1px solid #adb5c47a;text-align:left;vertical-align:middle;
+ font-family:inherit;font-size:inherit;line-height:inherit;letter-spacing:normal;font-stretch:normal;
+ white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+}
+.world-system-table thead th{background:#adb5c437;color:#263650;font-weight:600}
+.world-system-table tbody th{background:#adb5c418;font-weight:600;color:#263650}
+.world-system-table tbody td{background:#fffdf54f;font-weight:400}
+.world-ranks-table th:first-child{width:32%;text-align:center}
+.world-compare-table th:first-child{width:24%;text-align:center}
 .world-compare-table th:nth-child(2){width:35%}
+.world-rank-en{display:block;color:#526887;font-family:inherit;font-size:.88em;font-weight:400;line-height:1.5}
+.world-rank-top{display:block;margin-top:3px;color:#263650;font-weight:600}
 .world-system .world-power-note{font-size:clamp(12px,1.45vw,13px)!important;line-height:1.7;padding:10px 12px;border-left:2px solid #b29a6d;background:#e8dfcc80}
 .world-assessment{margin:10px 0 0;border-top:1px solid #bba98d;font-size:clamp(12px,1.55vw,14px);line-height:1.7}
 .world-assessment div{display:grid;grid-template-columns:minmax(88px,23%) minmax(0,1fr);gap:10px;padding:8px 5px;border-bottom:1px solid #bba98d88}
@@ -1781,7 +1814,8 @@ html,body{background:#05080c}
 .world-assessment dd{margin:0;color:#40372e;word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:599px){
  .world-nations .world-country-list{display:block}
- .world-system-table th,.world-system-table td{padding:6px 5px;font-size:12px;line-height:1.55}
+ .world-rank-card{--rank-rose-size:70px;padding:14px 12px 22px}
+ .world-system-table th,.world-system-table td{padding:7px 5px;font-size:inherit;line-height:inherit}
  .world-compare-table th:first-child{width:23%}
  .world-compare-table th:nth-child(2){width:33%}
  .world-ranks-table th:first-child{width:35%}
@@ -1840,22 +1874,18 @@ html,body{background:#05080c}
     </ul></section>
    <section class="world-system" aria-labelledby="worldPowerHeading">
     <h2 id="worldPowerHeading">검기 · 마력 · 신성력</h2>
-    <img class="world-rank-asset" src="assets/archive-art/rank-compare.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1280" height="1192">
-     <table class="world-system-table world-compare-table world-rank-text" aria-label="검기·마력·신성력 비교"><thead><tr><th scope="col">힘</th><th scope="col">주요 활용</th><th scope="col">경지 및 기준</th></tr></thead><tbody><tr><th scope="row">검기 (Aura)</th><td>신체·무기 강화, 검기 응집·방출</td><td>4단계 · 검술 및 제어 능력
-최고: 오러 마스터</td></tr><tr><th scope="row">마력 (Mana)</th><td>원소·강화·치유·결계, 마도공학</td><td>1~7서클 · 마탑의 학술 기준
-최고: 7서클</td></tr><tr><th scope="row">신성력 (Divine Power)</th><td>치유·정화·축성·방호·전투</td><td>4등급 · 신전의 운용 능력 기준
-최고: 은총급(Grace)</td></tr></tbody></table>
+    <div class="world-rank-card">
+      <h4 class="world-rank-card-title">세 가지 힘의 비교<small lang="en">AURA · MANA · DIVINE POWER</small></h4>
+      <table class="world-system-table world-compare-table" aria-label="검기·마력·신성력 비교"><thead><tr><th scope="col">힘</th><th scope="col">주요 활용</th><th scope="col">경지 및 기준</th></tr></thead><tbody><tr><th scope="row">검기<span class="world-rank-en" lang="en">Aura</span></th><td>신체·무기 강화, 검기 응집·방출</td><td>4단계 · 검술 및 제어 능력<span class="world-rank-top">최고: 오러 마스터</span></td></tr><tr><th scope="row">마력<span class="world-rank-en" lang="en">Mana</span></th><td>원소·강화·치유·결계, 마도공학</td><td>1~7서클 · 마탑의 학술 기준<span class="world-rank-top">최고: 7서클</span></td></tr><tr><th scope="row">신성력<span class="world-rank-en" lang="en">Divine Power</span></th><td>치유·정화·축성·방호·전투</td><td>4등급 · 신전의 운용 능력 기준<span class="world-rank-top">최고: 은총급(Grace)</span></td></tr></tbody></table>
+      </div>
     <p class="world-power-note">검기와 마력, 신성력은 저마다 다른 방식으로 발현되고 쓰인다. 하나의 대상에 서로 다른 힘을 함께 사용할 수도 있으며, 어느 한쪽이 언제나 더 강한 것은 아니다.</p>
     <section class="world-system-section">
       <h3>검기 <small>Aura</small></h3>
       <p>검술을 수련하여 일정 경지에 이른 검사에게 발현되는, 마력과 닮은 힘이다. 검신을 감싼 검기는 검을 더욱 날카롭고 견고하게 만들며 공격의 위력을 높인다. 신체와 무기를 강화하는 데에도 쓰인다. 검술에 대한 숙련과 신체 단련, 집중력은 검기를 일깨우고 자유롭게 다루는 데 중요한 요소이다.</p>
-      <h4 class="world-rank-text">검기의 경지</h4>
-      <img class="world-rank-asset" src="assets/archive-art/rank-aura.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1280" height="1132">
-      <table class="world-system-table world-ranks-table world-rank-text" aria-label="검기의 경지"><thead><tr><th scope="col">경지</th><th scope="col">운용 능력</th></tr></thead><tbody><tr><th scope="row">오러 마스터
-Aura Master</th><td>밀도·범위·출력을 자유롭게 조절하고 검신 외부로 방출 가능.</td></tr><tr><th scope="row">오러 엑스퍼트
-Aura Expert</th><td>검신 전체에 안정적인 검기 형성, 가시화 및 정밀 제어.</td></tr><tr><th scope="row">오러 유저
-Aura User</th><td>의식적인 발현과 신체·무기 강화.</td></tr><tr><th scope="row">오러 입문자
-Aura Initiate</th><td>검기의 최초 발현 및 일시적 집중.</td></tr></tbody></table>
+      <div class="world-rank-card">
+      <h4 class="world-rank-card-title">검기의 경지<small lang="en">AURA</small></h4>
+      <table class="world-system-table world-ranks-table" aria-label="검기의 경지"><thead><tr><th scope="col">경지</th><th scope="col">운용 능력</th></tr></thead><tbody><tr><th scope="row">오러 마스터<span class="world-rank-en" lang="en">Aura Master</span></th><td>밀도·범위·출력을 자유롭게 조절하고 검신 외부로 방출 가능.</td></tr><tr><th scope="row">오러 엑스퍼트<span class="world-rank-en" lang="en">Aura Expert</span></th><td>검신 전체에 안정적인 검기 형성, 가시화 및 정밀 제어.</td></tr><tr><th scope="row">오러 유저<span class="world-rank-en" lang="en">Aura User</span></th><td>의식적인 발현과 신체·무기 강화.</td></tr><tr><th scope="row">오러 입문자<span class="world-rank-en" lang="en">Aura Initiate</span></th><td>검기의 최초 발현 및 일시적 집중.</td></tr></tbody></table>
+      </div>
       <p>검기의 빛깔과 형태, 위력은 물론 이를 다루는 기량도 검사마다 다르다. 빛깔만으로 경지를 헤아릴 수는 없다. 오러 마스터는 검기의 가장 높은 경지로, 각 나라에서도 손에 꼽을 만큼 드물다. 프로스트의 대공 카일러스와 아스테르 황실근위대 제1기사단의 극소수 기사들이 이 경지에 도달했다.</p>
     </section>
     <section class="world-system-section">
@@ -1866,8 +1896,10 @@ Aura Initiate</th><td>검기의 최초 발현 및 일시적 집중.</td></tr></t
       <p>개화한 이들이 마법을 익히는 길은 다양하다. 특정한 마법을 직관적으로 발현하는 이도 있고, 스스로 수련하거나 현장에서 경험을 쌓는 이도 있다. 마법 아카데미에 지원하여 입학 심사를 거쳐 전문적인 학문을 배우기도 하지만, 아카데미를 졸업해야만 훌륭한 마법사가 되는 것은 아니다. 마법을 다루는 실력과 학술적 전문성, 학력은 서로 별개이다.</p>
       <h4>마법사의 경지 — 서클</h4>
       <p>마탑에서는 마법의 숙련도를 서클로 나눈다. 마력을 얼마나 능숙하게 다루고 술식을 이해하는지, 복잡한 마법을 얼마나 안정적으로 구현하는지를 살핀다. 많은 마력이나 강력한 공격만으로 높은 서클에 이르는 것은 아니며, 아무리 높은 경지의 마법사라도 모든 분야에 능통한 것은 아니다.</p>
-      <img class="world-rank-asset" src="assets/archive-art/rank-mana.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1280" height="1652">
-      <table class="world-system-table world-ranks-table world-rank-text" aria-label="마법의 서클"><thead><tr><th scope="col">서클</th><th scope="col">운용 능력</th></tr></thead><tbody><tr><th scope="row">7서클</th><td>최고난도 술식 구현 및 기존 마법 체계 확장.</td></tr><tr><th scope="row">6서클</th><td>복합 마법 체계 설계 및 독자적 고위 술식 창안.</td></tr><tr><th scope="row">5서클</th><td>고난도 술식, 정밀 제어 및 기존 술식 개량.</td></tr><tr><th scope="row">4서클</th><td>복합 술식 구현 및 전문 분야 응용.</td></tr><tr><th scope="row">3서클</th><td>독립적인 마법 운용 및 일반 실무 수행.</td></tr><tr><th scope="row">2서클</th><td>단순한 마법의 안정적 구현.</td></tr><tr><th scope="row">1서클</th><td>마력 감응 및 기초 술식 구현.</td></tr></tbody></table>
+      <div class="world-rank-card">
+      <h4 class="world-rank-card-title">마력의 서클<small lang="en">MANA</small></h4>
+      <table class="world-system-table world-ranks-table" aria-label="마법의 서클"><thead><tr><th scope="col">서클</th><th scope="col">운용 능력</th></tr></thead><tbody><tr><th scope="row">7서클</th><td>최고난도 술식 구현 및 기존 마법 체계 확장.</td></tr><tr><th scope="row">6서클</th><td>복합 마법 체계 설계 및 독자적 고위 술식 창안.</td></tr><tr><th scope="row">5서클</th><td>고난도 술식, 정밀 제어 및 기존 술식 개량.</td></tr><tr><th scope="row">4서클</th><td>복합 술식 구현 및 전문 분야 응용.</td></tr><tr><th scope="row">3서클</th><td>독립적인 마법 운용 및 일반 실무 수행.</td></tr><tr><th scope="row">2서클</th><td>단순한 마법의 안정적 구현.</td></tr><tr><th scope="row">1서클</th><td>마력 감응 및 기초 술식 구현.</td></tr></tbody></table>
+      </div>
       <h4>서클 측정 <small>Circle Assessment</small></h4>
       <p>자신의 경지가 궁금한 마법사는 마법 아카데미에서 마탑의 공통 기준에 따른 서클 측정을 받고 그 결과를 증명서로 발급받을 수 있다. 아카데미의 학생이나 졸업생이 아니더라도 신청할 수 있으며, 수련 후 다시 측정받는 것도 가능하다.</p>
       <dl class="world-assessment">
@@ -1882,12 +1914,10 @@ Aura Initiate</th><td>검기의 최초 발현 및 일시적 집중.</td></tr></t
       <p>일반 마력과는 다른 백금빛 공명의 힘이다. 신전에서는 이를 야훼에게서 비롯된 힘이라 여긴다. 신성력을 받아들이고 공명하며 다루는 능력은 사람마다 다르고, 수련을 통해 더욱 발전시킬 수 있다. 신앙과 기도, 종교 의례와 성물은 신성력을 다루는 데 도움을 준다. 그러나 신성력의 크기가 곧 선량함이나 신앙심의 깊이, 신의 총애를 나타내지는 않는다.</p>
       <h4>신성력의 등급</h4>
       <p>신전에서는 신성력을 얼마나 능숙하게 발현하고 다루는지에 따라 네 가지 등급으로 나눈다.</p>
-      <img class="world-rank-asset" src="assets/archive-art/rank-divine.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1280" height="1132">
-      <table class="world-system-table world-ranks-table world-rank-text" aria-label="신성력의 등급"><thead><tr><th scope="col">등급</th><th scope="col">운용 능력</th></tr></thead><tbody><tr><th scope="row">은총급
-Grace</th><td>고도의 출력·제어력을 바탕으로 복합적이고 고난도인 현상 구현.</td></tr><tr><th scope="row">공명급
-Resonance</th><td>안정적이고 정밀한 운용 및 전문 분야 응용.</td></tr><tr><th scope="row">현현급
-Manifestation</th><td>의식적인 발현 및 기초 운용.</td></tr><tr><th scope="row">각성급
-Awakening</th><td>신성력의 최초 발현.</td></tr></tbody></table>
+      <div class="world-rank-card">
+      <h4 class="world-rank-card-title">신성력의 등급<small lang="en">DIVINE POWER</small></h4>
+      <table class="world-system-table world-ranks-table" aria-label="신성력의 등급"><thead><tr><th scope="col">등급</th><th scope="col">운용 능력</th></tr></thead><tbody><tr><th scope="row">은총급<span class="world-rank-en" lang="en">Grace</span></th><td>고도의 출력·제어력을 바탕으로 복합적이고 고난도인 현상 구현.</td></tr><tr><th scope="row">공명급<span class="world-rank-en" lang="en">Resonance</span></th><td>안정적이고 정밀한 운용 및 전문 분야 응용.</td></tr><tr><th scope="row">현현급<span class="world-rank-en" lang="en">Manifestation</span></th><td>의식적인 발현 및 기초 운용.</td></tr><tr><th scope="row">각성급<span class="world-rank-en" lang="en">Awakening</span></th><td>신성력의 최초 발현.</td></tr></tbody></table>
+      </div>
       <p>은총급은 신전에서 정한 가장 높은 경지의 이름이다. 성직자들은 주로 치유와 정화, 축성, 방호를 수련하고, 성기사들은 신성력으로 신체와 무기를 강화하여 전투에 활용한다. 신성력을 지녔다고 반드시 신전에 몸담는 것은 아니며, 신성력을 발현하지 못해도 성직의 길을 걸을 수 있다.</p>
     </section>
     <section class="world-system-section">
