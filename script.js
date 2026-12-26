@@ -312,6 +312,13 @@ const chronicleData = [
         desc: "선황 프리드리히 폰 아스테르의 서거 이후 오토 폰 아스테르가 황위를 계승하다."
     },
     {
+        year: 817,
+        date: "",
+        type: "history",
+        title: "이슈트반 왕자 탄생",
+        desc: "훗날 베르카인 제1왕자가 되는 이슈트반 바토리가 마리어 바토리와 페르난도 2세 사이에서 태어나다."
+    },
+    {
         year: 818,
         date: "09.10",
         type: "history",
@@ -324,6 +331,13 @@ const chronicleData = [
         type: "history",
         title: "콘라트 황자 탄생",
         desc: "아스테르 황실의 차남 콘라트 폰 아스테르가 태어나다."
+    },
+    {
+        year: 821,
+        date: "",
+        type: "history",
+        title: "마리어 1세 즉위",
+        desc: "마리어 바토리가 유력 귀족과 고위 성직자의 동의를 얻어 29세에 베르카인 왕위에 오르다."
     },
     {
         year: 823,

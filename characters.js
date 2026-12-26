@@ -1,6 +1,6 @@
 /* The Oath of White Night — the character leaves of the world archive.
    All page numbers are assigned from the same ordered manifest. */
-const CHARACTER_ORDER = ['luciel','cailus','serena','rosalind','adrian','leonel','edwin','yurian','ilona','perla'];
+const CHARACTER_ORDER = ['luciel','cailus','serena','rosalind','adrian','leonel','edwin','yurian','ilona','perla','maria','konrad','gabriel'];
 const CHARACTER_INDEX = [CHARACTER_ORDER.slice(0,4), CHARACTER_ORDER.slice(4)];
 const ORIGINAL_STORY_ROLES = {luciel:'서브남주',cailus:'남주인공',serena:'여주인공',rosalind:'악녀'};
 const PREFERRED_HOUSE_ORDER = ['aster','frost','arden','rosenheim','valtern','blanche','marenos','verkain','arvelos','sanctia','temple','tower'];
@@ -39,6 +39,9 @@ const CHARACTER_PROFILES = {
   yurian: {short:'유리안',rank:'은총급 신성력 보유 (Grace)',age:31,height:187,appearance:'금빛 장발, 금안',personality:'온화하고 통찰력 있으며 자비와 책임을 중시한다.',description:'루미나르 대신전의 대신관. 평민 출신으로 산크티아 교황청의 종교정책 아래 제국 내 신전 행정·구휼·신성재판·외교를 총괄한다. 백금색 신성력으로 축성·정화·방호에 특화되어 있으며 축복과 치유도 행한다. 신년 및 건국 기념 황실 축성을 집전하며, 독립된 군사 지휘계통을 지닌 성기사단과 재난 대응에서 협력한다.'},
   ilona: {short:'일로나',age:29,height:163,appearance:'더스티 로즈빛 머리, 올리브 녹안',personality:'사교적이고 능숙하며 협상에 밝다.',description:'베르카인 왕국의 왕실 방계 출신 외교대신이자 아스테르 제국 상주 특명전권대사. 왕국의 독자적인 외교 관계와 교섭을 담당한다.'},
   perla: {short:'페를라',age:26,height:160,appearance:'갈색 머리, 회갈색 눈',personality:'이성적이고 꼼꼼하며 원칙을 중시한다.',description:'아르벨로스 공화국의 원로원 의원. 콘티니 가문 출신으로 대평의회 아래 원로원에서 정책의 심의·의결과 실무를 담당한다.'},
+  maria: {short:'마리어 1세',age:50,accession:'제국력 821년',portrait:'maria_i.webp',description:'베르카인 왕국의 현 국왕. 29세에 즉위하였으며, ‘위대한 마리어(Maria the Magnificent)’, ‘작약의 여왕(The Peony Queen)’으로 불린다. 페르난도 2세와의 혼인으로 인접 독립 공국과 왕조연합을 맺었다. 아스테르와의 우호를 유지하면서 독자적인 외교·교역망을 넓혔으며 학술·예술·궁정 문화를 후원한다. 신식 체스의 강력한 퀸이 그녀의 통치 역량에서 유래했다는 일화가 전해진다.'},
+  konrad: {short:'콘라트',rank:'3서클',age:22,birthday:'4월 28일',portrait:'konrad.webp',appearance:'푸른 머리, 옅은 회색 눈',description:'오토 황제와 엘레오노라 황후의 차남이자 루시엘 황태자의 동생. 루미나르 마법 아카데미 2학년으로 원소마법을 전공하며 청람색 마력을 지녔다. 생일은 별도의 공식 탄신연회 없이 황실 가족 및 아카데미 친구들과 사적으로 기념한다.'},
+  gabriel: {short:'가브리엘',rank:'은총급 신성력 보유 (Grace)',age:28,portrait:'gabriel.webp',appearance:'은발, 청안',description:'교황 직속 성기사단의 최고책임자(Grand Master). 은총급 신성력 보유자로 전투와 무기 강화에 특화되어 있다. 교황 아래 성기사단의 지휘체계를 총괄하며 신앙 수호와 성지·순례자 보호, 구휼 및 마수 재난 공동 대응을 수행한다.'},
 };
 const CHARACTER_LEAVES = [
   ...CHARACTER_INDEX.map((ids,i)=>({key:'directory:'+i,ids,type:'directory'})),
@@ -61,7 +64,7 @@ function makePortrait(id,small=false){
   const stage=H('div',{class:'portrait-wreath-stage '+(small?'directory-portrait':'profile-portrait')});
   const frame=H('div',{class:'portrait-frame'});
   frame.append(H('img',{
-    src:archiveAsset('assets/characters/'+id+'.webp'),
+    src:CHARACTER_PROFILES[id].portrait || archiveAsset('assets/characters/'+id+'.webp'),
     alt:CHARACTER_PROFILES[id].short+' 초상화',
     width:'960',height:'960',draggable:'false',decoding:'async'
   }));
@@ -74,7 +77,7 @@ function createCharacterLeaf(leaf,index){
   const body=H('div',{class:'character-leaf-body'});
   if(leaf.type==='directory'){
     if(index===0){const title=H('h1',{class:'directory-heading'});title.append(H('img',{class:'ink-title',src:'assets/archive-art/heading-characters.webp',alt:'등장인물'}));body.append(title);}
-    const grid=H('div',{class:'portrait-grid '+(leaf.ids.length===4?'two-rows':'three-rows')});
+    const grid=H('div',{class:'portrait-grid '+(leaf.ids.length===4?'two-rows':leaf.ids.length===9?'nine-portraits':'three-rows')});
     for(const id of leaf.ids){
       const button=H('button',{class:'portrait-card',type:'button','data-person':id,'aria-label':ATLAS.people[id][0]+' 상세 페이지'});
       button.append(makePortrait(id,true));
@@ -93,7 +96,7 @@ function createCharacterLeaf(leaf,index){
     body.append(heading);
     const facts=H('dl',{class:'character-facts'});
     const birthday=chronicleData.find(item=>item.type==='birthday' && item.title===p.short+'의 생일');
-    const entries=[['나이',p.age+'세'],['키',p.height+'cm'],['생일',birthday?birthday.date.replace('.', '월 ')+'일':'—'],['상징',person[5]],...(p.rank?[['경지',p.rank]]:[]),['외관',p.appearance],['성격',p.personality]];
+    const entries=[['나이',p.age+'세'],...(p.height?[['키',p.height+'cm']]:[]),...(birthday||p.birthday?[['생일',birthday?birthday.date.replace('.', '월 ')+'일':p.birthday]]:[]),...(person[5]?[['상징',person[5]]]:[]),...(p.accession?[['즉위',p.accession]]:[]),...(p.rank?[['경지',p.rank]]:[]),...(p.appearance?[['외관',p.appearance]]:[]),...(p.personality?[['성격',p.personality]]:[])];
     for(const [key,value] of entries){
       const item=H('div',{class:(key==='외관'||key==='성격'||key==='경지')?'fact-wide':''});
       item.append(H('dt',{},key),H('dd',{},value));facts.append(item);
@@ -186,7 +189,7 @@ characterNext.addEventListener('click',()=>navigateCharacter(1));
 characterBack.addEventListener('click',backFromCharacters);
 document.getElementById('characterMainContents').addEventListener('click',()=>{if(archiveTurnActive())return;finishCharacterTurn();setHidden(characterScene,true);showToc();});
 document.getElementById('chroniclePrevious').addEventListener('click',()=>{
-  showCharacters('perla','map');
+  showCharacters(CHARACTER_ORDER[CHARACTER_ORDER.length-1],'map');
 });
 characterSpread.addEventListener('change',()=>{if(currentPage==='characters'){finishCharacterTurn();renderCharacterBook();}});
 characterBook.addEventListener('click',e=>{

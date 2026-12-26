@@ -142,3 +142,22 @@
 #chronicleBack{justify-self:start}
 #chroniclePrevious{justify-self:end;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px;cursor:pointer;font-size:11px}
 .chronicle-page-number{font:500 14px var(--serif-en);letter-spacing:.08em}
+
+/* Nine portraits on the second directory only; keep the original four. */
+.directory-leaf .portrait-grid.nine-portraits{
+  grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));
+  flex:1;min-height:0;height:auto;align-content:stretch;align-items:stretch;
+  gap:clamp(5px,1.2svh,12px) clamp(6px,1.5vw,12px);padding-inline:4px;
+}
+.directory-leaf .nine-portraits .portrait-card{
+  container-type:size;justify-content:center;gap:4px;--portrait-caption:clamp(10px,12cqi,17px);
+}
+.directory-leaf .nine-portraits .portrait-card .directory-portrait{
+  width:min(96%,max(24px,calc(100cqh - var(--portrait-caption)*1.3 - 8px)));height:auto;aspect-ratio:1;flex:none;margin:0;
+}
+.directory-leaf .nine-portraits .directory-character-name{
+  font-size:var(--portrait-caption);white-space:nowrap;line-height:1.3;letter-spacing:0;
+}
+@media(orientation:landscape) and (max-height:600px){
+  .directory-leaf .nine-portraits .portrait-card{--portrait-caption:clamp(10px,10cqi,14px);gap:3px}
+}
