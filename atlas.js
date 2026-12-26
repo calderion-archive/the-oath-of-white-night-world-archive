@@ -376,7 +376,7 @@ function showHouse(id,institutionView='tower'){
  if(id==='sanctia')intro.append(H('p',{class:'motto'},'교황 요한 24세 · 독립 신정국가'));
  hero.append(intro);root.append(hero);
  const info=H('dl',{class:'house-info'});
- for(const [k,v] of (isAcademy?[['위치',r.seat],...r.academy.details]:isInstitution?[['위치',r.seat],['기관 개요',r.history],['주요 활동',r.economy],['제도적 지위',r.politics]]:[...(r.capital?[['수도',r.capital]]:[]),[id==='sanctia'?'주요 기관':'본성·거처',id==='sanctia'?'교황청 · 성기사단 본부':r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['정치적 위상',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])])){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
+ for(const [k,v] of (isAcademy?[['위치',r.seat],...r.academy.details]:isInstitution?[['위치',r.seat],['기관 개요',r.history],['주요 활동',r.economy],['역할과 전통',r.politics]]:[...(r.capital?[['수도',r.capital]]:[]),[id==='sanctia'?'주요 기관':'본성·거처',id==='sanctia'?'교황청 · 성기사단 본부':r.seat],['영지·지리',r.tip],[id==='sanctia'?'경제·재정':'경제·산업',r.economy],['역사',r.history],['오늘의 모습',r.politics],...(r.motto?[['가문 문구',r.motto]]:[])])){const item=H('div');item.append(H('dt',{},k),H('dd',{},v));info.append(item);}root.append(info);
  if(ATLAS_SEAT_ART[id]){const mansion=atlasDetailIllustration(id,true);if(mansion)root.append(mansion);}
  if(r.familyCrest){
   const family=H('div',{class:'family-inset'}),description=H('div');
